@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { Button, ButtonGroup } from "reactstrap";
+import Box from "@mui/material/Box";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faSortAmountUp,
   faSortAmountDown,
 } from "@fortawesome/free-solid-svg-icons";
+import OutlineButton from "../../../Common/OutlineButton";
 import CopyButton from "./../CopyButton";
 import {
   sortFlattenedJSON,
@@ -16,6 +17,24 @@ import { SORT_TYPES, FILTER_OPTIONS } from "./../../../Common/defaults";
 import { uniqueId } from "./../../../Common/utils";
 
 library.add(faSortAmountUp, faSortAmountDown);
+
+const groupStyle = {
+  display: "inline-flex",
+  verticalAlign: "middle",
+  paddingBottom: ".5rem",
+  "& > button": {
+    flex: "1 1 auto",
+  },
+  "& > button:not(:first-of-type)": {
+    marginLeft: "-1px",
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
+  },
+  "& > button:not(:last-of-type)": {
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0,
+  },
+};
 
 interface DictButtonGroupProps {
   flattenedDict: DictRow[];
@@ -135,32 +154,26 @@ function DictButtonGroup({
 
   sortTypeList.forEach((sortType) => {
     buttonGroup.push(
-      <Button
+      <OutlineButton
         key={buttonUid + "-" + sortType.toString()}
-        outline
-        color="secondary"
-        size="sm"
         onClick={buttonMap[sortType]["onClick"]}
         active={selectedSortType === sortType}
       >
         {buttonMap[sortType]["display"]}
-      </Button>
+      </OutlineButton>
     );
   });
 
   if (filterOptionList) {
     filterOptionList.forEach((filterOption) => {
       buttonGroup.push(
-        <Button
+        <OutlineButton
           key={buttonUid + "-" + filterOption.toString()}
-          outline
-          color="secondary"
-          size="sm"
           onClick={buttonMap[filterOption]["onClick"]}
           active={selectedFilterOptions.indexOf(filterOption) >= 0}
         >
           {buttonMap[filterOption]["display"]}
-        </Button>
+        </OutlineButton>
       );
     });
   }
@@ -168,10 +181,10 @@ function DictButtonGroup({
   let copyButton = <CopyButton value={flattenedDictToDOM(sortedData)} />;
 
   return (
-    <ButtonGroup style={{ paddingBottom: ".5rem" }}>
+    <Box role="group" sx={groupStyle}>
       {buttonGroup}
       {copyButton}
-    </ButtonGroup>
+    </Box>
   );
 }
 

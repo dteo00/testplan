@@ -2,7 +2,6 @@
  * Components to render attached files in the UI.
  */
 import React from "react";
-import { css, StyleSheet } from "aphrodite";
 
 import { Box, Card, CardContent } from "@mui/material";
 
@@ -70,7 +69,7 @@ const getAttachmentContent = (
             <Box sx={{ mx: "auto", width: "fit-content" }}>
               <figure>
                 <img src={getPath} alt={description ?? undefined} />
-                <figcaption className={css(styles.caption)}>
+                <figcaption style={{ textAlign: "center" }}>
                   {description}
                 </figcaption>
               </figure>
@@ -93,14 +92,5 @@ const getAttachmentContent = (
       );
   }
 };
-
-const styles = StyleSheet.create({
-  caption: {
-    "text-align": "center",
-  },
-  contentSpan: {
-    lineHeight: "110%",
-  },
-});
 
 export default AttachmentAssertion;

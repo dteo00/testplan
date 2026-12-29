@@ -3,12 +3,12 @@
 exports[`DictMatchAssertion > renders the correct HTML structure 1`] = `
 <DocumentFragment>
   <div
-    class="btn-group"
+    class="MuiBox-root css-13ojhqh"
     role="group"
-    style="padding-bottom: 0.5rem;"
   >
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       <svg
@@ -27,7 +27,8 @@ exports[`DictMatchAssertion > renders the correct HTML structure 1`] = `
       </svg>
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       <svg
@@ -46,38 +47,43 @@ exports[`DictMatchAssertion > renders the correct HTML structure 1`] = `
       </svg>
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm active"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1it2t65-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Status
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Original order
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Failures only
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Hide ignored items
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Copy
     </button>
   </div>
   <div
-    class="ag-theme-balham grid_kho0p1"
+    class="ag-theme-balham MuiBox-root css-1wq206f"
     style="height: 163px; width: 99.9%;"
   >
     <div
@@ -1531,12 +1537,12 @@ exports[`DictMatchAssertion > renders the correct HTML structure 1`] = `
 exports[`DictMatchAssertion > renders the correct HTML structure with simple comparison 1`] = `
 <DocumentFragment>
   <div
-    class="btn-group"
+    class="MuiBox-root css-13ojhqh"
     role="group"
-    style="padding-bottom: 0.5rem;"
   >
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       <svg
@@ -1555,7 +1561,8 @@ exports[`DictMatchAssertion > renders the correct HTML structure with simple com
       </svg>
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       <svg
@@ -1574,38 +1581,43 @@ exports[`DictMatchAssertion > renders the correct HTML structure with simple com
       </svg>
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm active"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1it2t65-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Status
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Original order
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Failures only
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Hide ignored items
     </button>
     <button
-      class="btn btn-outline-secondary btn-sm"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-g91ay8-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
       type="button"
     >
       Copy
     </button>
   </div>
   <div
-    class="ag-theme-balham grid_kho0p1"
+    class="ag-theme-balham MuiBox-root css-1wq206f"
     style="height: 163px; width: 99.9%;"
   >
     <div

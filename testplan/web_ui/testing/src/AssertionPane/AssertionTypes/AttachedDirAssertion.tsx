@@ -2,7 +2,6 @@
  * Components to render attached files in the UI.
  */
 import React from "react";
-import { css, StyleSheet } from "aphrodite";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -46,11 +45,9 @@ export const AttachedDirAssertion = (props: AttachedDirProps) => {
           }}
         >
           <Typography component="span" sx={{ display: "block" }}>
-            <span className={css(styles.title)}>
-              {props.assertion.source_path}
-            </span>
+            <span style={styles.title}>{props.assertion.source_path}</span>
             <br />
-            <span className={css(styles.subHeader)}>
+            <span style={styles.subHeader}>
               {num_of_files + (num_of_files > 1 ? " files" : " file")}
             </span>
           </Typography>
@@ -82,7 +79,7 @@ const getAttachedDirContent = (
         ? filename.substring(pos + 1, filename.length).toLowerCase()
         : "";
     content.push(
-      <span key={index} className={css(styles.textContent)}>
+      <span key={index} style={styles.textContent}>
         {ext_name === "htm" || ext_name === "html" || ext_name === "xml" ? (
           <a href={fileLink} target="_blank" rel="noopener noreferrer">
             {entry}
@@ -99,7 +96,7 @@ const getAttachedDirContent = (
   return content;
 };
 
-const styles = StyleSheet.create({
+const styles = {
   title: {
     fontSize: "large",
     color: "rgba(0, 0, 0, 0.87)",
@@ -112,6 +109,6 @@ const styles = StyleSheet.create({
     fontSize: "small",
     padding: "0 0 0 16px",
   },
-});
+};
 
 export default AttachedDirAssertion;

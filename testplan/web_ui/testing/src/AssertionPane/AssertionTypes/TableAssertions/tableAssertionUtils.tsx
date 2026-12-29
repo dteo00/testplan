@@ -10,7 +10,6 @@ import type {
 } from "ag-grid-community";
 import { useParams, Link } from "react-router-dom";
 import _ from "lodash";
-import { css, StyleSheet } from "aphrodite";
 import { generateURLWithParameters } from "./../../../Common/utils";
 
 type Scalar = string | number | boolean | null | undefined;
@@ -356,7 +355,7 @@ export function prepareTableMatchColumnDefs(
         ? ignoredTableCellStyle
         : tableCellStyle,
       headerClass: isIgnoredColumn(column, included_columns, excluded_columns)
-        ? css(styles.ignored_column)
+        ? "ignored-column"
         : undefined,
     });
   });
@@ -483,9 +482,3 @@ export function prepareTableColumnContainPreText(values: Scalar[]) {
     .map((value): React.ReactNode => JSON.stringify(value))
     .reduce((prev, curr) => [prev, ", ", curr]);
 }
-
-const styles = StyleSheet.create({
-  ignored_column: {
-    fontStyle: "italic",
-  },
-});

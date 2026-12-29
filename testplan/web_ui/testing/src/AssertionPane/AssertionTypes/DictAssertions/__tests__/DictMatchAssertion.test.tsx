@@ -1,6 +1,5 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
-import { StyleSheetTestUtils } from "aphrodite";
 
 import DictMatchAssertion from "../DictMatchAssertion";
 
@@ -43,11 +42,6 @@ const newSimpleProps = (): ComponentProps<typeof DictMatchAssertion> => ({
 
 describe("DictMatchAssertion", () => {
   let component;
-
-  beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
-  });
 
   it("renders the correct HTML structure", () => {
     component = render(<DictMatchAssertion {...defaultProps()} />);

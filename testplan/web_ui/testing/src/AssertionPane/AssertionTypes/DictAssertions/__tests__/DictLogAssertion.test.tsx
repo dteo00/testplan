@@ -1,6 +1,5 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
-import { StyleSheetTestUtils } from "aphrodite";
 
 import DictLogAssertion from "../DictLogAssertion";
 
@@ -32,8 +31,6 @@ describe("DictLogAssertion", () => {
   let component;
 
   beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
     props = defaultProps();
     component = undefined;
   });

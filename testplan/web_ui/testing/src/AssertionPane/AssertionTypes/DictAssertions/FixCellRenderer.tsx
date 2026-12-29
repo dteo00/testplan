@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { StyleSheet, css } from "aphrodite";
 import axios from "axios";
 import _ from "lodash";
 import { library } from "@fortawesome/fontawesome-svg-core";
@@ -10,7 +9,6 @@ import DictCellRenderer, {
 } from "./DictCellRenderer";
 import type { DictCell } from "./dictAssertionUtils";
 import { defaultFixSpec, type FixTag } from "./../../../Common/defaults";
-import { RED, BLACK, MEDIUM_GREY, DARK_GREY } from "../../../Common/defaults";
 
 library.add(faInfoCircle);
 
@@ -82,14 +80,12 @@ export const FixTagTooltip = (props: Pick<FixTag, "names" | "descr">) => {
   return (
     <>
       {props.names ? (
-        <span className={css(styles.tooltipTitle)}>
-          {props.names.join(" ")}
-        </span>
+        <span style={{ fontWeight: "bold" }}>{props.names.join(" ")}</span>
       ) : null}
       {props.descr ? (
         <>
           <br />
-          <span className={css(styles.tooltipDescription)}>{props.descr}</span>
+          <span>{props.descr}</span>
         </>
       ) : null}
     </>
@@ -105,7 +101,7 @@ export const FixTagValueTooltip = (props: {
 }) => {
   const [content, setContent] = useState<{
     text?: string;
-    style: string;
+    failed?: boolean;
   } | null>(null);
 
   if (content === null) {
@@ -119,47 +115,26 @@ export const FixTagValueTooltip = (props: {
           if (enum_vals[i].value === String(props.value)) {
             setContent({
               text: enum_vals[i].descr || enum_vals[i].short_descr,
-              style: css(styles.tooltipDescription),
             });
             return;
           }
         }
         setContent({
           text: "(No description)",
-          style: css(styles.tooltipNoConent),
         });
       })
       .catch((err) => {
         setContent({
           text: "Failed to load description",
-          style: css(styles.tooltipFailToLoad),
+          failed: true,
         });
       });
-    return <span className={css(styles.tooltipLoading)}>{"Loading..."}</span>;
+    return <span style={{ fontStyle: "italic" }}>{"Loading..."}</span>;
   } else {
-    return <span className={content.style}>{content.text}</span>;
+    return (
+      <span style={content.failed ? { fontStyle: "italic" } : undefined}>
+        {content.text}
+      </span>
+    );
   }
 };
-
-const styles = StyleSheet.create({
-  tooltipTitle: {
-    fontWeight: "bold",
-    fontColor: BLACK,
-  },
-  tooltipDescription: {
-    fontStyle: "normal",
-    fontColor: BLACK,
-  },
-  tooltipNoConent: {
-    fontStyle: "normal",
-    fontColor: DARK_GREY,
-  },
-  tooltipLoading: {
-    fontStyle: "italic",
-    fontColor: MEDIUM_GREY,
-  },
-  tooltipFailToLoad: {
-    fontStyle: "italic",
-    fontColor: RED,
-  },
-});

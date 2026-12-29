@@ -4,7 +4,7 @@ exports[`XMLChekAssertion > renders 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Expected XPath:
     </strong>
@@ -13,7 +13,7 @@ exports[`XMLChekAssertion > renders 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     &lt;Root&gt;
     &lt;Test&gt;Foo&lt;/Test&gt;

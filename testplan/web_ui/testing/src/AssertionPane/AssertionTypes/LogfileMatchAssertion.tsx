@@ -1,6 +1,5 @@
 import React from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { css, StyleSheet } from "aphrodite";
 import type { AssertionProps } from "../types";
 
 interface LogfileMatch {
@@ -28,10 +27,10 @@ const LogfileMatchEntry = ({
   return (
     <>
       <div>
-        <span className={css(styles.infoText)}>{info}</span>
+        <span style={styles.infoText}>{info}</span>
       </div>
       <div>
-        <strong className={css(styles.title)}>Pattern:</strong>
+        <strong style={styles.title}>Pattern:</strong>
         <SyntaxHighlighter
           language="regex"
           PreTag="span"
@@ -42,8 +41,8 @@ const LogfileMatchEntry = ({
       </div>
       {matched ? (
         <div>
-          <strong className={css(styles.title)}>Log Line:</strong>
-          <span className={css(styles.inputText)}>{matched}</span>
+          <strong style={styles.title}>Log Line:</strong>
+          <span style={styles.inputText}>{matched}</span>
         </div>
       ) : null}
     </>
@@ -87,7 +86,7 @@ const LogfileMatchAssertion = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = {
   infoText: {
     padding: 0,
     lineHeight: "1.1",
@@ -100,6 +99,6 @@ const styles = StyleSheet.create({
   title: {
     paddingRight: "0.5em",
   },
-});
+};
 
 export default LogfileMatchAssertion;

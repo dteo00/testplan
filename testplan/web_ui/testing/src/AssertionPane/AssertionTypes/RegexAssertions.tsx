@@ -1,6 +1,5 @@
 import React from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { css, StyleSheet } from "aphrodite";
 import { hashCode } from "../../Common/utils";
 import type { AssertionProps } from "../types";
 
@@ -20,7 +19,7 @@ const RegexBasedAssertion = ({
   return (
     <>
       <div>
-        <strong className={css(styles.title)}>Pattern:</strong>
+        <strong style={styles.title}>Pattern:</strong>
         <SyntaxHighlighter
           language="regex"
           PreTag="span"
@@ -48,7 +47,7 @@ export const RegexAssertion = ({ assertion }: RegexProps) => {
       </span>
     );
     reconstructedString.push(
-      <mark className={css(styles.mark)} key={uid + index + "1"}>
+      <mark style={styles.mark} key={uid + index + "1"}>
         {assertionString.slice(index[0], index[1])}
       </mark>
     );
@@ -61,7 +60,7 @@ export const RegexAssertion = ({ assertion }: RegexProps) => {
 
   return (
     <RegexBasedAssertion pattern={pattern}>
-      <pre className={css(styles.inputText)}>{reconstructedString}</pre>
+      <pre style={styles.inputText}>{reconstructedString}</pre>
     </RegexBasedAssertion>
   );
 };
@@ -71,19 +70,19 @@ export const RegexMatchLineAssertion = ({ assertion }: RegexProps) => {
 
   const assertionString = string.split("\n");
   const reconstructedString = match_indexes.map((index) => (
-    <mark key={String(index)} className={css(styles.mark)}>
+    <mark key={String(index)} style={styles.mark}>
       {assertionString[index[0]].slice(index[1], index[2]) + "\n"}
     </mark>
   ));
 
   return (
     <RegexBasedAssertion pattern={pattern}>
-      <pre className={css(styles.inputText)}>{reconstructedString}</pre>
+      <pre style={styles.inputText}>{reconstructedString}</pre>
     </RegexBasedAssertion>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = {
   mark: {
     padding: 0,
     backgroundColor: "rgba(0, 123, 255, .5)",
@@ -96,4 +95,4 @@ const styles = StyleSheet.create({
   title: {
     paddingRight: "0.5em",
   },
-});
+};

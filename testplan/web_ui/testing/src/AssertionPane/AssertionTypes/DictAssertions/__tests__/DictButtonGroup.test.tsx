@@ -1,6 +1,5 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
-import { StyleSheetTestUtils } from "aphrodite";
 
 import { SORT_TYPES, FILTER_OPTIONS } from "./../../../../Common/defaults";
 import DictButtonGroup from "../DictButtonGroup";
@@ -33,8 +32,6 @@ describe("DictLogAssertion", () => {
   let component;
 
   beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
     component = undefined;
   });
 

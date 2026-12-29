@@ -3,8 +3,6 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFrown } from "@fortawesome/free-solid-svg-icons";
 
-import { css, StyleSheet } from "aphrodite";
-
 library.add(faFrown);
 
 /**
@@ -18,7 +16,7 @@ function NotImplementedAssertion() {
         size="lg"
         key="faFrown"
         icon="frown"
-        className={css(styles.icon)}
+        style={styles.icon}
       />
       Currently there is no rendering mechanism for this type of assertion.
       Please contact <strong>the developers</strong> if you would like to have
@@ -27,10 +25,10 @@ function NotImplementedAssertion() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = {
   icon: {
     margin: "0rem .5rem 0rem 0rem",
   },
-});
+};
 
 export default NotImplementedAssertion;

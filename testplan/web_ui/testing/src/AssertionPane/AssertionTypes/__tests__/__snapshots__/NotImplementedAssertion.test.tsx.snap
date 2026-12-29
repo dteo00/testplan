@@ -4,10 +4,11 @@ exports[`NotImplementedAssertion > renders the correct HTML structure 1`] = `
 <DocumentFragment>
   <svg
     aria-hidden="true"
-    class="svg-inline--fa fa-frown fa-w-16 fa-lg icon_1tijhm4"
+    class="svg-inline--fa fa-frown fa-w-16 fa-lg "
     data-icon="frown"
     data-prefix="fas"
     role="img"
+    style="margin: 0rem 0.5rem 0rem 0rem;"
     viewBox="0 0 496 512"
     xmlns="http://www.w3.org/2000/svg"
   >

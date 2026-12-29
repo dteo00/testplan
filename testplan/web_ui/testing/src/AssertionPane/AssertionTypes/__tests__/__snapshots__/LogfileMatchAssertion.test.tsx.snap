@@ -11,14 +11,14 @@ exports[`LogfileMatchAssertion > renders the correct HTML structure 1`] = `
   </div>
   <div>
     <span
-      class="infoText_1m1rj1t"
+      style="padding: 0px; line-height: 1.1; font-weight: bold;"
     >
       Match between &lt;BOF&gt; and &lt;inode 110000, position 5&gt; found.
     </span>
   </div>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -61,26 +61,26 @@ exports[`LogfileMatchAssertion > renders the correct HTML structure 1`] = `
   </div>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Log Line:
     </strong>
     <span
-      class="inputText_197f7f1"
+      style="padding-top: 1em; margin-bottom: 0px;"
     >
       okok
     </span>
   </div>
   <div>
     <span
-      class="infoText_1m1rj1t"
+      style="padding: 0px; line-height: 1.1; font-weight: bold;"
     >
       Match between &lt;inode 110000, position 5&gt; and &lt;inode 110000, position 10&gt; found.
     </span>
   </div>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -123,26 +123,26 @@ exports[`LogfileMatchAssertion > renders the correct HTML structure 1`] = `
   </div>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Log Line:
     </strong>
     <span
-      class="inputText_197f7f1"
+      style="padding-top: 1em; margin-bottom: 0px;"
     >
       okok
     </span>
   </div>
   <div>
     <span
-      class="infoText_1m1rj1t"
+      style="padding: 0px; line-height: 1.1; font-weight: bold;"
     >
       No match from &lt;inode 110000, position 10&gt; found, search ended at &lt;inode 110000, position 15&gt;
     </span>
   </div>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>

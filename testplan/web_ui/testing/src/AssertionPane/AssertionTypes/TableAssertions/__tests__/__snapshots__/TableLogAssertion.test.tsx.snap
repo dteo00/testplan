@@ -3,10 +3,10 @@
 exports[`TableLogAssertion > renders the advanced table log HTML structure 1`] = `
 <DocumentFragment>
   <div
-    class="preText_14l93l2"
+    style="padding-bottom: 0.5rem;"
   />
   <div
-    class="ag-theme-balham grid_kho0p1"
+    class="ag-theme-balham MuiBox-root css-hsp94h"
     style="height: 163px; width: 99.9%;"
   >
     <div
@@ -1162,10 +1162,10 @@ exports[`TableLogAssertion > renders the advanced table log HTML structure 1`] =
 exports[`TableLogAssertion > renders the table log HTML structure 1`] = `
 <DocumentFragment>
   <div
-    class="preText_14l93l2"
+    style="padding-bottom: 0.5rem;"
   />
   <div
-    class="ag-theme-balham grid_kho0p1"
+    class="ag-theme-balham MuiBox-root css-hsp94h"
     style="height: 135px; width: 99.9%;"
   >
     <div
@@ -2281,10 +2281,10 @@ exports[`TableLogAssertion > renders the table log HTML structure 1`] = `
 exports[`TableLogAssertion > renders the table log HTML structure given new format assertion 1`] = `
 <DocumentFragment>
   <div
-    class="preText_14l93l2"
+    style="padding-bottom: 0.5rem;"
   />
   <div
-    class="ag-theme-balham grid_kho0p1"
+    class="ag-theme-balham MuiBox-root css-hsp94h"
     style="height: 135px; width: 99.9%;"
   >
     <div

@@ -1,7 +1,6 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
 import { MemoryRouter, Route } from "react-router-dom";
-import { StyleSheetTestUtils } from "aphrodite";
 
 import TableLogAssertion from "../TableLogAssertion";
 
@@ -102,8 +101,6 @@ describe("TableLogAssertion", () => {
   let component;
 
   beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
     component = undefined;
   });
 

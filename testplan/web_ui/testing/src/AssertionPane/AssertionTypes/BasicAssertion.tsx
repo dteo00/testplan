@@ -1,6 +1,5 @@
 import React, { Fragment } from "react";
-import { css, StyleSheet } from "aphrodite";
-import { Col, Row } from "reactstrap";
+import Box from "@mui/material/Box";
 
 import { prepareBasicContent, type BasicData } from "./basicAssertionUtils";
 
@@ -40,51 +39,51 @@ function BasicAssertion({ assertion }: { assertion: BasicData }) {
 
   return (
     <Fragment>
-      <Row>
-        <Col lg="12">
-          <strong>{preTitle}</strong>
-        </Col>
-      </Row>
-      <Row>
-        <Col lg="12" className={css(styles.contentSpan)}>
-          {preContent}
-        </Col>
-      </Row>
-      <Row>
-        <Col lg="6">
+      <div>
+        <strong>{preTitle}</strong>
+      </div>
+      <Box sx={styles.content}>{preContent}</Box>
+      <Box sx={styles.row}>
+        <Box sx={styles.half}>
           <strong>{leftTitle}</strong>
-        </Col>
-        <Col lg="6">
+        </Box>
+        <Box sx={styles.half}>
           <strong>{rightTitle}</strong>
-        </Col>
-      </Row>
-      <Row>
-        <Col lg="6" className={css(styles.contentSpan)}>
+        </Box>
+      </Box>
+      <Box sx={styles.row}>
+        <Box sx={[styles.half, styles.content]}>
           <span>{leftContent}</span>
-        </Col>
-        <Col lg="6" className={css(styles.contentSpan)}>
+        </Box>
+        <Box sx={[styles.half, styles.content]}>
           <span>{rightContent}</span>
-        </Col>
-      </Row>
-      <Row>
-        <Col lg="12">
-          <strong>{postTitle}</strong>
-        </Col>
-      </Row>
-      <Row>
-        <Col lg="12" className={css(styles.contentSpan)}>
-          {postContent}
-        </Col>
-      </Row>
+        </Box>
+      </Box>
+      <div>
+        <strong>{postTitle}</strong>
+      </div>
+      <Box sx={styles.content}>{postContent}</Box>
     </Fragment>
   );
 }
 
-const styles = StyleSheet.create({
-  contentSpan: {
+const styles = {
+  content: {
     lineHeight: "110%",
-    "overflow-x": "auto",
+    overflowX: "auto",
   },
-});
+  row: {
+    display: "flex",
+    flexWrap: "wrap",
+    marginX: "-0.75rem",
+  },
+  half: {
+    width: "100%",
+    paddingX: "0.75rem",
+    "@media (min-width: 992px)": {
+      width: "50%",
+    },
+  },
+};
 
 export default BasicAssertion;

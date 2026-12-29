@@ -4,7 +4,7 @@ exports[`RegexAssertions > renders RegexFindIter 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -22,11 +22,11 @@ exports[`RegexAssertions > renders RegexFindIter 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     <span />
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       foo
     </mark>
@@ -34,7 +34,7 @@ exports[`RegexAssertions > renders RegexFindIter 1`] = `
        
     </span>
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       foo
     </mark>
@@ -42,7 +42,7 @@ exports[`RegexAssertions > renders RegexFindIter 1`] = `
        
     </span>
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       foo
     </mark>
@@ -50,7 +50,7 @@ exports[`RegexAssertions > renders RegexFindIter 1`] = `
        bar bar 
     </span>
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       foo
     </mark>
@@ -65,7 +65,7 @@ exports[`RegexAssertions > renders RegexMatch 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -83,11 +83,11 @@ exports[`RegexAssertions > renders RegexMatch 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     <span />
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       foo
     </mark>
@@ -102,7 +102,7 @@ exports[`RegexAssertions > renders RegexMatchLineAssertion 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -138,22 +138,22 @@ exports[`RegexAssertions > renders RegexMatchLineAssertion 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       first line
 
     </mark>
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       second line
 
     </mark>
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       third line
 
@@ -166,7 +166,7 @@ exports[`RegexAssertions > renders RegexMatchNotExists 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -184,7 +184,7 @@ exports[`RegexAssertions > renders RegexMatchNotExists 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     <span>
       foobar
@@ -197,7 +197,7 @@ exports[`RegexAssertions > renders RegexSearch 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -215,14 +215,14 @@ exports[`RegexAssertions > renders RegexSearch 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     <span>
       first line
 
     </span>
     <mark
-      class="mark_vslfl2"
+      style="padding: 0px; background-color: rgba(0, 123, 255, 0.5); line-height: 1.1;"
     >
       second
     </mark>
@@ -238,7 +238,7 @@ exports[`RegexAssertions > renders RegexSearchNotExists 1`] = `
 <DocumentFragment>
   <div>
     <strong
-      class="title_81sjt7"
+      style="padding-right: 0.5em;"
     >
       Pattern:
     </strong>
@@ -256,7 +256,7 @@ exports[`RegexAssertions > renders RegexSearchNotExists 1`] = `
     </span>
   </div>
   <pre
-    class="inputText_197f7f1"
+    style="padding-top: 1em; margin-bottom: 0px;"
   >
     <span>
       first line

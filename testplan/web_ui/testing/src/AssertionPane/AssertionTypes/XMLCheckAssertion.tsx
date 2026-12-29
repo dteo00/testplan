@@ -1,5 +1,4 @@
 import React from "react";
-import { css, StyleSheet } from "aphrodite";
 import type { AssertionProps } from "../types";
 
 const XMLCheckAssertion = ({
@@ -10,14 +9,14 @@ const XMLCheckAssertion = ({
   return (
     <>
       <div>
-        <strong className={css(styles.title)}>Expected XPath:</strong>
+        <strong style={styles.title}>Expected XPath:</strong>
         <span>{xpath}</span>
       </div>
-      <pre className={css(styles.inputText)}>{xml.replace(/ {12}/g, "")}</pre>
+      <pre style={styles.inputText}>{xml.replace(/ {12}/g, "")}</pre>
     </>
   );
 };
-const styles = StyleSheet.create({
+const styles = {
   inputText: {
     paddingTop: "1em",
     marginBottom: "0",
@@ -25,6 +24,6 @@ const styles = StyleSheet.create({
   title: {
     paddingRight: "0.5em",
   },
-});
+};
 
 export default XMLCheckAssertion;

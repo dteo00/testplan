@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { StyleSheet, css } from "aphrodite";
 import axios, { type AxiosError } from "axios";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import _ from "lodash";
@@ -105,17 +104,6 @@ function TextAttachment(props: {
     }
   }, [props.src, props.file_size, props.devMode, lines]);
 
-  const styles = StyleSheet.create({
-    scrollable: {
-      "overflow-y": "scroll",
-      height: "55vh",
-    },
-    cardContent: {
-      paddingTop: "0px",
-      paddingBottom: "0px",
-    },
-  });
-
   const cardHeader = (
     <AttachmentAssertionCardHeader
       file_name={props.file_name}
@@ -140,13 +128,15 @@ function TextAttachment(props: {
     <Card>
       {cardHeader}
       {lines ? (
-        <CardContent className={css(styles.cardContent)}>
+        <CardContent sx={{ "&, &:last-child": { paddingY: 0 } }}>
           <SyntaxHighlighter
             showLineNumbers
             showInlineLineNumbers={false}
             startingLineNumber={fromPosition[0] + lineoffset}
             language="text"
-            className={expanded ? css(styles.scrollable) : undefined}
+            customStyle={
+              expanded ? { overflowY: "scroll", height: "55vh" } : undefined
+            }
           >
             {prepend + lines.slice(fromPosition[1])}
           </SyntaxHighlighter>

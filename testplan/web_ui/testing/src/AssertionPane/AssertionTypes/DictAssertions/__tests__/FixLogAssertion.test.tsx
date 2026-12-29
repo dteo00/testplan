@@ -1,6 +1,5 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
-import { StyleSheetTestUtils } from "aphrodite";
 
 import FixLogAssertion from "../FixLogAssertion";
 
@@ -58,11 +57,6 @@ const newSimpleProps = (): ComponentProps<typeof FixLogAssertion> => ({
 
 describe("FixLogAssertion", () => {
   let component;
-
-  beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
-  });
 
   it("renders the correct HTML structure with old format data", () => {
     component = render(<FixLogAssertion {...defaultProps()} />);

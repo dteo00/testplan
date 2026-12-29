@@ -1,5 +1,5 @@
 import React from "react";
-import { css, StyleSheet } from "aphrodite";
+import Box from "@mui/material/Box";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-balham.css";
 import { AgGridReact } from "ag-grid-react";
@@ -27,9 +27,10 @@ export default function TableBaseAssertion(props: {
 
   return (
     <>
-      <div className={css(styles.preText)}>{props.preText}</div>
-      <div
-        className={`ag-theme-balham ${css(styles.grid)}`}
+      <div style={{ paddingBottom: ".5rem" }}>{props.preText}</div>
+      <Box
+        className="ag-theme-balham"
+        sx={styles.grid}
         style={{ height: `${height}px`, width: "99.9%" }}
       >
         <AgGridReact
@@ -46,19 +47,19 @@ export default function TableBaseAssertion(props: {
           enableRangeSelection={true}
           processCellForClipboard={processCellForClipboard}
         />
-      </div>
+      </Box>
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  preText: {
-    paddingBottom: ".5rem",
-  },
+const styles = {
   grid: {
     overflow: "hidden",
     resize: "vertical",
     paddingBottom: "1rem",
     minHeight: "163px",
+    "& .ignored-column": {
+      fontStyle: "italic",
+    },
   },
-});
+};
