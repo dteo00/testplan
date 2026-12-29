@@ -1,25 +1,11 @@
 import React, { useState, type ReactNode } from "react";
-import { css } from "aphrodite";
-import {
-  Button,
-  Collapse,
-  DropdownToggle,
-  DropdownMenu,
-  DropdownItem,
-  Input,
-  Label,
-  Navbar,
-  Nav,
-  NavItem,
-  Modal,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  UncontrolledDropdown,
-  Table,
-} from "reactstrap";
+import Box from "@mui/material/Box";
 import Linkify from "linkify-react";
 
+import BorderedTable from "../Common/BorderedTable";
+import CheckInput from "../Common/CheckInput";
+import FilledButton from "../Common/FilledButton";
+import Modal from "../Common/Modal";
 import FilterBox from "../Toolbar/FilterBox";
 import {
   STATUS_CATEGORY,
@@ -34,7 +20,6 @@ import { timeToTimestamp } from "../Common/utils";
 import type { NavFilter } from "../Report/reportFilter";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import {
   faInfo,
@@ -53,6 +38,12 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 import styles from "./navStyles";
+import ToolbarDropdown, {
+  DropdownDivider,
+  DropdownHeader,
+  DropdownItem,
+} from "./ToolbarDropdown";
+import ToolbarIcon from "./ToolbarIcon";
 import {
   displayPathPreference,
   displayTimeInfoPreference,
@@ -134,36 +125,36 @@ const ToolbarExpandButtons = ({
 
   return (
     <>
-      <NavItem key="expand-icon-item">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="expand-icon-item">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="expand-icon"
-            className={
+            sx={
               expandStatus === EXPAND_STATUS.EXPAND
                 ? getToggledButtonStyle(status)
-                : css(styles.toolbarButton)
+                : undefined
             }
             icon="angle-double-down"
             onClick={toggleExpand}
             title="Expand all assertions"
           />
         </div>
-      </NavItem>
-      <NavItem key="collapse-icon-item">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      </li>
+      <li key="collapse-icon-item">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="collapse-icon"
-            className={
+            sx={
               expandStatus === EXPAND_STATUS.COLLAPSE
                 ? getToggledButtonStyle(status)
-                : css(styles.toolbarButton)
+                : undefined
             }
             icon="angle-double-up"
             onClick={toggleCollapse}
             title="Collapse all assertions"
           />
         </div>
-      </NavItem>
+      </li>
     </>
   );
 };
@@ -190,17 +181,16 @@ const PanelViewSwitch = ({
 
   return (
     <>
-      <NavItem key="panel-swicth-icon-item">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="panel-swicth-icon-item">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="panel-switch-icon"
-            className={css(styles.toolbarButton)}
             icon={PanelSwitchIconMap[panel_types]}
             onClick={onClickFunc}
             title="Switch Panel View"
           />
         </div>
-      </NavItem>
+      </li>
     </>
   );
 };
@@ -218,15 +208,15 @@ const UserPreferenceCheckbox = ({
 }) => {
   const [preference, setPreference] = useAtom(preferenceAtom);
   return (
-    <DropdownItem toggle={false} className={css(styles.dropdownItem)}>
-      <Label check className={css(styles.filterLabel)} title={title}>
-        <Input
+    <DropdownItem>
+      <label style={styles.filterLabel} title={title}>
+        <CheckInput
           type="checkbox"
           checked={preference}
           onChange={() => setPreference(!preference)}
         />{" "}
         {children}
-      </Label>
+      </label>
     </DropdownItem>
   );
 };
@@ -244,12 +234,9 @@ const UserPreferenceRadio = ({
 }) => {
   const [preference, setPreference] = useAtom(preferenceAtom);
   return (
-    <DropdownItem toggle={false} className={css(styles.dropdownItem)}>
-      <Label
-        check
-        className={css(styles.filterLabel, styles.filterLabel_indent1)}
-      >
-        <Input
+    <DropdownItem>
+      <label style={{ ...styles.filterLabel, ...styles.filterLabel_indent1 }}>
+        <CheckInput
           type="radio"
           name={name}
           value={String(value)}
@@ -257,7 +244,7 @@ const UserPreferenceRadio = ({
           onChange={() => setPreference(value)}
         />{" "}
         {children}
-      </Label>
+      </label>
     </DropdownItem>
   );
 };
@@ -282,64 +269,44 @@ const TimeInfoRadioButtons = ({ enabled }: { enabled: boolean }) =>
     </>
   ) : null;
 
-const ToolbarPreferencesButton = ({
-  toolbarStyle,
-}: {
-  toolbarStyle: string;
-}) => {
+const ToolbarPreferencesButton = () => {
   return (
-    <UncontrolledDropdown nav inNavbar>
-      <div className={css(styles.buttonsBar)}>
-        <DropdownToggle nav className={toolbarStyle}>
-          <FontAwesomeIcon
-            key="toolbar-details"
-            icon="tasks"
-            title="Preferences"
-            className={css(styles.toolbarButton)}
-          />
-        </DropdownToggle>
-      </div>
-      <DropdownMenu end className={css(styles.dropdown)}>
-        <DropdownItem header>Display preferences</DropdownItem>
-        <UserPreferenceCheckbox preferenceAtom={displayTimeInfoPreference}>
-          Display time information
-        </UserPreferenceCheckbox>
-        <TimeInfoRadioButtons
-          enabled={useAtomValue(displayTimeInfoPreference)}
-        />
-        <UserPreferenceCheckbox
-          preferenceAtom={displayPathPreference}
-          title="You need to specify --code command line argument to use this function."
-        >
-          Display file path and code context
-        </UserPreferenceCheckbox>
-        <UserPreferenceCheckbox preferenceAtom={showStatusIconsPreference}>
-          Show status icons
-        </UserPreferenceCheckbox>
-        <DropdownItem divider />
-        <DropdownItem header>Navigation preferences</DropdownItem>
-        <UserPreferenceCheckbox preferenceAtom={useTreeViewPreference}>
-          Treeview navigation
-        </UserPreferenceCheckbox>
-        <UserPreferenceCheckbox preferenceAtom={hideEmptyTestcasesPreference}>
-          Hide empty testcases
-        </UserPreferenceCheckbox>
-        <UserPreferenceCheckbox preferenceAtom={hideSkippedTestcasesPreference}>
-          Hide skipped testcases
-        </UserPreferenceCheckbox>
-        <UserPreferenceCheckbox preferenceAtom={mergeMultitestPartsPreference}>
-          Merge multitest parts
-        </UserPreferenceCheckbox>
-      </DropdownMenu>
-    </UncontrolledDropdown>
+    <ToolbarDropdown icon="tasks" title="Preferences" alignEnd>
+      <DropdownHeader>Display preferences</DropdownHeader>
+      <UserPreferenceCheckbox preferenceAtom={displayTimeInfoPreference}>
+        Display time information
+      </UserPreferenceCheckbox>
+      <TimeInfoRadioButtons enabled={useAtomValue(displayTimeInfoPreference)} />
+      <UserPreferenceCheckbox
+        preferenceAtom={displayPathPreference}
+        title="You need to specify --code command line argument to use this function."
+      >
+        Display file path and code context
+      </UserPreferenceCheckbox>
+      <UserPreferenceCheckbox preferenceAtom={showStatusIconsPreference}>
+        Show status icons
+      </UserPreferenceCheckbox>
+      <DropdownDivider />
+      <DropdownHeader>Navigation preferences</DropdownHeader>
+      <UserPreferenceCheckbox preferenceAtom={useTreeViewPreference}>
+        Treeview navigation
+      </UserPreferenceCheckbox>
+      <UserPreferenceCheckbox preferenceAtom={hideEmptyTestcasesPreference}>
+        Hide empty testcases
+      </UserPreferenceCheckbox>
+      <UserPreferenceCheckbox preferenceAtom={hideSkippedTestcasesPreference}>
+        Hide skipped testcases
+      </UserPreferenceCheckbox>
+      <UserPreferenceCheckbox preferenceAtom={mergeMultitestPartsPreference}>
+        Merge multitest parts
+      </UserPreferenceCheckbox>
+    </ToolbarDropdown>
   );
 };
 
 const ToolbarFilterButton = ({
-  toolbarStyle,
   updateFilterFunc,
 }: {
-  toolbarStyle: string;
   updateFilterFunc: (statuses: Status[]) => void;
 }) => {
   const [selectedStatuses, setSelectedStatuses] = useState(
@@ -370,90 +337,70 @@ const ToolbarFilterButton = ({
   };
 
   return (
-    <UncontrolledDropdown nav inNavbar>
-      <div className={css(styles.buttonsBar)}>
-        <DropdownToggle nav className={toolbarStyle}>
-          <FontAwesomeIcon
-            key="toolbar-filter"
-            icon="filter"
-            title="Choose filter"
-            className={css(styles.toolbarButton)}
-          />
-        </DropdownToggle>
-      </div>
-      <DropdownMenu className={css(styles.dropdown)}>
-        <DropdownItem header>Filter by status</DropdownItem>
-        <DropdownItem toggle={false} className={css(styles.dropdownItem)}>
-          <Label check className={css(styles.filterLabel)}>
-            <Input
-              type="checkbox"
-              checked={allSelected}
-              onChange={toggleSelectAll}
-            />{" "}
-            {allSelected ? "Unselect all" : "Select all"}
-          </Label>
-        </DropdownItem>
-        <DropdownItem divider />
-        {FILTER_STATUS_GROUPS.map((group, groupIdx) => {
-          const allGroupSelected = group.statuses.every((s) =>
-            selectedStatuses.has(s)
-          );
-          const toggleGroup = () => {
-            const next = new Set(selectedStatuses);
-            if (allGroupSelected) {
-              group.statuses.forEach((s) => next.delete(s));
-            } else {
-              group.statuses.forEach((s) => next.add(s));
-            }
-            setSelectedStatuses(next);
-            updateFilterFunc([...next]);
-          };
-          return (
-            <React.Fragment key={group.label}>
-              <DropdownItem toggle={false} className={css(styles.dropdownItem)}>
-                <Label
-                  check
-                  className={css(styles.filterLabel, styles[group.colorStyle])}
-                >
-                  <Input
-                    type="checkbox"
-                    checked={allGroupSelected}
-                    onChange={toggleGroup}
-                  />{" "}
-                  {group.label}
-                </Label>
-              </DropdownItem>
-              {group.statuses.length > 1 &&
-                group.statuses.map((status) => (
-                  <DropdownItem
-                    key={status}
-                    toggle={false}
-                    className={css(styles.dropdownItem)}
+    <ToolbarDropdown icon="filter" title="Choose filter">
+      <DropdownHeader>Filter by status</DropdownHeader>
+      <DropdownItem>
+        <label style={styles.filterLabel}>
+          <CheckInput
+            type="checkbox"
+            checked={allSelected}
+            onChange={toggleSelectAll}
+          />{" "}
+          {allSelected ? "Unselect all" : "Select all"}
+        </label>
+      </DropdownItem>
+      <DropdownDivider />
+      {FILTER_STATUS_GROUPS.map((group, groupIdx) => {
+        const allGroupSelected = group.statuses.every((s) =>
+          selectedStatuses.has(s)
+        );
+        const toggleGroup = () => {
+          const next = new Set(selectedStatuses);
+          if (allGroupSelected) {
+            group.statuses.forEach((s) => next.delete(s));
+          } else {
+            group.statuses.forEach((s) => next.add(s));
+          }
+          setSelectedStatuses(next);
+          updateFilterFunc([...next]);
+        };
+        return (
+          <React.Fragment key={group.label}>
+            <DropdownItem>
+              <label
+                style={{ ...styles.filterLabel, ...styles[group.colorStyle] }}
+              >
+                <CheckInput
+                  type="checkbox"
+                  checked={allGroupSelected}
+                  onChange={toggleGroup}
+                />{" "}
+                {group.label}
+              </label>
+            </DropdownItem>
+            {group.statuses.length > 1 &&
+              group.statuses.map((status) => (
+                <DropdownItem key={status}>
+                  <label
+                    style={{
+                      ...styles.filterLabel,
+                      ...styles.filterLabel_indent2,
+                    }}
                   >
-                    <Label
-                      check
-                      className={css(
-                        styles.filterLabel,
-                        styles.filterLabel_indent2
-                      )}
-                    >
-                      <Input
-                        type="checkbox"
-                        checked={selectedStatuses.has(status)}
-                        onChange={() => toggleStatus(status)}
-                      />{" "}
-                      {status}
-                    </Label>
-                  </DropdownItem>
-                ))}
-              {groupIdx < FILTER_STATUS_GROUPS.length - 1 && (
-                <DropdownItem divider />
-              )}
-            </React.Fragment>
-          );
-        })}
-      </DropdownMenu>
-    </UncontrolledDropdown>
+                    <CheckInput
+                      type="checkbox"
+                      checked={selectedStatuses.has(status)}
+                      onChange={() => toggleStatus(status)}
+                    />{" "}
+                    {status}
+                  </label>
+                </DropdownItem>
+              ))}
+            {groupIdx < FILTER_STATUS_GROUPS.length - 1 && <DropdownDivider />}
+          </React.Fragment>
+        );
+      })}
+    </ToolbarDropdown>
   );
 };
 
@@ -470,21 +417,21 @@ const ToolbarTagsButton = ({
 
   const toolbarButtonStyle = displayTags
     ? getToggledButtonStyle(status)
-    : css(styles.toolbarButton);
+    : undefined;
   const iconTooltip = displayTags ? "Hide tags" : "Display tags";
 
   return (
-    <NavItem>
-      <div className={css(styles.buttonsBar)}>
-        <FontAwesomeIcon
+    <li>
+      <div style={styles.buttonsBar}>
+        <ToolbarIcon
           key="toolbar-tags"
-          className={toolbarButtonStyle}
+          sx={toolbarButtonStyle}
           icon="tags"
           title={iconTooltip}
           onClick={toggleTagsDisplay}
         />
       </div>
-    </NavItem>
+    </li>
   );
 };
 
@@ -500,30 +447,28 @@ const ToolbarInfoButton = ({ report }: Pick<ToolbarProps, "report">) => {
 
   return (
     <>
-      <NavItem>
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li>
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-info"
-            className={css(styles.toolbarButton)}
             icon="info"
             title="Info"
             onClick={toggleInfoOnClick}
           />
         </div>
-      </NavItem>
+      </li>
       <Modal
-        isOpen={infoModal}
-        toggle={toggleInfoOnClick}
+        open={infoModal}
+        onClose={toggleInfoOnClick}
+        title="Information"
         size="lg"
-        className="infoModal"
-      >
-        <ModalHeader toggle={toggleInfoOnClick}>Information</ModalHeader>
-        <ModalBody>{getInfoTable(report)}</ModalBody>
-        <ModalFooter>
-          <Button color="light" onClick={toggleInfoOnClick}>
+        footer={
+          <FilledButton colour="light" onClick={toggleInfoOnClick}>
             Close
-          </Button>
-        </ModalFooter>
+          </FilledButton>
+        }
+      >
+        {getInfoTable(report)}
       </Modal>
     </>
   );
@@ -545,8 +490,8 @@ const ToolbarFilterBox = ({
 >) => {
   return (
     <div
-      className={css(styles.filterBox)}
       style={{
+        ...styles.filterBox,
         width: filterBoxWidth,
       }}
     >
@@ -558,6 +503,28 @@ const ToolbarFilterBox = ({
       />
     </div>
   );
+};
+
+const navbarStyle = {
+  position: "relative",
+  display: "flex",
+  alignItems: "center",
+};
+
+const buttonsStyle = {
+  display: "none",
+  flexGrow: 1,
+  alignItems: "center",
+  "@media (min-width: 768px)": {
+    display: "flex",
+  },
+};
+
+const buttonListStyle = {
+  display: "flex",
+  margin: "0 0 0 auto",
+  padding: 0,
+  listStyle: "none",
 };
 
 /**
@@ -575,7 +542,7 @@ const Toolbar = (props: ToolbarProps) => {
     ) : null;
 
   return (
-    <Navbar light expand="md" container={false} className={css(styles.toolbar)}>
+    <Box component="nav" sx={navbarStyle}>
       <ToolbarFilterBox
         filterBoxWidth={props.filterBoxWidth}
         handleNavFilter={props.handleNavFilter}
@@ -583,8 +550,8 @@ const Toolbar = (props: ToolbarProps) => {
         report={props.report}
         onExtendedSearchNavigate={props.onExtendedSearchNavigate}
       />
-      <Collapse isOpen={false} navbar className={toolbarStyle}>
-        <Nav navbar className="ms-auto">
+      <Box sx={buttonsStyle} style={toolbarStyle}>
+        <ul style={buttonListStyle}>
           {panelViewSwitch}
           <ToolbarExpandButtons
             expandStatus={props.expandStatus}
@@ -592,45 +559,40 @@ const Toolbar = (props: ToolbarProps) => {
             status={props.status}
           />
           {props.extraButtons}
-          <ToolbarPreferencesButton toolbarStyle={toolbarStyle} />
-          <ToolbarFilterButton
-            toolbarStyle={toolbarStyle}
-            updateFilterFunc={props.updateFilterFunc}
-          />
+          <ToolbarPreferencesButton />
+          <ToolbarFilterButton updateFilterFunc={props.updateFilterFunc} />
           <ToolbarTagsButton
             status={props.status}
             updateTagsDisplayFunc={props.updateTagsDisplayFunc}
           />
           <ToolbarInfoButton report={props.report} />
-          <NavItem>
-            <div className={css(styles.buttonsBar)}>
-              <FontAwesomeIcon
+          <li>
+            <div style={styles.buttonsBar}>
+              <ToolbarIcon
                 key="toolbar-print"
-                className={css(styles.toolbarButton)}
                 icon="print"
                 title="Print page"
                 onClick={window.print}
               />
             </div>
-          </NavItem>
-          <NavItem>
+          </li>
+          <li>
             <a
               href="http://testplan.readthedocs.io"
               rel="noopener noreferrer"
               target="_blank"
-              className={css(styles.buttonsBar)}
+              style={styles.buttonsBar}
             >
-              <FontAwesomeIcon
+              <ToolbarIcon
                 key="toolbar-document"
-                className={css(styles.toolbarButton)}
                 icon="book"
                 title="Documentation"
               />
             </a>
-          </NavItem>
-        </Nav>
-      </Collapse>
-    </Navbar>
+          </li>
+        </ul>
+      </Box>
+    </Box>
   );
 };
 
@@ -640,16 +602,16 @@ const Toolbar = (props: ToolbarProps) => {
 const getToolbarStyle = (status?: Status | null) => {
   switch (status && STATUS_CATEGORY[status]) {
     case "passed":
-      return css(styles.toolbar, styles.toolbarPassed);
+      return styles.toolbarPassed;
     case "failed":
     case "error":
-      return css(styles.toolbar, styles.toolbarFailed);
+      return styles.toolbarFailed;
     case "unstable":
     case "xfail":
     case "xpass":
-      return css(styles.toolbar, styles.toolbarUnstable);
+      return styles.toolbarUnstable;
     default:
-      return css(styles.toolbar, styles.toolbarUnknown);
+      return styles.toolbarUnknown;
   }
 };
 
@@ -659,16 +621,16 @@ const getToolbarStyle = (status?: Status | null) => {
 const getToggledButtonStyle = (status?: Status | null) => {
   switch (status && STATUS_CATEGORY[status]) {
     case "passed":
-      return css(styles.toolbarButton, styles.toolbarButtonToggledPassed);
+      return styles.toolbarButtonToggledPassed;
     case "failed":
     case "error":
-      return css(styles.toolbarButton, styles.toolbarButtonToggledFailed);
+      return styles.toolbarButtonToggledFailed;
     case "unstable":
     case "xfail":
     case "xpass":
-      return css(styles.toolbarButton, styles.toolbarButtonToggledUnstable);
+      return styles.toolbarButtonToggledUnstable;
     default:
-      return css(styles.toolbarButton, styles.toolbarButtonToggledUnknown);
+      return styles.toolbarButtonToggledUnknown;
   }
 };
 
@@ -703,8 +665,8 @@ const getInfoTable = (report?: TestplanReport | null) => {
 
     return (
       <tr key={i}>
-        <td className={css(styles.infoTableKey)}>{item[0]}</td>
-        <td className={css(styles.infoTableValue)}>{cell}</td>
+        <td style={styles.infoTableKey}>{item[0]}</td>
+        <td style={styles.infoTableValue}>{cell}</td>
       </tr>
     );
   });
@@ -733,9 +695,11 @@ const getInfoTable = (report?: TestplanReport | null) => {
     }
   }
   return (
-    <Table bordered responsive className={css(styles.infoTable)}>
-      <tbody>{infoList}</tbody>
-    </Table>
+    <div style={{ overflowX: "auto" }}>
+      <BorderedTable style={styles.infoTable}>
+        <tbody>{infoList}</tbody>
+      </BorderedTable>
+    </div>
   );
 };
 

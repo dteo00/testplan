@@ -1,5 +1,10 @@
-import React, { Component, createRef, type ReactNode } from "react";
-import { StyleSheet, css } from "aphrodite";
+import React, {
+  Component,
+  createRef,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import Tooltip from "@mui/material/Tooltip";
 import { DebounceInput } from "react-debounce-input";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -15,7 +20,7 @@ import type { ExtendedSearch } from "./ExtendedSearchDropdown";
 import { RED } from "../Common/defaults";
 import type { TestplanReport } from "../Common/types";
 import type { NavFilter } from "../Report/reportFilter";
-import { Popover, PopoverHeader, PopoverBody, Table } from "reactstrap";
+import BorderedTable from "../Common/BorderedTable";
 
 interface FilterBoxProps {
   /** Function to handle expressions entered into the Filter box */
@@ -41,7 +46,6 @@ interface FilterBoxState {
  */
 class FilterBox extends Component<FilterBoxProps, FilterBoxState> {
   inputField = createRef<HTMLDivElement>();
-  helpIcon = createRef<HTMLSpanElement>();
   extendedSearchIcon = createRef<HTMLSpanElement>();
   helpText: ReactNode;
 
@@ -140,20 +144,20 @@ class FilterBox extends Component<FilterBoxProps, FilterBoxState> {
   }
 
   errorHighlight() {
-    return this.hasError() && styles.parseErrorHighlight;
+    return this.hasError() ? styles.parseErrorHighlight : undefined;
   }
 
   render() {
     const { onExtendedSearchNavigate } = this.props;
 
     return (
-      <div className={css(styles.searchBox)}>
-        <span className={css(styles.searchBoxIcon)}>
+      <div style={styles.searchBox}>
+        <span style={styles.searchBoxIcon}>
           <FontAwesomeIcon key="search" icon={faSearch} title="Search" />
         </span>
-        <div className={css(styles.searchBoxInner)} ref={this.inputField}>
+        <div style={styles.searchBoxInner} ref={this.inputField}>
           <DebounceInput
-            className={css(styles.searchBoxInput, this.errorHighlight())}
+            style={{ ...styles.searchBoxInput, ...this.errorHighlight() }}
             placeholder="Search for tests, or tags..."
             value={this.props.filterText ?? undefined}
             minLength={2}
@@ -161,36 +165,37 @@ class FilterBox extends Component<FilterBoxProps, FilterBoxState> {
             onChange={(event) => this.onFilterChange(event)}
           />
         </div>
-        <span
-          className={css(styles.searchBoxInfoIcon, this.errorHighlight())}
-          onClick={this.toggleHelp}
-          ref={this.helpIcon}
-        >
-          <FontAwesomeIcon
-            key="toolbar-info"
-            icon={this.hasError() ? faExclamationCircle : faQuestionCircle}
-            title={
-              (this.hasError() ? this.state.parserError + " " : "") +
-              "Click for help"
-            }
-          />
-        </span>
-        <Popover
+        <Tooltip
+          open={this.state.showHelp}
           placement="bottom"
-          className={css(styles.widePopover)}
-          isOpen={this.state.showHelp}
-          target={this.helpIcon}
-          toggle={this.toggleHelp}
-          fade={false}
+          disableHoverListener
+          disableFocusListener
+          disableTouchListener
+          title={
+            <>
+              <h3 style={styles.helpHeader}>How to search</h3>
+              <div style={styles.helpBody}>{this.helpText}</div>
+            </>
+          }
+          slotProps={helpSlotProps}
         >
-          <PopoverHeader>How to search</PopoverHeader>
-          <PopoverBody className={css(styles.scrollablePopover)}>
-            {this.helpText}
-          </PopoverBody>
-        </Popover>
+          <span
+            style={{ ...styles.searchBoxInfoIcon, ...this.errorHighlight() }}
+            onClick={this.toggleHelp}
+          >
+            <FontAwesomeIcon
+              key="toolbar-info"
+              icon={this.hasError() ? faExclamationCircle : faQuestionCircle}
+              title={
+                (this.hasError() ? this.state.parserError + " " : "") +
+                "Click for help"
+              }
+            />
+          </span>
+        </Tooltip>
         {onExtendedSearchNavigate && (
           <span
-            className={css(styles.searchBoxExtendedIcon)}
+            style={styles.searchBoxExtendedIcon}
             onClick={this.toggleExtendedSearch}
             ref={this.extendedSearchIcon}
           >
@@ -326,7 +331,7 @@ class FilterBox extends Component<FilterBoxProps, FilterBoxState> {
       </tr>
     );
     return (
-      <Table striped bordered>
+      <BorderedTable sx={stripedRows}>
         <thead>
           <tr>
             <th>What you can search by</th>
@@ -334,12 +339,43 @@ class FilterBox extends Component<FilterBoxProps, FilterBoxState> {
           </tr>
         </thead>
         <tbody>{descriptions.map(OperatorRow)}</tbody>
-      </Table>
+      </BorderedTable>
     );
   }
 }
 
-const styles = StyleSheet.create({
+const helpSlotProps = {
+  tooltip: {
+    sx: {
+      width: "600px",
+      maxWidth: "50vw",
+      padding: 0,
+      color: "#212529",
+      textAlign: "left",
+      backgroundColor: "white",
+      backgroundClip: "padding-box",
+      border: "1px solid rgba(0, 0, 0, 0.175)",
+      borderRadius: "0.5rem",
+    },
+  },
+  arrow: {
+    sx: {
+      fontSize: "1rem",
+      color: "white",
+      "&::before": {
+        border: "1px solid rgba(0, 0, 0, 0.175)",
+      },
+    },
+  },
+};
+
+const stripedRows = {
+  "& > tbody > tr:nth-of-type(odd) > *": {
+    backgroundColor: "#f2f2f2",
+  },
+};
+
+const styles = {
   searchBox: {
     height: "100%",
     padding: "0.4em",
@@ -371,16 +407,19 @@ const styles = StyleSheet.create({
   parseErrorHighlight: {
     color: RED,
   },
-  widePopover: {
-    ":defined .popover": {
-      width: "600px",
-      maxWidth: "50vw",
-    },
+  helpHeader: {
+    marginBottom: 0,
+    padding: "0.5rem 1rem",
+    fontSize: "1rem",
+    backgroundColor: "#e9ecef",
+    borderBottom: "1px solid rgba(0, 0, 0, 0.175)",
+    borderRadius: "calc(0.5rem - 1px) calc(0.5rem - 1px) 0 0",
   },
-  scrollablePopover: {
+  helpBody: {
+    padding: "1rem",
     overflowY: "auto",
     maxHeight: "80vh",
   },
-});
+} satisfies Record<string, CSSProperties>;
 
 export default FilterBox;

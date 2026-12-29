@@ -4,11 +4,12 @@ import React, {
   useEffect,
   useRef,
   type ChangeEvent,
+  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type RefObject,
 } from "react";
 import _ from "lodash";
-import { StyleSheet, css } from "aphrodite";
+import { styled } from "@mui/material/styles";
 
 import type {
   ReportEntry,
@@ -411,51 +412,42 @@ const ExtendedSearchDropdown = ({
   return (
     <div
       ref={dropdownRef}
-      className={css(styles.dropdown)}
+      style={styles.dropdown}
       role="dialog"
       aria-label="Extended Search"
     >
       {/* Test/Multitest (Optional) */}
-      <div className={css(styles.section)}>
-        <label className={css(styles.label)}>Test (Optional)</label>
-        <select
-          className={css(styles.select)}
-          value={selectedTest}
-          onChange={handleTestChange}
-        >
+      <div style={styles.section}>
+        <label style={styles.label}>Test (Optional)</label>
+        <Select value={selectedTest} onChange={handleTestChange}>
           <option value="">-- All Tests --</option>
           {uniqueTestNames.map((name) => (
             <option key={name} value={name}>
               {name}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {/* Testsuite (Optional) */}
-      <div className={css(styles.section)}>
-        <label className={css(styles.label)}>Testsuite (Optional)</label>
-        <select
-          className={css(styles.select)}
-          value={selectedTestsuite}
-          onChange={handleTestsuiteChange}
-        >
+      <div style={styles.section}>
+        <label style={styles.label}>Testsuite (Optional)</label>
+        <Select value={selectedTestsuite} onChange={handleTestsuiteChange}>
           <option value="">-- All Testsuites --</option>
           {uniqueTestsuiteNames.map((name) => (
             <option key={name} value={name}>
               {name}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {/* Testcase (Mandatory) */}
-      <div className={css(styles.section)}>
-        <label className={css(styles.label)}>Testcase</label>
+      <div style={styles.section}>
+        <label style={styles.label}>Testcase</label>
         <div>
-          <input
+          <Input
             type="text"
-            className={css(styles.select)}
             placeholder="Type to search or select..."
             value={searchText}
             onChange={handleTestcaseSearch}
@@ -469,29 +461,24 @@ const ExtendedSearchDropdown = ({
           {showTestcaseOptions && (
             <div
               id={testcaseOptionsId}
-              className={css(styles.testcaseOptions)}
+              style={styles.testcaseOptions}
               role="listbox"
             >
               {filteredTestcaseNames.length === 0 ? (
-                <div className={css(styles.noResults)}>
-                  No matching testcases found
-                </div>
+                <div style={styles.noResults}>No matching testcases found</div>
               ) : (
                 filteredTestcaseNames.map((name) => (
-                  <button
+                  <Option
                     key={name}
                     type="button"
-                    className={css(
-                      styles.testcaseOption,
-                      name === selectedTestcase && styles.selectedOption
-                    )}
+                    sx={name === selectedTestcase ? highlight : undefined}
                     role="option"
                     aria-selected={name === selectedTestcase}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleTestcaseSelect(name)}
                   >
                     {name}
-                  </button>
+                  </Option>
                 ))
               )}
             </div>
@@ -501,16 +488,16 @@ const ExtendedSearchDropdown = ({
 
       {/* Parameter Filters */}
       {selectedTestcase && paramKeys.length > 0 && (
-        <div className={css(styles.section)}>
-          <label className={css(styles.label)}>Filter by Parameters</label>
-          <div className={css(styles.paramsGrid)}>
+        <div style={styles.section}>
+          <label style={styles.label}>Filter by Parameters</label>
+          <div style={styles.paramsGrid}>
             {paramKeys.map((key) => (
-              <div key={key} className={css(styles.paramItem)}>
-                <label className={css(styles.paramLabel)}>
+              <div key={key}>
+                <label style={styles.paramLabel}>
                   {key.replace(/_/g, " ")}
                 </label>
-                <select
-                  className={css(styles.select, styles.paramSelect)}
+                <Select
+                  style={{ marginBottom: 0 }}
                   value={
                     key in selectedParams
                       ? paramValueToken(selectedParams[key])
@@ -527,7 +514,7 @@ const ExtendedSearchDropdown = ({
                       {formatParamValue(val)}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             ))}
           </div>
@@ -536,8 +523,8 @@ const ExtendedSearchDropdown = ({
 
       {/* No params message */}
       {selectedTestcase && paramKeys.length === 0 && (
-        <div className={css(styles.section)}>
-          <div className={css(styles.noResults)}>
+        <div style={styles.section}>
+          <div style={styles.noResults}>
             {isParametrized
               ? "Parameter data is unavailable in this report. "
               : "No parameters found. "}
@@ -548,28 +535,21 @@ const ExtendedSearchDropdown = ({
 
       {/* Results */}
       {selectedTestcase && (
-        <div className={css(styles.section, styles.lastSection)}>
-          <label className={css(styles.label)}>
+        <div style={{ ...styles.section, ...styles.lastSection }}>
+          <label style={styles.label}>
             Permutations ({filteredPermutations.length})
           </label>
           <div
-            className={css(styles.results)}
+            style={styles.results}
             role="listbox"
             aria-label="Matching permutations"
           >
             {filteredPermutations.length === 0 ? (
-              <div className={css(styles.noResults)}>
-                No matching permutations found
-              </div>
+              <div style={styles.noResults}>No matching permutations found</div>
             ) : (
-              filteredPermutations.map((perm, index) => (
-                <div
+              filteredPermutations.map((perm) => (
+                <Result
                   key={perm.entry.uids?.join("/")}
-                  className={css(
-                    styles.resultItem,
-                    index === filteredPermutations.length - 1 &&
-                      styles.lastResultItem
-                  )}
                   role="option"
                   aria-selected={false}
                   tabIndex={0}
@@ -578,7 +558,7 @@ const ExtendedSearchDropdown = ({
                   title={`Navigate to ${perm.entry.name}`}
                 >
                   {perm.entry.name}
-                </div>
+                </Result>
               ))
             )}
           </div>
@@ -587,25 +567,70 @@ const ExtendedSearchDropdown = ({
 
       {/* Prompt when no testcase selected */}
       {!selectedTestcase && hasTestcases && (
-        <div className={css(styles.noResults)}>
+        <div style={styles.noResults}>
           Select a testcase to see permutations
         </div>
       )}
 
       {/* Loading or empty */}
-      {!report && (
-        <div className={css(styles.noResults)}>Loading report data...</div>
-      )}
+      {!report && <div style={styles.noResults}>Loading report data...</div>}
       {report && !hasTestcases && (
-        <div className={css(styles.noResults)}>
-          No testcases found in report
-        </div>
+        <div style={styles.noResults}>No testcases found in report</div>
       )}
     </div>
   );
 };
 
-const styles = StyleSheet.create({
+const highlight = { backgroundColor: "#1976d2", color: "#fff" };
+
+const fieldStyle = {
+  width: "100%",
+  padding: "8px 12px",
+  marginBottom: "8px",
+  border: "1px solid #c0c0c0",
+  borderRadius: "4px",
+  fontSize: "14px",
+  backgroundColor: "#fff",
+  cursor: "pointer",
+  "&:focus": {
+    outline: "none",
+    borderColor: "#007bff",
+    boxShadow: "0 0 0 2px rgba(0, 123, 255, 0.25)",
+  },
+};
+
+const Select = styled("select")(fieldStyle);
+const Input = styled("input")(fieldStyle);
+
+const Option = styled("button")({
+  display: "block",
+  width: "100%",
+  padding: "8px 12px",
+  border: "none",
+  borderBottom: "1px solid #e8e8e8",
+  backgroundColor: "#fff",
+  color: "#333",
+  fontSize: "13px",
+  textAlign: "left",
+  cursor: "pointer",
+  "&:last-child": { borderBottom: "none" },
+  "&:hover": highlight,
+});
+
+const Result = styled("div")({
+  padding: "10px 12px",
+  cursor: "pointer",
+  borderBottom: "1px solid #e8e8e8",
+  fontSize: "13px",
+  fontFamily: "monospace",
+  backgroundColor: "#fff",
+  color: "#333",
+  transition: "background-color 0.15s ease, color 0.15s ease",
+  "&:last-child": { borderBottom: "none" },
+  "&:hover": highlight,
+});
+
+const styles = {
   dropdown: {
     position: "absolute",
     top: "100%",
@@ -623,21 +648,6 @@ const styles = StyleSheet.create({
     zIndex: 1000,
     padding: "16px",
   },
-  select: {
-    width: "100%",
-    padding: "8px 12px",
-    marginBottom: "8px",
-    border: "1px solid #c0c0c0",
-    borderRadius: "4px",
-    fontSize: "14px",
-    backgroundColor: "#fff",
-    cursor: "pointer",
-    ":focus": {
-      outline: "none",
-      borderColor: "#007bff",
-      boxShadow: "0 0 0 2px rgba(0, 123, 255, 0.25)",
-    },
-  },
   testcaseOptions: {
     maxHeight: "220px",
     overflowY: "auto",
@@ -645,21 +655,6 @@ const styles = StyleSheet.create({
     borderRadius: "4px",
     backgroundColor: "#fff",
   },
-  testcaseOption: {
-    display: "block",
-    width: "100%",
-    padding: "8px 12px",
-    border: "none",
-    borderBottom: "1px solid #e8e8e8",
-    backgroundColor: "#fff",
-    color: "#333",
-    fontSize: "13px",
-    textAlign: "left",
-    cursor: "pointer",
-    ":last-child": { borderBottom: "none" },
-    ":hover": { backgroundColor: "#1976d2", color: "#fff" },
-  },
-  selectedOption: { backgroundColor: "#1976d2", color: "#fff" },
   label: {
     display: "block",
     marginBottom: "6px",
@@ -682,18 +677,6 @@ const styles = StyleSheet.create({
     borderRadius: "4px",
     backgroundColor: "#fafafa",
   },
-  resultItem: {
-    padding: "10px 12px",
-    cursor: "pointer",
-    borderBottom: "1px solid #e8e8e8",
-    fontSize: "13px",
-    fontFamily: "monospace",
-    backgroundColor: "#fff",
-    color: "#333",
-    transition: "background-color 0.15s ease, color 0.15s ease",
-    ":hover": { backgroundColor: "#1976d2", color: "#ffffff" },
-  },
-  lastResultItem: { borderBottom: "none" },
   noResults: {
     padding: "16px",
     color: "#888",
@@ -707,7 +690,6 @@ const styles = StyleSheet.create({
     gridTemplateColumns: "1fr 1fr",
     gap: "12px",
   },
-  paramItem: { marginBottom: 0 },
   paramLabel: {
     display: "block",
     marginBottom: "4px",
@@ -716,8 +698,7 @@ const styles = StyleSheet.create({
     color: "#666",
     textTransform: "capitalize",
   },
-  paramSelect: { marginBottom: 0 },
-});
+} satisfies Record<string, CSSProperties>;
 
 export default ExtendedSearchDropdown;
 

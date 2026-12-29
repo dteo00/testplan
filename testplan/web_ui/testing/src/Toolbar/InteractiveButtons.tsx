@@ -2,19 +2,7 @@
  * Toolbar buttons used for the interactive report.
  */
 import React, { useState, type Dispatch, type SetStateAction } from "react";
-import {
-  NavItem,
-  Modal,
-  ModalHeader,
-  ModalBody,
-  Spinner,
-  Table,
-  Input,
-  Label,
-  Button,
-  FormGroup,
-} from "reactstrap";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Box from "@mui/material/Box";
 import {
   faSync,
   faFastBackward,
@@ -24,10 +12,14 @@ import {
   faPowerOff,
 } from "@fortawesome/free-solid-svg-icons";
 import { format as dateFormat } from "date-fns";
-import { css } from "aphrodite";
 import axios from "axios";
 
+import BorderedTable from "../Common/BorderedTable";
+import CheckInput from "../Common/CheckInput";
+import FilledButton from "../Common/FilledButton";
+import Modal from "../Common/Modal";
 import styles from "./navStyles";
+import ToolbarIcon from "./ToolbarIcon";
 
 const saveReportUrl = `/api/v1/interactive/report/export`;
 
@@ -43,31 +35,30 @@ export const ReloadButton = (props: {
 }) => {
   if (props.reloading) {
     return (
-      <NavItem key="reload-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="reload-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-reload"
-            className={css(styles.toolbarButton, styles.toolbarInactive)}
+            sx={styles.toolbarInactive}
             icon={faSync}
             title="Reloading..."
             spin
           />
         </div>
-      </NavItem>
+      </li>
     );
   } else {
     return (
-      <NavItem key="reload-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="reload-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-reload"
-            className={css(styles.toolbarButton)}
             icon={faSync}
             title="Reload code"
             onClick={props.reloadCbk}
           />
         </div>
-      </NavItem>
+      </li>
     );
   }
 };
@@ -84,30 +75,29 @@ export const ResetButton = (props: {
 }) => {
   if (props.resetting) {
     return (
-      <NavItem key="reset-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="reset-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-reset"
-            className={css(styles.toolbarButton, styles.toolbarInactive)}
+            sx={styles.toolbarInactive}
             icon={faFastBackward}
             title="Resetting..."
           />
         </div>
-      </NavItem>
+      </li>
     );
   } else {
     return (
-      <NavItem key="reset-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="reset-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-reset"
-            className={css(styles.toolbarButton)}
             icon={faFastBackward}
             title="Reset all MultiTest environments and reports"
             onClick={props.resetStateCbk}
           />
         </div>
-      </NavItem>
+      </li>
     );
   }
 };
@@ -124,30 +114,29 @@ export const AbortButton = (props: {
 }) => {
   if (props.aborting) {
     return (
-      <NavItem key="abort-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="abort-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-abort"
-            className={css(styles.toolbarButton, styles.toolbarInactive)}
+            sx={styles.toolbarInactive}
             icon={faPowerOff}
             title="Aborting..."
           />
         </div>
-      </NavItem>
+      </li>
     );
   } else {
     return (
-      <NavItem key="abort-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="abort-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-abort"
-            className={css(styles.toolbarButton)}
             icon={faPowerOff}
             title="Abort Testplan"
             onClick={props.abortCbk}
           />
         </div>
-      </NavItem>
+      </li>
     );
   }
 };
@@ -165,32 +154,31 @@ export const RunAllButton = (props: {
 }) => {
   if (props.running) {
     return (
-      <NavItem key="runall-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="runall-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-runall"
-            className={css(styles.toolbarButton, styles.toolbarInactive)}
+            sx={styles.toolbarInactive}
             icon={faHourglass}
             title="Running tests..."
             spin
           />
         </div>
-      </NavItem>
+      </li>
     );
   } else {
     const title = props.filter ? "Run filtered tests" : "Run all tests";
     return (
-      <NavItem key="runall-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="runall-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-runall"
-            className={css(styles.toolbarButton)}
             icon={faPlay}
             title={title}
             onClick={props.runAllCbk}
           />
         </div>
-      </NavItem>
+      </li>
     );
   }
 };
@@ -251,14 +239,35 @@ const getHistoryTable = (historyExporters: ExportRecord[]) => {
     return (
       <>
         <h5>History:</h5>
-        <Table bordered responsive className={css(styles.infoTable)}>
-          <tbody>{resultList}</tbody>
-        </Table>
+        <div style={{ overflowX: "auto" }}>
+          <BorderedTable style={styles.infoTable}>
+            <tbody>{resultList}</tbody>
+          </BorderedTable>
+        </div>
       </>
     );
   }
 
   return null;
+};
+
+const spinnerStyle = {
+  width: "3rem",
+  height: "3rem",
+  marginX: "auto",
+  border: "0.25em solid",
+  borderRightColor: "transparent",
+  borderRadius: "50%",
+  animation: "spin 0.75s linear infinite",
+  "@keyframes spin": {
+    to: { transform: "rotate(360deg)" },
+  },
+};
+
+const checkStyle = {
+  minHeight: "1.5rem",
+  paddingLeft: "1.5em",
+  marginBottom: "0.125rem",
 };
 
 const ModalRender = (
@@ -269,11 +278,7 @@ const ModalRender = (
   saveReport: () => void
 ) => {
   if (exporterState.available === undefined) {
-    return (
-      <div className="d-flex justify-content-center">
-        <Spinner style={{ width: "3rem", height: "3rem" }} />
-      </div>
-    );
+    return <Box role="status" aria-label="Loading" sx={spinnerStyle} />;
   }
 
   if (exporterState.available.length === 0) {
@@ -281,10 +286,11 @@ const ModalRender = (
   }
 
   const availableExporters = exporterState.available.map((item, i) => (
-    <FormGroup check key={`available-exporters-${i}`}>
-      <Label check>
-        <Input
+    <div style={checkStyle} key={`available-exporters-${i}`}>
+      <label>
+        <CheckInput
           type="checkbox"
+          style={{ float: "left", marginLeft: "-1.5em" }}
           checked={checkedExporters[item]}
           onChange={(e) => {
             setCheckedExporters((prev) => {
@@ -295,8 +301,8 @@ const ModalRender = (
           }}
         />{" "}
         {item}
-      </Label>
-    </FormGroup>
+      </label>
+    </div>
   ));
 
   return (
@@ -312,13 +318,13 @@ const ModalRender = (
       {availableExporters}
 
       <br />
-      <Button
+      <FilledButton
         onClick={saveReport}
         disabled={modalState.saveButtonDisable}
-        color="primary"
+        colour="primary"
       >
         Save
-      </Button>
+      </FilledButton>
       <hr />
       {getHistoryTable(exporterState.history)}
     </>
@@ -403,33 +409,29 @@ export const SaveButton = () => {
 
   return (
     <>
-      <NavItem key="save-button">
-        <div className={css(styles.buttonsBar)}>
-          <FontAwesomeIcon
+      <li key="save-button">
+        <div style={styles.buttonsBar}>
+          <ToolbarIcon
             key="toolbar-save"
-            className={css(styles.toolbarButton)}
             icon={faSave}
             title="Save report"
             onClick={showSaveDialog}
           />
         </div>
-      </NavItem>
+      </li>
       <Modal
-        isOpen={modalState.isShow}
-        toggle={modalToggle}
-        className="SaveModal"
+        open={modalState.isShow}
+        onClose={modalToggle}
+        title="Save report"
         size="xl"
       >
-        <ModalHeader toggle={modalToggle}>Save report</ModalHeader>
-        <ModalBody>
-          {ModalRender(
-            exporterState,
-            modalState,
-            checkedExporters,
-            setCheckedExporters,
-            saveReport
-          )}
-        </ModalBody>
+        {ModalRender(
+          exporterState,
+          modalState,
+          checkedExporters,
+          setCheckedExporters,
+          saveReport
+        )}
       </Modal>
     </>
   );

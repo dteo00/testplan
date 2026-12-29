@@ -1,6 +1,6 @@
 import React, { type ComponentProps } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { COLUMN_WIDTH, EXPAND_STATUS } from "../../Common/defaults";
+import { BLACK, COLUMN_WIDTH, EXPAND_STATUS, RED } from "../../Common/defaults";
 
 import type { Status } from "../../Common/types";
 import Toolbar from "../Toolbar";
@@ -39,14 +39,19 @@ describe("Toolbar", () => {
   });
 
   it.each<[Status, string]>([
-    ["failed", "toolbarFailed"],
-    ["unknown", "toolbarUnknown"],
-  ])("uses the matching style when status is %s", (status, style) => {
-    const { container } = render(<Toolbar {...props} status={status} />);
-    expect(container.querySelector(".navbar-collapse")?.className).toMatch(
-      new RegExp(`toolbar.+${style}`)
-    );
-  });
+    ["failed", RED],
+    ["unknown", BLACK],
+  ])(
+    "uses the matching colour when status is %s",
+    (status, backgroundColor) => {
+      render(<Toolbar {...props} status={status} />);
+      expect(
+        screen.getAllByRole("list", { hidden: true })[0].parentElement
+      ).toHaveStyle({
+        backgroundColor,
+      });
+    }
+  );
 
   it("inserts extra buttons into the toolbar", () => {
     const runAllCbk = vi.fn();

@@ -1,7 +1,7 @@
 /**
  * Styles for the toolbar component.
  */
-import { StyleSheet } from "aphrodite";
+import type { CSSProperties } from "react";
 
 import {
   GREEN,
@@ -14,10 +14,7 @@ import {
   DARK_GREY,
 } from "../Common/defaults";
 
-const styles = StyleSheet.create({
-  toolbar: {
-    padding: "0",
-  },
+const styles = {
   filterBox: {
     float: "left",
     height: "100%",
@@ -32,11 +29,11 @@ const styles = StyleSheet.create({
     width: "100%",
     cursor: "pointer",
     padding: "0.2em",
-    "padding-right": "1em",
-    "margin-left": "2em",
+    paddingRight: "1em",
+    marginLeft: "2em",
   },
   filterLabel_indent1: {
-    "margin-left": "3em",
+    marginLeft: "3em",
   },
   filterGroupRed: {
     color: RED,
@@ -55,27 +52,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   filterLabel_indent2: {
-    "margin-left": "4em",
-  },
-  dropdownItem: {
-    overflow: "hidden",
-    padding: "0",
-    ":focus": {
-      outline: "0",
-    },
-  },
-  toolbarButton: {
-    textDecoration: "none",
-    position: "relative",
-    display: "inline-block",
-    height: "2.5em",
-    width: "2.5em",
-    cursor: "pointer",
-    color: "white",
-    padding: "0.75em 0em 0.75em 0em",
-    ":hover": {
-      color: DARK_GREY,
-    },
+    marginLeft: "4em",
   },
   toolbarInactive: {
     cursor: "auto",
@@ -113,20 +90,17 @@ const styles = StyleSheet.create({
     backgroundColor: DARK_RED,
     color: "white",
   },
-  dropdown: {
-    "margin-top": "-0.3em",
-  },
   infoTable: {
-    "table-layout": "fixed",
+    tableLayout: "fixed",
     width: "100%",
   },
   infoTableKey: {
     width: "25%",
   },
   infoTableValue: {
-    "word-wrap": "break-word",
-    "overflow-wrap": "break-word",
+    wordWrap: "break-word",
+    overflowWrap: "break-word",
   },
-});
+} satisfies Record<string, CSSProperties>;
 
 export default styles;
