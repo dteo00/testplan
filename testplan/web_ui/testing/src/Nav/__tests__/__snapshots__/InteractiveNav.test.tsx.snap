@@ -60,42 +60,42 @@ exports[`Nav with List > renders and matches snapshot 1`] = `
                 </span>
               </span>
               <svg
-                aria-labelledby="svg-inline--fa-title-1"
-                class="svg-inline--fa fa-fast-backward fa-w-16 "
-                data-icon="fast-backward"
+                aria-labelledby="svg-inline--fa-title-:r1:"
+                class="svg-inline--fa fa-backward-fast"
+                data-icon="backward-fast"
                 data-prefix="fas"
                 role="img"
-                style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+                style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
                 viewBox="0 0 512 512"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <title
-                  id="svg-inline--fa-title-1"
+                  id="svg-inline--fa-title-:r1:"
                 >
                   Reset MultiTest environment and report
                 </title>
                 <path
-                  d="M0 436V76c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v151.9L235.5 71.4C256.1 54.3 288 68.6 288 96v131.9L459.5 71.4C480.1 54.3 512 68.6 512 96v320c0 27.4-31.9 41.7-52.5 24.6L288 285.3V416c0 27.4-31.9 41.7-52.5 24.6L64 285.3V436c0 6.6-5.4 12-12 12H12c-6.6 0-12-5.4-12-12z"
+                  d="M493.6 445c-11.2 5.3-24.5 3.6-34.1-4.4L288 297.7 288 416c0 12.4-7.2 23.7-18.4 29s-24.5 3.6-34.1-4.4L64 297.7 64 416c0 17.7-14.3 32-32 32s-32-14.3-32-32L0 96C0 78.3 14.3 64 32 64s32 14.3 32 32l0 118.3L235.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S288 83.6 288 96l0 118.3L459.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S512 83.6 512 96l0 320c0 12.4-7.2 23.7-18.4 29z"
                   fill="currentColor"
                 />
               </svg>
               <svg
-                aria-labelledby="svg-inline--fa-title-2"
-                class="svg-inline--fa fa-play fa-w-14 "
+                aria-labelledby="svg-inline--fa-title-:r3:"
+                class="svg-inline--fa fa-play"
                 data-icon="play"
                 data-prefix="fas"
                 role="img"
-                style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
-                viewBox="0 0 448 512"
+                style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+                viewBox="0 0 384 512"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <title
-                  id="svg-inline--fa-title-2"
+                  id="svg-inline--fa-title-:r3:"
                 >
                   Run tests
                 </title>
                 <path
-                  d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+                  d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
                   fill="currentColor"
                 />
               </svg>
@@ -126,14 +126,14 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
       <ul
         aria-multiselectable="false"
         class="MuiSimpleTreeView-root css-1nq4bj-MuiSimpleTreeView-root"
-        id=":r0:"
+        id=":r4:"
         role="tree"
         style="--TreeView-itemChildrenIndentation: 12px;"
       >
         <li
           aria-expanded="false"
           class="MuiTreeItem-root MuiSimpleTreeView-root css-bahqm2-MuiTreeItem-root"
-          id=":r0:-_dev/bbb"
+          id=":r4:-_dev/bbb"
           role="treeitem"
           style="--TreeView-itemDepth: 0;"
           tabindex="0"
@@ -208,42 +208,42 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
                       </span>
                     </span>
                     <svg
-                      aria-labelledby="svg-inline--fa-title-5"
-                      class="svg-inline--fa fa-fast-backward fa-w-16 "
-                      data-icon="fast-backward"
+                      aria-labelledby="svg-inline--fa-title-:r6:"
+                      class="svg-inline--fa fa-backward-fast"
+                      data-icon="backward-fast"
                       data-prefix="fas"
                       role="img"
-                      style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+                      style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
                       viewBox="0 0 512 512"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <title
-                        id="svg-inline--fa-title-5"
+                        id="svg-inline--fa-title-:r6:"
                       >
                         Reset MultiTest environment and report
                       </title>
                       <path
-                        d="M0 436V76c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v151.9L235.5 71.4C256.1 54.3 288 68.6 288 96v131.9L459.5 71.4C480.1 54.3 512 68.6 512 96v320c0 27.4-31.9 41.7-52.5 24.6L288 285.3V416c0 27.4-31.9 41.7-52.5 24.6L64 285.3V436c0 6.6-5.4 12-12 12H12c-6.6 0-12-5.4-12-12z"
+                        d="M493.6 445c-11.2 5.3-24.5 3.6-34.1-4.4L288 297.7 288 416c0 12.4-7.2 23.7-18.4 29s-24.5 3.6-34.1-4.4L64 297.7 64 416c0 17.7-14.3 32-32 32s-32-14.3-32-32L0 96C0 78.3 14.3 64 32 64s32 14.3 32 32l0 118.3L235.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S288 83.6 288 96l0 118.3L459.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S512 83.6 512 96l0 320c0 12.4-7.2 23.7-18.4 29z"
                         fill="currentColor"
                       />
                     </svg>
                     <svg
-                      aria-labelledby="svg-inline--fa-title-6"
-                      class="svg-inline--fa fa-play fa-w-14 "
+                      aria-labelledby="svg-inline--fa-title-:r8:"
+                      class="svg-inline--fa fa-play"
                       data-icon="play"
                       data-prefix="fas"
                       role="img"
-                      style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
-                      viewBox="0 0 448 512"
+                      style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+                      viewBox="0 0 384 512"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <title
-                        id="svg-inline--fa-title-6"
+                        id="svg-inline--fa-title-:r8:"
                       >
                         Run tests
                       </title>
                       <path
-                        d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+                        d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
                         fill="currentColor"
                       />
                     </svg>

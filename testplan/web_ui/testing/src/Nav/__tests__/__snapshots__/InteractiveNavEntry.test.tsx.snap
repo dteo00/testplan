@@ -44,22 +44,22 @@ exports[`InteractiveNavEntry > renders a testcase in "failed" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-6"
-        class="svg-inline--fa fa-redo fa-w-16 "
-        data-icon="redo"
+        aria-labelledby="svg-inline--fa-title-:rb:"
+        class="svg-inline--fa fa-arrow-rotate-right"
+        data-icon="arrow-rotate-right"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-6"
+          id="svg-inline--fa-title-:rb:"
         >
           Run tests
         </title>
         <path
-          d="M500.333 0h-47.411c-6.853 0-12.314 5.729-11.986 12.574l3.966 82.759C399.416 41.899 331.672 8 256.001 8 119.34 8 7.899 119.526 8 256.187 8.101 393.068 119.096 504 256 504c63.926 0 122.202-24.187 166.178-63.908 5.113-4.618 5.354-12.561.482-17.433l-33.971-33.971c-4.466-4.466-11.64-4.717-16.38-.543C341.308 415.448 300.606 432 256 432c-97.267 0-176-78.716-176-176 0-97.267 78.716-176 176-176 60.892 0 114.506 30.858 146.099 77.8l-101.525-4.865c-6.845-.328-12.574 5.133-12.574 11.986v47.411c0 6.627 5.373 12 12 12h200.333c6.627 0 12-5.373 12-12V12c0-6.627-5.373-12-12-12z"
+          d="M386.3 160L336 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 51.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0s-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3s163.8-62.5 226.3 0L386.3 160z"
           fill="currentColor"
         />
       </svg>
@@ -112,22 +112,22 @@ exports[`InteractiveNavEntry > renders a testcase in "not_run" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-7"
-        class="svg-inline--fa fa-redo fa-w-16 "
-        data-icon="redo"
+        aria-labelledby="svg-inline--fa-title-:rd:"
+        class="svg-inline--fa fa-arrow-rotate-right"
+        data-icon="arrow-rotate-right"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-7"
+          id="svg-inline--fa-title-:rd:"
         >
           Run tests
         </title>
         <path
-          d="M500.333 0h-47.411c-6.853 0-12.314 5.729-11.986 12.574l3.966 82.759C399.416 41.899 331.672 8 256.001 8 119.34 8 7.899 119.526 8 256.187 8.101 393.068 119.096 504 256 504c63.926 0 122.202-24.187 166.178-63.908 5.113-4.618 5.354-12.561.482-17.433l-33.971-33.971c-4.466-4.466-11.64-4.717-16.38-.543C341.308 415.448 300.606 432 256 432c-97.267 0-176-78.716-176-176 0-97.267 78.716-176 176-176 60.892 0 114.506 30.858 146.099 77.8l-101.525-4.865c-6.845-.328-12.574 5.133-12.574 11.986v47.411c0 6.627 5.373 12 12 12h200.333c6.627 0 12-5.373 12-12V12c0-6.627-5.373-12-12-12z"
+          d="M386.3 160L336 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 51.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0s-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3s163.8-62.5 226.3 0L386.3 160z"
           fill="currentColor"
         />
       </svg>
@@ -180,22 +180,22 @@ exports[`InteractiveNavEntry > renders a testcase in "passed" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-5"
-        class="svg-inline--fa fa-redo fa-w-16 "
-        data-icon="redo"
+        aria-labelledby="svg-inline--fa-title-:r9:"
+        class="svg-inline--fa fa-arrow-rotate-right"
+        data-icon="arrow-rotate-right"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-5"
+          id="svg-inline--fa-title-:r9:"
         >
           Run tests
         </title>
         <path
-          d="M500.333 0h-47.411c-6.853 0-12.314 5.729-11.986 12.574l3.966 82.759C399.416 41.899 331.672 8 256.001 8 119.34 8 7.899 119.526 8 256.187 8.101 393.068 119.096 504 256 504c63.926 0 122.202-24.187 166.178-63.908 5.113-4.618 5.354-12.561.482-17.433l-33.971-33.971c-4.466-4.466-11.64-4.717-16.38-.543C341.308 415.448 300.606 432 256 432c-97.267 0-176-78.716-176-176 0-97.267 78.716-176 176-176 60.892 0 114.506 30.858 146.099 77.8l-101.525-4.865c-6.845-.328-12.574 5.133-12.574 11.986v47.411c0 6.627 5.373 12 12 12h200.333c6.627 0 12-5.373 12-12V12c0-6.627-5.373-12-12-12z"
+          d="M386.3 160L336 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 51.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0s-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3s163.8-62.5 226.3 0L386.3 160z"
           fill="currentColor"
         />
       </svg>
@@ -248,22 +248,22 @@ exports[`InteractiveNavEntry > renders a testcase in "ready" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-1"
-        class="svg-inline--fa fa-play fa-w-14 "
+        aria-labelledby="svg-inline--fa-title-:r1:"
+        class="svg-inline--fa fa-play"
         data-icon="play"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
-        viewBox="0 0 448 512"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-1"
+          id="svg-inline--fa-title-:r1:"
         >
           Run tests
         </title>
         <path
-          d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+          d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
           fill="currentColor"
         />
       </svg>
@@ -316,22 +316,22 @@ exports[`InteractiveNavEntry > renders a testcase in "resetting" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-3"
-        class="svg-inline--fa fa-redo fa-w-16 fa-spin "
-        data-icon="redo"
+        aria-labelledby="svg-inline--fa-title-:r5:"
+        class="svg-inline--fa fa-arrow-rotate-right fa-spin"
+        data-icon="arrow-rotate-right"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-3"
+          id="svg-inline--fa-title-:r5:"
         >
           Resetting...
         </title>
         <path
-          d="M500.333 0h-47.411c-6.853 0-12.314 5.729-11.986 12.574l3.966 82.759C399.416 41.899 331.672 8 256.001 8 119.34 8 7.899 119.526 8 256.187 8.101 393.068 119.096 504 256 504c63.926 0 122.202-24.187 166.178-63.908 5.113-4.618 5.354-12.561.482-17.433l-33.971-33.971c-4.466-4.466-11.64-4.717-16.38-.543C341.308 415.448 300.606 432 256 432c-97.267 0-176-78.716-176-176 0-97.267 78.716-176 176-176 60.892 0 114.506 30.858 146.099 77.8l-101.525-4.865c-6.845-.328-12.574 5.133-12.574 11.986v47.411c0 6.627 5.373 12 12 12h200.333c6.627 0 12-5.373 12-12V12c0-6.627-5.373-12-12-12z"
+          d="M386.3 160L336 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 51.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0s-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3s163.8-62.5 226.3 0L386.3 160z"
           fill="currentColor"
         />
       </svg>
@@ -384,22 +384,22 @@ exports[`InteractiveNavEntry > renders a testcase in "running" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-2"
-        class="svg-inline--fa fa-redo fa-w-16 fa-spin "
-        data-icon="redo"
+        aria-labelledby="svg-inline--fa-title-:r3:"
+        class="svg-inline--fa fa-arrow-rotate-right fa-spin"
+        data-icon="arrow-rotate-right"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-2"
+          id="svg-inline--fa-title-:r3:"
         >
           Running...
         </title>
         <path
-          d="M500.333 0h-47.411c-6.853 0-12.314 5.729-11.986 12.574l3.966 82.759C399.416 41.899 331.672 8 256.001 8 119.34 8 7.899 119.526 8 256.187 8.101 393.068 119.096 504 256 504c63.926 0 122.202-24.187 166.178-63.908 5.113-4.618 5.354-12.561.482-17.433l-33.971-33.971c-4.466-4.466-11.64-4.717-16.38-.543C341.308 415.448 300.606 432 256 432c-97.267 0-176-78.716-176-176 0-97.267 78.716-176 176-176 60.892 0 114.506 30.858 146.099 77.8l-101.525-4.865c-6.845-.328-12.574 5.133-12.574 11.986v47.411c0 6.627 5.373 12 12 12h200.333c6.627 0 12-5.373 12-12V12c0-6.627-5.373-12-12-12z"
+          d="M386.3 160L336 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 51.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0s-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3s163.8-62.5 226.3 0L386.3 160z"
           fill="currentColor"
         />
       </svg>
@@ -452,22 +452,22 @@ exports[`InteractiveNavEntry > renders a testcase in "waiting" state 1`] = `
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-4"
-        class="svg-inline--fa fa-hourglass fa-w-12 fa-spin "
+        aria-labelledby="svg-inline--fa-title-:r7:"
+        class="svg-inline--fa fa-hourglass fa-spin"
         data-icon="hourglass"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-4"
+          id="svg-inline--fa-title-:r7:"
         >
           Waiting...
         </title>
         <path
-          d="M360 64c13.255 0 24-10.745 24-24V24c0-13.255-10.745-24-24-24H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24 0 90.965 51.016 167.734 120.842 192C75.016 280.266 24 357.035 24 448c-13.255 0-24 10.745-24 24v16c0 13.255 10.745 24 24 24h336c13.255 0 24-10.745 24-24v-16c0-13.255-10.745-24-24-24 0-90.965-51.016-167.734-120.842-192C308.984 231.734 360 154.965 360 64z"
+          d="M0 32C0 14.3 14.3 0 32 0L64 0 320 0l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l0 11c0 42.4-16.9 83.1-46.9 113.1L237.3 256l67.9 67.9c30 30 46.9 70.7 46.9 113.1l0 11c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0L64 512l-32 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l0-11c0-42.4 16.9-83.1 46.9-113.1L146.7 256 78.9 188.1C48.9 158.1 32 117.4 32 75l0-11C14.3 64 0 49.7 0 32zM96 64l0 11c0 25.5 10.1 49.9 28.1 67.9L192 210.7l67.9-67.9c18-18 28.1-42.4 28.1-67.9l0-11L96 64zm0 384l192 0 0-11c0-25.5-10.1-49.9-28.1-67.9L192 301.3l-67.9 67.9c-18 18-28.1 42.4-28.1 67.9l0 11z"
           fill="currentColor"
         />
       </svg>
@@ -520,62 +520,62 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTED 
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-11"
-        class="svg-inline--fa fa-fast-backward fa-w-16 "
-        data-icon="fast-backward"
+        aria-labelledby="svg-inline--fa-title-:rl:"
+        class="svg-inline--fa fa-backward-fast"
+        data-icon="backward-fast"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-11"
+          id="svg-inline--fa-title-:rl:"
         >
           Reset MultiTest environment and report
         </title>
         <path
-          d="M0 436V76c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v151.9L235.5 71.4C256.1 54.3 288 68.6 288 96v131.9L459.5 71.4C480.1 54.3 512 68.6 512 96v320c0 27.4-31.9 41.7-52.5 24.6L288 285.3V416c0 27.4-31.9 41.7-52.5 24.6L64 285.3V436c0 6.6-5.4 12-12 12H12c-6.6 0-12-5.4-12-12z"
+          d="M493.6 445c-11.2 5.3-24.5 3.6-34.1-4.4L288 297.7 288 416c0 12.4-7.2 23.7-18.4 29s-24.5 3.6-34.1-4.4L64 297.7 64 416c0 17.7-14.3 32-32 32s-32-14.3-32-32L0 96C0 78.3 14.3 64 32 64s32 14.3 32 32l0 118.3L235.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S288 83.6 288 96l0 118.3L459.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S512 83.6 512 96l0 320c0 12.4-7.2 23.7-18.4 29z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-12"
-        class="svg-inline--fa fa-toggle-on fa-w-18 "
+        aria-labelledby="svg-inline--fa-title-:rn:"
+        class="svg-inline--fa fa-toggle-on"
         data-icon="toggle-on"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.65em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-12"
+          id="svg-inline--fa-title-:rn:"
         >
           Stop environment
         </title>
         <path
-          d="M576 256c0 106.039-85.961 192-192 192H192C85.961 448 0 362.039 0 256S85.961 64 192 64h192c106.039 0 192 85.961 192 192zM384 128c-70.741 0-128 57.249-128 128 0 70.741 57.249 128 128 128 70.741 0 128-57.249 128-128 0-70.741-57.249-128-128-128"
+          d="M192 64C86 64 0 150 0 256S86 448 192 448l192 0c106 0 192-86 192-192s-86-192-192-192L192 64zm192 96a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-13"
-        class="svg-inline--fa fa-play fa-w-14 "
+        aria-labelledby="svg-inline--fa-title-:rp:"
+        class="svg-inline--fa fa-play"
         data-icon="play"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
-        viewBox="0 0 448 512"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-13"
+          id="svg-inline--fa-title-:rp:"
         >
           Run tests
         </title>
         <path
-          d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+          d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
           fill="currentColor"
         />
       </svg>
@@ -628,63 +628,63 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTING
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-14"
-        class="svg-inline--fa fa-fast-backward fa-w-16 "
-        data-icon="fast-backward"
+        aria-labelledby="svg-inline--fa-title-:rr:"
+        class="svg-inline--fa fa-backward-fast"
+        data-icon="backward-fast"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-14"
+          id="svg-inline--fa-title-:rr:"
         >
           Reset MultiTest environment and report
         </title>
         <path
-          d="M0 436V76c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v151.9L235.5 71.4C256.1 54.3 288 68.6 288 96v131.9L459.5 71.4C480.1 54.3 512 68.6 512 96v320c0 27.4-31.9 41.7-52.5 24.6L288 285.3V416c0 27.4-31.9 41.7-52.5 24.6L64 285.3V436c0 6.6-5.4 12-12 12H12c-6.6 0-12-5.4-12-12z"
+          d="M493.6 445c-11.2 5.3-24.5 3.6-34.1-4.4L288 297.7 288 416c0 12.4-7.2 23.7-18.4 29s-24.5 3.6-34.1-4.4L64 297.7 64 416c0 17.7-14.3 32-32 32s-32-14.3-32-32L0 96C0 78.3 14.3 64 32 64s32 14.3 32 32l0 118.3L235.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S288 83.6 288 96l0 118.3L459.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S512 83.6 512 96l0 320c0 12.4-7.2 23.7-18.4 29z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-15"
-        class="svg-inline--fa fa-toggle-on fa-w-18 "
+        aria-labelledby="svg-inline--fa-title-:rt:"
+        class="svg-inline--fa fa-toggle-on"
         data-icon="toggle-on"
         data-prefix="fas"
         opacity="1"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: orange; padding: 0.65em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: orange; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-15"
+          id="svg-inline--fa-title-:rt:"
         >
           Environment starting...
         </title>
         <path
-          d="M576 256c0 106.039-85.961 192-192 192H192C85.961 448 0 362.039 0 256S85.961 64 192 64h192c106.039 0 192 85.961 192 192zM384 128c-70.741 0-128 57.249-128 128 0 70.741 57.249 128 128 128 70.741 0 128-57.249 128-128 0-70.741-57.249-128-128-128"
+          d="M192 64C86 64 0 150 0 256S86 448 192 448l192 0c106 0 192-86 192-192s-86-192-192-192L192 64zm192 96a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-16"
-        class="svg-inline--fa fa-play fa-w-14 "
+        aria-labelledby="svg-inline--fa-title-:rv:"
+        class="svg-inline--fa fa-play"
         data-icon="play"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
-        viewBox="0 0 448 512"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-16"
+          id="svg-inline--fa-title-:rv:"
         >
           Run tests
         </title>
         <path
-          d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+          d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
           fill="currentColor"
         />
       </svg>
@@ -737,62 +737,62 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPED 
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-17"
-        class="svg-inline--fa fa-fast-backward fa-w-16 "
-        data-icon="fast-backward"
+        aria-labelledby="svg-inline--fa-title-:r11:"
+        class="svg-inline--fa fa-backward-fast"
+        data-icon="backward-fast"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-17"
+          id="svg-inline--fa-title-:r11:"
         >
           Reset MultiTest environment and report
         </title>
         <path
-          d="M0 436V76c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v151.9L235.5 71.4C256.1 54.3 288 68.6 288 96v131.9L459.5 71.4C480.1 54.3 512 68.6 512 96v320c0 27.4-31.9 41.7-52.5 24.6L288 285.3V416c0 27.4-31.9 41.7-52.5 24.6L64 285.3V436c0 6.6-5.4 12-12 12H12c-6.6 0-12-5.4-12-12z"
+          d="M493.6 445c-11.2 5.3-24.5 3.6-34.1-4.4L288 297.7 288 416c0 12.4-7.2 23.7-18.4 29s-24.5 3.6-34.1-4.4L64 297.7 64 416c0 17.7-14.3 32-32 32s-32-14.3-32-32L0 96C0 78.3 14.3 64 32 64s32 14.3 32 32l0 118.3L235.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S288 83.6 288 96l0 118.3L459.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S512 83.6 512 96l0 320c0 12.4-7.2 23.7-18.4 29z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-18"
-        class="svg-inline--fa fa-toggle-off fa-w-18 "
+        aria-labelledby="svg-inline--fa-title-:r13:"
+        class="svg-inline--fa fa-toggle-off"
         data-icon="toggle-off"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.65em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-18"
+          id="svg-inline--fa-title-:r13:"
         >
           Start environment
         </title>
         <path
-          d="M384 64H192C85.961 64 0 149.961 0 256s85.961 192 192 192h192c106.039 0 192-85.961 192-192S490.039 64 384 64zM64 256c0-70.741 57.249-128 128-128 70.741 0 128 57.249 128 128 0 70.741-57.249 128-128 128-70.741 0-128-57.249-128-128zm320 128h-48.905c65.217-72.858 65.236-183.12 0-256H384c70.741 0 128 57.249 128 128 0 70.74-57.249 128-128 128z"
+          d="M384 128c70.7 0 128 57.3 128 128s-57.3 128-128 128l-192 0c-70.7 0-128-57.3-128-128s57.3-128 128-128l192 0zM576 256c0-106-86-192-192-192L192 64C86 64 0 150 0 256S86 448 192 448l192 0c106 0 192-86 192-192zM192 352a96 96 0 1 0 0-192 96 96 0 1 0 0 192z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-19"
-        class="svg-inline--fa fa-play fa-w-14 "
+        aria-labelledby="svg-inline--fa-title-:r15:"
+        class="svg-inline--fa fa-play"
         data-icon="play"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
-        viewBox="0 0 448 512"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
+        viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-19"
+          id="svg-inline--fa-title-:r15:"
         >
           Run tests
         </title>
         <path
-          d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+          d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
           fill="currentColor"
         />
       </svg>
@@ -845,63 +845,63 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPING
         </span>
       </span>
       <svg
-        aria-labelledby="svg-inline--fa-title-20"
-        class="svg-inline--fa fa-fast-backward fa-w-16 "
-        data-icon="fast-backward"
+        aria-labelledby="svg-inline--fa-title-:r17:"
+        class="svg-inline--fa fa-backward-fast"
+        data-icon="backward-fast"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-20"
+          id="svg-inline--fa-title-:r17:"
         >
           Reset MultiTest environment and report
         </title>
         <path
-          d="M0 436V76c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v151.9L235.5 71.4C256.1 54.3 288 68.6 288 96v131.9L459.5 71.4C480.1 54.3 512 68.6 512 96v320c0 27.4-31.9 41.7-52.5 24.6L288 285.3V416c0 27.4-31.9 41.7-52.5 24.6L64 285.3V436c0 6.6-5.4 12-12 12H12c-6.6 0-12-5.4-12-12z"
+          d="M493.6 445c-11.2 5.3-24.5 3.6-34.1-4.4L288 297.7 288 416c0 12.4-7.2 23.7-18.4 29s-24.5 3.6-34.1-4.4L64 297.7 64 416c0 17.7-14.3 32-32 32s-32-14.3-32-32L0 96C0 78.3 14.3 64 32 64s32 14.3 32 32l0 118.3L235.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S288 83.6 288 96l0 118.3L459.5 71.4c9.5-7.9 22.8-9.7 34.1-4.4S512 83.6 512 96l0 320c0 12.4-7.2 23.7-18.4 29z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-21"
-        class="svg-inline--fa fa-toggle-off fa-w-18 "
+        aria-labelledby="svg-inline--fa-title-:r19:"
+        class="svg-inline--fa fa-toggle-off"
         data-icon="toggle-off"
         data-prefix="fas"
         opacity="0.5"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: orange; padding: 0.65em 0em; transition: 0.3s ease-out;"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: orange; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-21"
+          id="svg-inline--fa-title-:r19:"
         >
           Environment stopping...
         </title>
         <path
-          d="M384 64H192C85.961 64 0 149.961 0 256s85.961 192 192 192h192c106.039 0 192-85.961 192-192S490.039 64 384 64zM64 256c0-70.741 57.249-128 128-128 70.741 0 128 57.249 128 128 0 70.741-57.249 128-128 128-70.741 0-128-57.249-128-128zm320 128h-48.905c65.217-72.858 65.236-183.12 0-256H384c70.741 0 128 57.249 128 128 0 70.74-57.249 128-128 128z"
+          d="M384 128c70.7 0 128 57.3 128 128s-57.3 128-128 128l-192 0c-70.7 0-128-57.3-128-128s57.3-128 128-128l192 0zM576 256c0-106-86-192-192-192L192 64C86 64 0 150 0 256S86 448 192 448l192 0c106 0 192-86 192-192zM192 352a96 96 0 1 0 0-192 96 96 0 1 0 0 192z"
           fill="currentColor"
         />
       </svg>
       <svg
-        aria-labelledby="svg-inline--fa-title-22"
-        class="svg-inline--fa fa-play fa-w-14 "
+        aria-labelledby="svg-inline--fa-title-:r1b:"
+        class="svg-inline--fa fa-play"
         data-icon="play"
         data-prefix="fas"
         role="img"
-        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
-        viewBox="0 0 448 512"
+        style="text-decoration: none; position: relative; display: inline-block; box-sizing: border-box; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
+        viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title
-          id="svg-inline--fa-title-22"
+          id="svg-inline--fa-title-:r1b:"
         >
           Run tests
         </title>
         <path
-          d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
+          d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
           fill="currentColor"
         />
       </svg>

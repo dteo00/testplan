@@ -13,6 +13,7 @@ const ToolbarIcon = styled(FontAwesomeIcon)({
   color: "white",
   padding: "0.75em 0em 0.75em 0em",
   "&&&": {
+    boxSizing: "border-box",
     height: "2.5em",
     width: "2.5em",
   },
