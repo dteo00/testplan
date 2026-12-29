@@ -1,15 +1,28 @@
-import CopyToClipboard from "react-copy-html-to-clipboard";
 import OutlineButton from "../../Common/OutlineButton";
 
 /**
- * Component that renders the buttons of copy html to clipboard.
+ * Copy HTML with its formatting.
+ */
+const copyHtml = (html: string) => {
+  const content = document.createElement("div");
+  content.innerHTML = html;
+  content.style.position = "fixed";
+  content.style.right = "-9999px";
+  content.style.fontSize = "12pt";
+  document.body.append(content);
+
+  const selection = document.getSelection();
+  selection?.selectAllChildren(content);
+  document.execCommand("copy");
+  selection?.removeAllRanges();
+  content.remove();
+};
+
+/**
+ * Copy button component.
  */
 function CopyButton({ value }: { value: string }) {
-  return (
-    <CopyToClipboard text={value} options={{ asHtml: true }}>
-      <OutlineButton>Copy</OutlineButton>
-    </CopyToClipboard>
-  );
+  return <OutlineButton onClick={() => copyHtml(value)}>Copy</OutlineButton>;
 }
 
 export default CopyButton;
