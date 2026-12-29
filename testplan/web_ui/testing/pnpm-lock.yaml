@@ -82,8 +82,8 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0
       jotai:
-        specifier: ^2.1.0
-        version: 2.15.0(@babel/core@7.28.4)(@babel/template@7.29.7)(@types/react@18.3.33)(react@18.3.1)
+        specifier: ^3.1.1
+        version: 3.1.1(@types/react@18.3.33)(react@18.3.1)
       json5:
         specifier: ^2.2.3
         version: 2.2.3
@@ -2175,19 +2175,13 @@ packages:
     resolution: {integrity: sha512-LpB/54B+/2J5hqQ7imZHfdU31OlgQqx7ZicVlkm9kzg9/w8GKLEcFfJl/t7DCEDueOyBAD6zCCwTO6Fzs0NoEQ==}
     engines: {node: '>=16'}
 
-  jotai@2.15.0:
-    resolution: {integrity: sha512-nbp/6jN2Ftxgw0VwoVnOg0m5qYM1rVcfvij+MZx99Z5IK13eGve9FJoCwGv+17JvVthTjhSmNtT5e1coJnr6aw==}
-    engines: {node: '>=12.20.0'}
+  jotai@3.1.1:
+    resolution: {integrity: sha512-OZATUSwNk0hUXpfLyJ8MfWB+nV0a6KeYMTbPKgycteYXB7RzS4wChhJdYM1ZSAxc3s65gK1EIi5gZMhUZdHMWw==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
-      '@babel/core': '>=7.0.0'
-      '@babel/template': '>=7.0.0'
       '@types/react': ^18.3.33
       react: ^18.3.1
     peerDependenciesMeta:
-      '@babel/core':
-        optional: true
-      '@babel/template':
-        optional: true
       '@types/react':
         optional: true
       react:
@@ -5472,10 +5466,8 @@ snapshots:
 
   isexe@3.1.1: {}
 
-  jotai@2.15.0(@babel/core@7.28.4)(@babel/template@7.29.7)(@types/react@18.3.33)(react@18.3.1):
+  jotai@3.1.1(@types/react@18.3.33)(react@18.3.1):
     optionalDependencies:
-      '@babel/core': 7.28.4
-      '@babel/template': 7.29.7
       '@types/react': 18.3.33
       react: 18.3.1
 
