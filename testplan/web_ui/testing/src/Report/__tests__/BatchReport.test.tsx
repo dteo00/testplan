@@ -85,6 +85,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(SIMPLE_PASSED_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(`/testplan/${uid}`);
@@ -107,6 +108,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(SIMPLE_FAILED_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(
@@ -131,6 +133,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(TESTPLAN_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(
@@ -152,6 +155,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(ERROR_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(
@@ -183,6 +187,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(TESTPLAN_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(`/testplan/${uid}/${selection}`);
@@ -206,6 +211,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(TESTPLAN_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(`/testplan/${uid}/${selection}`);
@@ -228,6 +234,7 @@ describe("BatchReport", () => {
 
     await waitFor(() => {
       expect(screen.getByText(TESTPLAN_REPORT.name)).toBeInTheDocument();
+      expect(screen.queryByText(/Loading assertions/)).toBeNull();
     });
 
     expect(location.current.pathname).toBe(`/testplan/${uid}/${selection}`);

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, type ReactNode } from "react";
 import { StyleSheet, css } from "aphrodite";
 import { LIGHT_GREY, MIN_COLUMN_WIDTH } from "../Common/defaults";
 
@@ -9,6 +9,7 @@ import { LIGHT_GREY, MIN_COLUMN_WIDTH } from "../Common/defaults";
 interface ColumnProps {
   width: string;
   handleColumnResizing: (width: string) => void;
+  children?: ReactNode;
 }
 
 class Column extends Component<ColumnProps> {

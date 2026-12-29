@@ -139,14 +139,14 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
       <ul
         aria-multiselectable="false"
         class="treeView_f54xdp MuiSimpleTreeView-root css-1o8c9x7-MuiSimpleTreeView-root"
-        id="mui-1"
+        id=":r0:"
         role="tree"
         style="--TreeView-itemChildrenIndentation: 12px;"
       >
         <li
           aria-expanded="false"
           class="MuiTreeItem-root MuiSimpleTreeView-root css-bahqm2-MuiTreeItem-root"
-          id="mui-1-520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
+          id=":r0:-520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
           role="treeitem"
           style="--TreeView-itemDepth: 0;"
           tabindex="0"
@@ -230,7 +230,7 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
         <li
           aria-expanded="false"
           class="MuiTreeItem-root MuiSimpleTreeView-root css-bahqm2-MuiTreeItem-root"
-          id="mui-1-520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
+          id=":r0:-520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
           role="treeitem"
           style="--TreeView-itemDepth: 0;"
           tabindex="-1"

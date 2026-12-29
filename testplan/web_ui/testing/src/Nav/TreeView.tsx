@@ -133,7 +133,7 @@ const TreeViewNav = (props: TreeViewProps) => {
           >
             {
               <Tree
-                {...(props.interactive ? { key: props.selectedUid } : {})}
+                key={props.interactive ? props.selectedUid : undefined}
                 interactive={props.interactive}
                 entries={props.entries}
                 displayEmpty={props.displayEmpty}

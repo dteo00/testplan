@@ -125,14 +125,14 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
       <ul
         aria-multiselectable="false"
         class="treeView_f54xdp MuiSimpleTreeView-root css-1o8c9x7-MuiSimpleTreeView-root"
-        id="mui-1"
+        id=":r0:"
         role="tree"
         style="--TreeView-itemChildrenIndentation: 12px;"
       >
         <li
           aria-expanded="false"
           class="MuiTreeItem-root MuiSimpleTreeView-root css-bahqm2-MuiTreeItem-root"
-          id="mui-1-_dev/bbb"
+          id=":r0:-_dev/bbb"
           role="treeitem"
           style="--TreeView-itemDepth: 0;"
           tabindex="0"

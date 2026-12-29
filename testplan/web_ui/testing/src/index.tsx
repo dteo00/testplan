@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import BatchReport from "./Report/BatchReport";
 import InteractiveReport from "./Report/InteractiveReport";
 import EmptyReport from "./Report/EmptyReport";
@@ -46,4 +46,4 @@ const AppRouter = () => (
   </ThemeProvider>
 );
 
-ReactDOM.render(<AppRouter />, document.getElementById("root"));
+createRoot(document.getElementById("root")!).render(<AppRouter />);
