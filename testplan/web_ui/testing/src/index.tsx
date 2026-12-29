@@ -6,7 +6,7 @@ import EmptyReport from "./Report/EmptyReport";
 import { ErrorBoundary } from "./Common/ErrorBoundary";
 
 import "./index.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/css/bootstrap-reboot.css";
 import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
 import { ThemeProvider } from "@mui/material/styles";

@@ -448,17 +448,14 @@ Components
 ++++++++++
 
 Each React component should have its own file. This file should contain
-everything the component uses to render the final HTML (JSX code + CSS). We have
-used `Aphrodite <https://github.com/Khan/aphrodite>`_ to keep the CSS
-inside the JS file. This improves readability, everything you need to know about
+everything the component uses to render the final HTML (JSX code + CSS). We use
+`MUI <https://mui.com/material-ui/>`_ components and their ``sx`` prop to keep
+the CSS inside the component file. This improves readability, everything you need to know about
 a single component is in the one file (save for common utilities or defaults).
 Each component should be as general as possible to allow it to be reused. We
 should also strive for simple and small components to enhance readability.
 
-Each component should define its
-`PropTypes <https://reactjs.org/docs/typechecking-with-proptypes.html>`_.
-This allows us to typecheck whilst developing & testing, it won't cause issues
-in production. This could be extended in future to also work for state.
+Each component should define the TypeScript types of its props and state.
 
 Utilities & defaults
 ++++++++++++++++++++
