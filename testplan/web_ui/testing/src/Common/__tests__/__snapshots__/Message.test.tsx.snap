@@ -3,7 +3,7 @@
 exports[`Message > renders the correct HTML structure 1`] = `
 <DocumentFragment>
   <h1
-    class="message_1s94nt7"
+    style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; flex: 1 1 0%; color: rgb(208, 208, 208);"
   >
     test
   </h1>

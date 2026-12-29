@@ -5,7 +5,6 @@
  */
 // React needs to be in scope for JSX
 import React, { type MouseEvent } from "react";
-import { StyleSheet, css } from "aphrodite";
 import axios from "axios";
 import { Redirect } from "react-router-dom";
 import base64url from "base64url";
@@ -772,7 +771,7 @@ class InteractiveReportComponent extends BaseReport<
     );
 
     return (
-      <div className={css(styles.interactiveReport)}>
+      <div style={reportStyle}>
         <Toolbar
           filterBoxWidth={this.state.navWidth}
           filterText={this.state.filteredReport.filter.text}
@@ -844,13 +843,11 @@ class InteractiveReportComponent extends BaseReport<
   }
 }
 
-const styles = StyleSheet.create({
-  interactiveReport: {
-    display: "flex",
-    flexDirection: "column",
-    height: "100%",
-  },
-});
+const reportStyle = {
+  display: "flex",
+  flexDirection: "column",
+  height: "100%",
+} as const;
 
 export default InteractiveReport;
 export { InteractiveReportComponent };

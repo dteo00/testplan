@@ -3,7 +3,6 @@
  * Used as the default option when no other report URL filter is matched.
  */
 import React from "react";
-import { StyleSheet, css } from "aphrodite";
 
 import Message from "../Common/Message";
 import Toolbar from "../Toolbar/Toolbar";
@@ -15,7 +14,7 @@ const EmptyReport = ({ message }: { message?: string }) => {
   const noop = () => undefined;
 
   return (
-    <div className={css(styles.emptyReport)}>
+    <div>
       <Toolbar
         filterBoxWidth={`${COLUMN_WIDTH}em`}
         expandStatus={EXPAND_STATUS.DEFAULT}
@@ -36,7 +35,5 @@ const EmptyReport = ({ message }: { message?: string }) => {
     </div>
   );
 };
-
-const styles = StyleSheet.create({ emptyReport: {} });
 
 export default EmptyReport;
