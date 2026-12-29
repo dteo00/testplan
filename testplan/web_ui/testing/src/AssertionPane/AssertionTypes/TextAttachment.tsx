@@ -3,8 +3,9 @@ import { StyleSheet, css } from "aphrodite";
 import axios, { type AxiosError } from "axios";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import _ from "lodash";
-import { Card, CardContent, Button } from "@material-ui/core";
-import { ExpandLess, ExpandMore } from "@material-ui/icons";
+import { Card, CardContent, Button } from "@mui/material";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
 import AttachmentAssertionCardHeader from "./AttachmentAssertionCardHeader";
 
 //Max number of lines displayed in the preview when collapsed

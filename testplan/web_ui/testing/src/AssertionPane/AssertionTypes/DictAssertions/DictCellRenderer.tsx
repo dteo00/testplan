@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import Popover from "@material-ui/core/Popover";
-import Typography from "@material-ui/core/Typography";
-import { makeStyles } from "@material-ui/core/styles";
+import Popover from "@mui/material/Popover";
+import Typography from "@mui/material/Typography";
 import { INDENT_MULTIPLIER } from "./../../../Common/defaults";
 import type { DictCell, DictRowData } from "./dictAssertionUtils";
 
@@ -11,20 +10,6 @@ export interface DictCellRendererProps {
   colDef?: { field?: string };
   tooltip?: React.ReactNode;
 }
-
-const useStyles = makeStyles((theme) => ({
-  popover: {
-    pointerEvents: "none",
-  },
-  paper: {
-    padding: theme.spacing(1),
-    maxWidth: "25em",
-    overflowY: "hidden",
-  },
-  typography: {
-    fontSize: "small",
-  },
-}));
 
 /**
  * Custom cell renderer component used by DictLog and DictMatch assertions.
@@ -39,7 +24,6 @@ const useStyles = makeStyles((theme) => ({
  *  - subText is the type of the value in subscript and
  */
 export default function DictCellRenderer(props: DictCellRendererProps) {
-  const classes = useStyles();
   const [anchorEl, setAnchorEl] = useState<Element | null>(null);
   const open = Boolean(anchorEl);
 
@@ -82,9 +66,9 @@ export default function DictCellRenderer(props: DictCellRendererProps) {
       <sub>{subText}</sub>
       <Popover
         id="mouse-over-popover"
-        className={classes.popover}
-        classes={{
-          paper: classes.paper,
+        sx={{ pointerEvents: "none" }}
+        slotProps={{
+          paper: { sx: { padding: 1, maxWidth: "25em", overflowY: "hidden" } },
         }}
         open={open}
         anchorEl={anchorEl}
@@ -101,7 +85,7 @@ export default function DictCellRenderer(props: DictCellRendererProps) {
         }}
         disableRestoreFocus
       >
-        <Typography className={classes.typography}>
+        <Typography sx={{ fontSize: "small" }}>
           <>{props.tooltip}</>
         </Typography>
       </Popover>

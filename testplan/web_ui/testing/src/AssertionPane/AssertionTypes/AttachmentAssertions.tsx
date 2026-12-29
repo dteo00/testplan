@@ -4,11 +4,7 @@
 import React from "react";
 import { css, StyleSheet } from "aphrodite";
 
-import {
-  Card,
-  CardContent,
-  Box,
-} from "@material-ui/core";
+import { Box, Card, CardContent } from "@mui/material";
 
 import TextAttachment from "./TextAttachment";
 import AttachmentAssertionCardHeader from "./AttachmentAssertionCardHeader";
@@ -71,7 +67,7 @@ const getAttachmentContent = (
             file_size={assertion.filesize}
           />
           <CardContent>
-            <Box mx="auto" width="fit-content">
+            <Box sx={{ mx: "auto", width: "fit-content" }}>
               <figure>
                 <img src={getPath} alt={description ?? undefined} />
                 <figcaption className={css(styles.caption)}>

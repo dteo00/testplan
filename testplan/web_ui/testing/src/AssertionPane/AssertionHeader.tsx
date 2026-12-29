@@ -12,7 +12,7 @@ import {
   faInfo,
   faCheck,
 } from "@fortawesome/free-solid-svg-icons";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import Linkify from "linkify-react";
 import _ from "lodash";
 import { getWorkspacePath } from "../Common/utils";

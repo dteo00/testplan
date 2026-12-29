@@ -1,6 +1,6 @@
 import React from "react";
-import { CardHeader, Button } from "@material-ui/core";
-import { GetApp } from "@material-ui/icons";
+import { CardHeader, Button } from "@mui/material";
+import GetApp from "@mui/icons-material/GetApp";
 import _ from "lodash";
 
 function AttachmentAssertionCardHeader(props: {

@@ -138,34 +138,39 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
     >
       <ul
         aria-multiselectable="false"
-        class="MuiTreeView-root treeView_f54xdp"
+        class="treeView_f54xdp MuiSimpleTreeView-root css-1o8c9x7-MuiSimpleTreeView-root"
+        id="mui-1"
         role="tree"
+        style="--TreeView-itemChildrenIndentation: 12px;"
       >
         <li
           aria-expanded="false"
-          class="MuiTreeItem-root makeStyles-root-1"
+          class="MuiTreeItem-root MuiSimpleTreeView-root css-bahqm2-MuiTreeItem-root"
+          id="mui-1-520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
           role="treeitem"
-          tabindex="-1"
+          style="--TreeView-itemDepth: 0;"
+          tabindex="0"
         >
           <div
-            class="MuiTreeItem-content makeStyles-content-2"
+            class="MuiTreeItem-content MuiSimpleTreeView-itemContent css-19v8ign-MuiTreeItem-content"
           >
             <div
-              class="MuiTreeItem-iconContainer makeStyles-iconContainer-3"
+              class="MuiTreeItem-iconContainer MuiSimpleTreeView-itemIconContainer css-bt3rqe-MuiTreeItem-iconContainer"
             >
               <svg
                 aria-hidden="true"
-                class="MuiSvgIcon-root"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                data-testid="ChevronRightIcon"
                 focusable="false"
                 viewBox="0 0 24 24"
               >
                 <path
-                  d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                  d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
                 />
               </svg>
             </div>
             <div
-              class="MuiTypography-root MuiTreeItem-label makeStyles-label-4 MuiTypography-body1"
+              class="MuiTreeItem-label MuiSimpleTreeView-itemLabel css-1mbxq6w-MuiTreeItem-label"
             >
               <a
                 class="leafNode_15y551q"
@@ -224,29 +229,32 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
         </li>
         <li
           aria-expanded="false"
-          class="MuiTreeItem-root makeStyles-root-1"
+          class="MuiTreeItem-root MuiSimpleTreeView-root css-bahqm2-MuiTreeItem-root"
+          id="mui-1-520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
           role="treeitem"
+          style="--TreeView-itemDepth: 0;"
           tabindex="-1"
         >
           <div
-            class="MuiTreeItem-content makeStyles-content-2"
+            class="MuiTreeItem-content MuiSimpleTreeView-itemContent css-19v8ign-MuiTreeItem-content"
           >
             <div
-              class="MuiTreeItem-iconContainer makeStyles-iconContainer-3"
+              class="MuiTreeItem-iconContainer MuiSimpleTreeView-itemIconContainer css-bt3rqe-MuiTreeItem-iconContainer"
             >
               <svg
                 aria-hidden="true"
-                class="MuiSvgIcon-root"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                data-testid="ChevronRightIcon"
                 focusable="false"
                 viewBox="0 0 24 24"
               >
                 <path
-                  d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                  d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
                 />
               </svg>
             </div>
             <div
-              class="MuiTypography-root MuiTreeItem-label makeStyles-label-4 MuiTypography-body1"
+              class="MuiTreeItem-label MuiSimpleTreeView-itemLabel css-1mbxq6w-MuiTreeItem-label"
             >
               <a
                 class="leafNode_15y551q"

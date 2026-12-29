@@ -1,10 +1,10 @@
 import React, { useContext, useEffect } from "react";
 import _ from "lodash";
 import base64url from "base64url";
-import TreeView from "@material-ui/lab/TreeView";
-import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
-import ChevronRightIcon from "@material-ui/icons/ChevronRight";
-import TreeItem from "@material-ui/lab/TreeItem";
+import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
+import { TreeItem } from "@mui/x-tree-view/TreeItem";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { css, StyleSheet } from "aphrodite";
 import Column from "./Column";
 import NavEntry from "./NavEntry";
@@ -20,7 +20,6 @@ import type { ReportEntry, ReportItem, Status } from "../Common/types";
 import { CATEGORIES, MEDIUM_GREY } from "../Common/defaults";
 import { NavLink } from "react-router-dom";
 import TagList from "./TagList";
-import { makeStyles } from "@material-ui/core/styles";
 import { calcExecutionTime, calcElapsedTime } from "../Common/utils";
 import { isReportLeaf } from "../Report/reportUtils";
 
@@ -115,16 +114,19 @@ const TreeViewNav = (props: TreeViewProps) => {
         <SelectionContext.Provider
           value={{ setSelectedElement, transitionFinishedCallback }}
         >
-          <TreeView
-            selected={
+          <SimpleTreeView
+            selectedItems={
               props.selected.at(-1)?.uids?.join("/") || props.selectedUid || ""
             }
-            expanded={expanded || []}
+            expandedItems={expanded || []}
             className={css(styles.treeView)}
             disableSelection={true}
-            defaultCollapseIcon={<ExpandMoreIcon />}
-            defaultExpandIcon={<ChevronRightIcon />}
-            onNodeToggle={handleToggle}
+            expansionTrigger="iconContainer"
+            slots={{
+              collapseIcon: ExpandMoreIcon,
+              expandIcon: ChevronRightIcon,
+            }}
+            onExpandedItemsChange={handleToggle}
             {...(props.interactive
               ? { onScroll: () => setHasInitialized(true) }
               : {})}
@@ -146,7 +148,7 @@ const TreeViewNav = (props: TreeViewProps) => {
                 selected={props.selected}
               />
             }
-          </TreeView>
+          </SimpleTreeView>
         </SelectionContext.Provider>
       </Column>
     </>
@@ -235,7 +237,6 @@ const Node = (props: NodeProps) => {
     props.displayTags && props.entry.tags ? (
       <TagList entryName={props.entry.name} tags={props.entry.tags} />
     ) : null;
-  const treeViewClasses = getTreeViewStyles();
   const isLeaf = isReportLeaf(props.entry);
   const nodeId = props.entry.uids
     ? props.entry.uids.join("/")
@@ -251,17 +252,9 @@ const Node = (props: NodeProps) => {
 
   return (
     <TreeItem
-      classes={{
-        root: treeViewClasses.root,
-        content: treeViewClasses.content,
-        iconContainer: treeViewClasses.iconContainer,
-        label: treeViewClasses.label,
-      }}
-      nodeId={nodeId}
+      sx={treeItemStyle}
+      itemId={nodeId}
       key={props.entry.hash || props.entry.uid}
-      onLabelClick={(event) => {
-        event.preventDefault();
-      }}
       onDoubleClick={(event) => {
         event.stopPropagation();
         if (!isLeaf) {
@@ -280,8 +273,8 @@ const Node = (props: NodeProps) => {
         </NavLink>
       }
       ref={ref}
-      TransitionProps={{
-        onEntered: transitionFinishedCallback,
+      slotProps={{
+        groupTransition: { onEntered: transitionFinishedCallback },
       }}
     >
       {continueTreeBranch(props, props.entry)}
@@ -355,48 +348,28 @@ const createNavEntry = (props: NodeProps, entry: ReportEntry) => {
   }
 };
 
-const getTreeViewStyles = makeStyles({
-  root: {
-    "& > .MuiTreeItem-content": {
-      paddingLeft: "5px",
-      paddingRight: "5px",
+const treeItemStyle = {
+  "& > .MuiTreeItem-content": {
+    padding: "0 5px",
+    gap: "4px",
+    borderRadius: 0,
+    "&[data-focused]": {
+      backgroundColor: "transparent",
     },
-    "&.Mui-selected > .MuiTreeItem-content": {
-      backgroundColor: MEDIUM_GREY,
-    },
-    "&.Mui-selected > .MuiTreeItem-content > .MuiTreeItem-label": {
-      backgroundColor: MEDIUM_GREY,
-    },
-    "&.Mui-selected > .MuiTreeItem-content:hover > .MuiTreeItem-label": {
-      backgroundColor: MEDIUM_GREY,
-    },
-    "&:focus > .MuiTreeItem-content .MuiTreeItem-label": {
-      backgroundColor: "rgba(0,0,0,0)",
-    },
-    "&.Mui-selected > .MuiTreeItem-content .MuiTreeItem-label:hover, .MuiTreeItem-root.Mui-selected:focus > .MuiTreeItem-content .MuiTreeItem-label":
-      {
-        backgroundColor: MEDIUM_GREY,
-      },
-  },
-
-  content: {
-    "&:hover": {
+    "&:hover, &[data-selected], &[data-selected]:hover": {
       backgroundColor: MEDIUM_GREY,
     },
   },
-
-  iconContainer: {
-    cursor: "pointer",
+  "& > .MuiTreeItem-content > .MuiTreeItem-iconContainer": {
+    width: "15px",
   },
-
-  label: {
+  "& > .MuiTreeItem-content > .MuiTreeItem-label": {
     padding: "5px 0px",
-    overflow: "hidden",
-    "&:hover": {
-      backgroundColor: MEDIUM_GREY,
-    },
   },
-});
+  "& > .MuiTreeItem-groupTransition": {
+    marginLeft: "17px",
+  },
+};
 
 const styles = StyleSheet.create({
   treeView: {

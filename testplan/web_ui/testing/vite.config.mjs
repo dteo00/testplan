@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
       environment: "jsdom",
       setupFiles: "./src/setupTests.ts",
       restoreMocks: true,
-      server: { deps: { inline: [/@material-ui/] } },
+      server: { deps: { inline: [/@mui/, /@base-ui/] } },
     },
   };
 });

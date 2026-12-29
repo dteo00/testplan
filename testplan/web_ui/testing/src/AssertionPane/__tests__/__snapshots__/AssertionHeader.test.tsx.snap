@@ -59,38 +59,31 @@ exports[`AssertionHeader > renders the correct HTML structure with code context 
       >
         <span>
           <button
-            class="MuiButtonBase-root MuiButton-root MuiButton-text pathButton_vopdnm"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary pathButton_vopdnm css-1259lrg-MuiButtonBase-root-MuiButton-root"
             tabindex="0"
             type="button"
           >
             <span
-              class="MuiButton-label"
+              class="cardHeaderColorPassed_1nxwz58"
+              id="tooltip_path_c260c2af-888a-4853-86b2-82a14f44066e"
             >
               <span
-                class="cardHeaderColorPassed_1nxwz58"
-                id="tooltip_path_c260c2af-888a-4853-86b2-82a14f44066e"
+                class="icon_erbgzi"
+              >
+                <i
+                  class="fa fa-copy fa-s"
+                />
+              </span>
+              <div
+                class="cardHeaderPath_1b81ih6"
               >
                 <span
-                  class="icon_erbgzi"
+                  class="cardHeaderPathInner_1mceyef"
                 >
-                  <i
-                    class="fa fa-copy fa-s"
-                  />
+                  /dummy/examples/Driver/Dependency/suites.py:26
                 </span>
-                <div
-                  class="cardHeaderPath_1b81ih6"
-                >
-                  <span
-                    class="cardHeaderPathInner_1mceyef"
-                  >
-                    /dummy/examples/Driver/Dependency/suites.py:26
-                  </span>
-                </div>
-              </span>
+              </div>
             </span>
-            <span
-              class="MuiTouchRipple-root"
-            />
           </button>
           <br />
         </span>

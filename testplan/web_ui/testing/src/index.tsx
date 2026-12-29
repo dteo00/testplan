@@ -9,6 +9,9 @@ import "./index.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
+import { ThemeProvider } from "@mui/material/styles";
+import { theme } from "./Common/theme";
+
 import { Buffer } from "buffer";
 Object.assign(window, { Buffer });
 
@@ -18,27 +21,29 @@ Object.assign(window, { Buffer });
  * rendered and to extract the report UID from the URL when necessary.
  */
 const AppRouter = () => (
-  <Router>
-    <Switch>
-      <Route
-        path="/testplan/:uid/:selection*"
-        render={(routeProps) => (
-          <ErrorBoundary>
-            <BatchReport {...routeProps} />
-          </ErrorBoundary>
-        )}
-      />
-      <Route
-        path="/interactive/:uid?/:selection*"
-        render={(routeProps) => (
-          <ErrorBoundary>
-            <InteractiveReport {...routeProps} />
-          </ErrorBoundary>
-        )}
-      />
-      <Route component={EmptyReport} />
-    </Switch>
-  </Router>
+  <ThemeProvider theme={theme}>
+    <Router>
+      <Switch>
+        <Route
+          path="/testplan/:uid/:selection*"
+          render={(routeProps) => (
+            <ErrorBoundary>
+              <BatchReport {...routeProps} />
+            </ErrorBoundary>
+          )}
+        />
+        <Route
+          path="/interactive/:uid?/:selection*"
+          render={(routeProps) => (
+            <ErrorBoundary>
+              <InteractiveReport {...routeProps} />
+            </ErrorBoundary>
+          )}
+        />
+        <Route component={EmptyReport} />
+      </Switch>
+    </Router>
+  </ThemeProvider>
 );
 
 ReactDOM.render(<AppRouter />, document.getElementById("root"));

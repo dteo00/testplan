@@ -1,14 +1,13 @@
-import _ from "lodash";
 import React, { useEffect, useRef, useState } from "react";
-import Avatar from "@material-ui/core/Avatar";
-import Button from "@material-ui/core/Button";
-import Grow from "@material-ui/core/Grow";
-import Paper from "@material-ui/core/Paper";
-import Popper from "@material-ui/core/Popper";
-import MenuItem from "@material-ui/core/MenuItem";
-import MenuList from "@material-ui/core/MenuList";
-import ClickAwayListener from "@material-ui/core/ClickAwayListener";
-import { makeStyles } from "@material-ui/core/styles";
+import Box from "@mui/material/Box";
+import Avatar from "@mui/material/Avatar";
+import Button from "@mui/material/Button";
+import Grow from "@mui/material/Grow";
+import Paper from "@mui/material/Paper";
+import Popper from "@mui/material/Popper";
+import MenuItem from "@mui/material/MenuItem";
+import MenuList from "@mui/material/MenuList";
+import ClickAwayListener from "@mui/material/ClickAwayListener";
 import { useHistory } from "react-router-dom";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -31,7 +30,7 @@ import {
 
 library.add(faHome);
 
-const useStyles = makeStyles({
+const styles = {
   navBreadcrumbs: {
     top: "2.5em",
     borderTop: "solid 1px rgba(0, 0, 0, 0.1)",
@@ -50,9 +49,6 @@ const useStyles = makeStyles({
     width: "100%",
     display: "flex",
     overflow: "hidden",
-  },
-  homeIcon: {
-    color: BLACK,
   },
   breadcrumbMenu: {
     height: "32px",
@@ -110,16 +106,8 @@ const useStyles = makeStyles({
     overflow: "hidden",
     textOverflow: "ellipsis",
     wordBreak: "break-all",
-    "-webkit-line-clamp": 1,
-    "-webkit-box-orient": "vertical",
-  },
-  link: {
-    textDecoration: "none",
-    "&:hover": {
-      textDecoration: "none",
-    },
-    display: "inherit",
-    width: "100%",
+    WebkitLineClamp: 1,
+    WebkitBoxOrient: "vertical",
   },
   avatar: {
     height: "20px",
@@ -130,7 +118,10 @@ const useStyles = makeStyles({
     marginRight: "10px",
     textAlign: "center",
   },
-  ..._.mapValues(statusStyles, ({ color }) => ({ color })),
+};
+
+const statusColor = ({ status }: ReportItem) => ({
+  color: statusStyles[STATUS_CATEGORY[status]].color,
 });
 
 /**
@@ -142,7 +133,6 @@ const NavBreadcrumbs = (props: {
   url: string;
   uidEncoder?: (uid: string) => string;
 }) => {
-  const classes = useStyles();
   const [nextOpenItem, setNextOpenItem] = useState<string | null>(null);
   const history = useHistory();
 
@@ -151,9 +141,12 @@ const NavBreadcrumbs = (props: {
     breadcrumbMenus = [
       <li key="breadcrumbMenuHome">
         <Button
-          className={`${classes.breadcrumbMenu} ${classes.breadcrumbMenuButton}`}
+          sx={{
+            ...styles.breadcrumbMenu,
+            ...styles.breadcrumbMenuButton,
+            paddingLeft: "10px",
+          }}
           disableRipple={true}
-          style={{ paddingLeft: "10px" }}
           onClick={() => {
             history.push(
               getEntryUrl(
@@ -169,7 +162,7 @@ const NavBreadcrumbs = (props: {
             key="breadcrumbMenuHomeIcon"
             icon="home"
             title="Home"
-            className={classes.homeIcon}
+            style={{ color: BLACK }}
           />
         </Button>
       </li>,
@@ -194,35 +187,33 @@ const NavBreadcrumbs = (props: {
   }
 
   return (
-    <div className={classes.navBreadcrumbs}>
-      <ul className={classes.breadcrumbContainer}>{breadcrumbMenus}</ul>
-    </div>
+    <Box sx={styles.navBreadcrumbs}>
+      <Box component="ul" sx={styles.breadcrumbContainer}>
+        {breadcrumbMenus}
+      </Box>
+    </Box>
   );
 };
 
 const MenuEntry = ({ entry }: { entry: ReportItem }) => {
-  const classes = useStyles();
-
   return (
     <>
-      <Avatar className={classes.avatar}>
+      <Avatar sx={styles.avatar}>
         {entry.category && CATEGORY_ICONS[entry.category]}
       </Avatar>
-      <span
-        className={`${classes[STATUS_CATEGORY[entry.status]]} ${
-          classes.breadcrumbName
-        }`}
-      >
+      <Box component="span" sx={[styles.breadcrumbName, statusColor(entry)]}>
         {entry.name}
-      </span>
+      </Box>
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-      <span className={classes.passed}>{entry.counter?.passed}</span>
-      <span className={classes.unknown}>/</span>
-      <span className={classes.unstable}>
+      <span style={{ color: statusStyles.passed.color }}>
+        {entry.counter?.passed}
+      </span>
+      <span style={{ color: statusStyles.unknown.color }}>/</span>
+      <span style={{ color: statusStyles.unstable.color }}>
         {computeUnstableCount(entry.counter)}
       </span>
-      <span className={classes.unknown}>/</span>
-      <span className={classes.failed}>
+      <span style={{ color: statusStyles.unknown.color }}>/</span>
+      <span style={{ color: statusStyles.failed.color }}>
         {computeFailedCount(entry.counter)}
       </span>
     </>
@@ -240,14 +231,13 @@ const BreadcrumbMenu = (props: {
   const [open, setOpen] = React.useState(false);
   const prevOpen = useRef(open);
   const anchorRef = useRef<HTMLButtonElement>(null);
-  const classes = useStyles();
   const history = useHistory();
 
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);
   };
 
-  const handleClose = (event: React.MouseEvent<Document>) => {
+  const handleClose = (event: MouseEvent | TouchEvent) => {
     if (anchorRef.current?.contains(event.target as Node)) {
       return;
     }
@@ -296,9 +286,11 @@ const BreadcrumbMenu = (props: {
         getEntryUrl(props.url, props.current.uids, props.uidEncoder)
       )}
       disableRipple={true}
-      className={`${classes.breadcrumbMenu} ${classes.breadcrumbMenuButton} ${
-        classes[STATUS_CATEGORY[props.current.status]]
-      }`}
+      sx={[
+        styles.breadcrumbMenu,
+        styles.breadcrumbMenuButton,
+        statusColor(props.current),
+      ]}
     >
       <MenuEntry entry={props.current} />
     </Button>
@@ -342,7 +334,7 @@ const BreadcrumbMenu = (props: {
                     return (
                       <MenuItem
                         key={option.hash || option.uid}
-                        className={classes.breadcrumbMenu}
+                        sx={styles.breadcrumbMenu}
                         onClick={handleOnClickItem(toLink, option.uid)}
                         selected={props.nextSelectedUid === option.uid}
                         style={

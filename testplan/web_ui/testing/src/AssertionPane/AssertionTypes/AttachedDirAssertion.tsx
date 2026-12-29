@@ -3,12 +3,11 @@
  */
 import React from "react";
 import { css, StyleSheet } from "aphrodite";
-import { withStyles } from "@material-ui/core/styles";
-import MuiAccordion from "@material-ui/core/Accordion";
-import MuiAccordionSummary from "@material-ui/core/AccordionSummary";
-import MuiAccordionDetails from "@material-ui/core/AccordionDetails";
-import Typography from "@material-ui/core/Typography";
-import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
+import Accordion from "@mui/material/Accordion";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import Typography from "@mui/material/Typography";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import { getAttachmentUrl } from "../../Common/utils";
 import type { AssertionProps } from "../types";
@@ -19,49 +18,6 @@ type AttachedDirProps = AssertionProps<{
   file_list: string[];
 }>;
 
-const Accordion = withStyles({
-  root: {
-    borderBottom: "1px solid rgba(0, 0, 0, .125)",
-    borderLeft: "1px solid rgba(0, 0, 0, .125)",
-    borderRight: "1px solid rgba(0, 0, 0, .125)",
-    "&:not(:last-child)": {
-      borderBottom: 0,
-    },
-    "&:before": {
-      display: "none",
-    },
-    "&$expanded": {
-      margin: "auto",
-    },
-  },
-  expanded: {},
-})(MuiAccordion);
-
-const AccordionSummary = withStyles({
-  root: {
-    minHeight: 40,
-    "&$expanded": {
-      minHeight: 40,
-    },
-  },
-  content: {
-    margin: "12px 0",
-    "&$expanded": {
-      margin: "12px 0",
-    },
-  },
-  expanded: {},
-  expandIcon: {
-    padding: "8px",
-  },
-})(MuiAccordionSummary);
-
-const AccordionDetails = withStyles({
-  root: {
-    padding: "0px 16px 16px 16px",
-  },
-})(MuiAccordionDetails);
-
 /**
  * Directory attachments component. Provides a direct link to download files.
  */
@@ -69,13 +25,27 @@ export const AttachedDirAssertion = (props: AttachedDirProps) => {
   const num_of_files = props.assertion.file_list.length;
   return (
     <div>
-      <Accordion>
+      <Accordion
+        disableGutters
+        sx={{
+          border: "1px solid rgba(0, 0, 0, .125)",
+          borderTop: 0,
+          "&:before": { display: "none" },
+        }}
+      >
         <AccordionSummary
           expandIcon={num_of_files > 0 ? <ExpandMoreIcon /> : null}
           aria-controls="panel-content"
           id="panel-header"
+          sx={{
+            minHeight: 40,
+            "& .MuiAccordionSummary-expandIconWrapper": {
+              padding: "8px",
+              marginRight: "-12px",
+            },
+          }}
         >
-          <Typography>
+          <Typography component="span" sx={{ display: "block" }}>
             <span className={css(styles.title)}>
               {props.assertion.source_path}
             </span>
@@ -86,7 +56,7 @@ export const AttachedDirAssertion = (props: AttachedDirProps) => {
           </Typography>
         </AccordionSummary>
         {num_of_files > 0 ? (
-          <AccordionDetails>
+          <AccordionDetails sx={{ padding: "0px 16px 16px 16px" }}>
             <Typography>
               {getAttachedDirContent(props.assertion, props.reportUid)}
             </Typography>
