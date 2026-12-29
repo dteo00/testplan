@@ -1,6 +1,4 @@
 import React from "react";
-import { Badge } from "reactstrap";
-import { css } from "aphrodite";
 import { useAtomValue } from "jotai";
 
 import {
@@ -8,6 +6,7 @@ import {
   STATUS_CATEGORY,
   NAV_ENTRY_TOOLTIPS,
 } from "../Common/defaults";
+import Badge from "../Common/Badge";
 import { navStyles } from "../Common/Styles";
 import type { Status } from "../Common/types";
 import { generateNavTimeInfo, GetStatusIcon } from "./navUtils";
@@ -54,54 +53,52 @@ const NavEntry = (props: NavEntryProps) => {
 
   return (
     <div
-      className="d-flex justify-content-between align-items-center"
       style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
         height: "1.5em",
         userSelect: "none",
       }}
     >
       <Badge
-        className={css(
-          navStyles.entryIcon,
-          navStyles[badgeStyle],
-          navStyles.badge
-        )}
+        style={{
+          ...navStyles.entryIcon,
+          ...navStyles[badgeStyle],
+          ...navStyles.badge,
+        }}
         title={props.type}
         pill
       >
         {props.type && CATEGORY_ICONS[props.type]}
       </Badge>
       <div
-        className={css(
-          navStyles.entryName,
-          navStyles[STATUS_CATEGORY[props.status]]
-        )}
+        style={{
+          ...navStyles.entryName,
+          ...navStyles[STATUS_CATEGORY[props.status]],
+        }}
         title={`${props.description || props.name} - ${props.status}`}
       >
         {statusIcon}
         {props.name}
       </div>
-      <div className={css(navStyles.entryIcons)}>
+      <div style={navStyles.entryIcons}>
         <span
-          className={css(
-            navStyles.entryIcon,
-            navStyles[STATUS_CATEGORY[props.status]],
-            navStyles.navTime
-          )}
+          style={{
+            ...navStyles.entryIcon,
+            ...navStyles[STATUS_CATEGORY[props.status]],
+            ...navStyles.navTime,
+          }}
         >
           {navTimeInfo}
         </span>
         <span
-          className={css(navStyles.entryIcon)}
+          style={navStyles.entryIcon}
           title={NAV_ENTRY_TOOLTIPS.testcaseCounter}
         >
-          <span className={css(navStyles.passed)}>{props.caseCountPassed}</span>
-          /
-          <span className={css(navStyles.unstable)}>
-            {props.caseCountUnstable}
-          </span>
-          /
-          <span className={css(navStyles.failed)}>{props.caseCountFailed}</span>
+          <span style={navStyles.passed}>{props.caseCountPassed}</span>/
+          <span style={navStyles.unstable}>{props.caseCountUnstable}</span>/
+          <span style={navStyles.failed}>{props.caseCountFailed}</span>
         </span>
       </div>
     </div>

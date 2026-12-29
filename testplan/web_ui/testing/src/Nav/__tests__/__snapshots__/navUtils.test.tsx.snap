@@ -2,12 +2,8 @@
 
 exports[`navUtils > CreateNavButtons > returns an array of nav buttons 1`] = `
 [
-  <ListGroupItem
-    action={true}
-    activeClassName="navButton_1x055n9-o_O-navButtonInteract_kaw7x9-o_O-unselectable_16maxrd-o_O-navButtonInteractFocus_ty7675"
-    className="navButton_1x055n9-o_O-navButtonInteract_kaw7x9-o_O-unselectable_16maxrd"
-    tabIndex={1}
-    tag={
+  <ForwardRef(Box)
+    component={
       {
         "$$typeof": Symbol(react.forward_ref),
         "propTypes": {
@@ -30,14 +26,39 @@ exports[`navUtils > CreateNavButtons > returns an array of nav buttons 1`] = `
         "render": [Function],
       }
     }
+    sx={
+      {
+        "&:first-of-type": {
+          "borderTopLeftRadius": "inherit",
+          "borderTopRightRadius": "inherit",
+        },
+        "&:hover, &.active": {
+          "backgroundColor": "#D0D0D0",
+        },
+        "&:hover, &:focus": {
+          "color": "black",
+          "zIndex": 1,
+        },
+        "&:last-of-type": {
+          "borderBottomLeftRadius": "inherit",
+          "borderBottomRightRadius": "inherit",
+        },
+        "backgroundColor": "#F3F3F3",
+        "color": "rgba(33, 37, 41, 0.75)",
+        "cursor": "pointer",
+        "display": "block",
+        "padding": "0.5rem 1rem",
+        "position": "relative",
+        "textDecoration": "none",
+        "userSelect": "none",
+        "width": "100%",
+      }
+    }
+    tabIndex={1}
     to="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7?"
   />,
-  <ListGroupItem
-    action={true}
-    activeClassName="navButton_1x055n9-o_O-navButtonInteract_kaw7x9-o_O-unselectable_16maxrd-o_O-navButtonInteractFocus_ty7675"
-    className="navButton_1x055n9-o_O-navButtonInteract_kaw7x9-o_O-unselectable_16maxrd"
-    tabIndex={2}
-    tag={
+  <ForwardRef(Box)
+    component={
       {
         "$$typeof": Symbol(react.forward_ref),
         "propTypes": {
@@ -60,6 +81,35 @@ exports[`navUtils > CreateNavButtons > returns an array of nav buttons 1`] = `
         "render": [Function],
       }
     }
+    sx={
+      {
+        "&:first-of-type": {
+          "borderTopLeftRadius": "inherit",
+          "borderTopRightRadius": "inherit",
+        },
+        "&:hover, &.active": {
+          "backgroundColor": "#D0D0D0",
+        },
+        "&:hover, &:focus": {
+          "color": "black",
+          "zIndex": 1,
+        },
+        "&:last-of-type": {
+          "borderBottomLeftRadius": "inherit",
+          "borderBottomRightRadius": "inherit",
+        },
+        "backgroundColor": "#F3F3F3",
+        "color": "rgba(33, 37, 41, 0.75)",
+        "cursor": "pointer",
+        "display": "block",
+        "padding": "0.5rem 1rem",
+        "position": "relative",
+        "textDecoration": "none",
+        "userSelect": "none",
+        "width": "100%",
+      }
+    }
+    tabIndex={2}
     to="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8?"
   />,
 ]

@@ -1,5 +1,4 @@
 import React, { Component, type ReactNode } from "react";
-import { StyleSheet, css } from "aphrodite";
 import { LIGHT_GREY, MIN_COLUMN_WIDTH } from "../Common/defaults";
 
 /**
@@ -40,37 +39,23 @@ class Column extends Component<ColumnProps> {
   }
 
   render() {
-    const columnStyles = StyleSheet.create({
-      leftColumn: {
-        width: this.props.width,
-      },
-      rightColumn: {
-        flex: 1,
-        width: "3px",
-        backgroundColor: "transparent",
-        boxShadow: "none",
-        cursor: "w-resize",
-        marginLeft: "2px",
-      },
-    });
-
     return (
       <div style={{ display: "flex" }}>
-        <div className={css(styles.column, columnStyles.leftColumn)}>
+        <div style={{ ...styles.column, width: this.props.width }}>
           {this.props.children}
         </div>
         <div
-          className={css(styles.column, columnStyles.rightColumn)}
+          style={{ ...styles.column, ...styles.rightColumn }}
           onMouseDown={this.mouseDown}
         >
-          <div className={css(styles.splitter)} />
+          <div style={styles.splitter} />
         </div>
       </div>
     );
   }
 }
 
-const styles = StyleSheet.create({
+const styles = {
   column: {
     border: "none",
     backgroundColor: LIGHT_GREY,
@@ -80,6 +65,14 @@ const styles = StyleSheet.create({
     display: "inline-block",
     zIndex: 200,
   },
+  rightColumn: {
+    flex: 1,
+    width: "3px",
+    backgroundColor: "transparent",
+    boxShadow: "none",
+    cursor: "w-resize",
+    marginLeft: "2px",
+  },
   splitter: {
     top: "0",
     left: "1px",
@@ -87,6 +80,6 @@ const styles = StyleSheet.create({
     cursor: "w-resize",
     zIndex: 300,
   },
-});
+};
 
 export default Column;

@@ -2,17 +2,19 @@
  * Navigation utility functions.
  */
 import React, { type MouseEvent, type ReactNode } from "react";
-import { ListGroup, ListGroupItem } from "reactstrap";
-import { css } from "aphrodite";
+import Box from "@mui/material/Box";
 import _ from "lodash";
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import TagList from "./TagList";
 import Column from "./Column";
-import CommonStyles, { statusStyles } from "../Common/Styles";
-import { STATUS_CATEGORY } from "../Common/defaults";
-import { navStyles } from "../Common/Styles";
+import { navStyles, statusStyles } from "../Common/Styles";
+import {
+  LIGHT_GREY,
+  MEDIUM_GREY,
+  STATUS_CATEGORY,
+} from "../Common/defaults";
 import {
   generateURLWithParameters,
   formatShortDuration,
@@ -77,6 +79,45 @@ const getEntryUrl = (
     )
   );
 
+const navListStyle = {
+  display: "flex",
+  flexDirection: "column",
+  height: "100%",
+  overflowY: "auto",
+  borderRadius: "0.375rem",
+};
+
+const navItemStyle = {
+  position: "relative",
+  display: "block",
+  padding: "0.5rem 1rem",
+  backgroundColor: LIGHT_GREY,
+  cursor: "pointer",
+  "&:first-of-type": {
+    borderTopLeftRadius: "inherit",
+    borderTopRightRadius: "inherit",
+  },
+  "&:last-of-type": {
+    borderBottomLeftRadius: "inherit",
+    borderBottomRightRadius: "inherit",
+  },
+};
+
+const navLinkStyle = {
+  ...navItemStyle,
+  width: "100%",
+  color: "rgba(33, 37, 41, 0.75)",
+  textDecoration: "none",
+  userSelect: "none",
+  "&:hover, &:focus": {
+    zIndex: 1,
+    color: "black",
+  },
+  "&:hover, &.active": {
+    backgroundColor: MEDIUM_GREY,
+  },
+};
+
 /**
  * Create the list entry buttons or a single button stating nothing can be
  * displayed.
@@ -110,35 +151,24 @@ const CreateNavButtons = (
       ) : null;
 
     const tabIndex = entryIndex + 1;
-    const cssClass = [
-      navStyles.navButton,
-      navStyles.navButtonInteract,
-      CommonStyles.unselectable,
-    ];
-    const cssActiveClass = [...cssClass, navStyles.navButtonInteractFocus];
-
     const linkTo = getEntryUrl(props.url, entry.uids, uidEncoder);
 
     return (
-      <ListGroupItem
+      <Box
+        component={NavLink}
         tabIndex={tabIndex}
         key={entry.hash || entry.uid}
-        className={css(cssClass)}
-        activeClassName={css(cssActiveClass)}
-        tag={NavLink}
         to={linkTo}
-        action
+        sx={navLinkStyle}
       >
         {tags}
         {createEntryComponent(entry)}
-      </ListGroupItem>
+      </Box>
     );
   });
 
   const navButtonsEmpty = (
-    <ListGroupItem className={css(navStyles.navButton)}>
-      No entries to display...
-    </ListGroupItem>
+    <Box sx={navItemStyle}>No entries to display...</Box>
   );
 
   return navButtons.length > 0 ? navButtons : navButtonsEmpty;
@@ -401,12 +431,12 @@ const GetNavColumn = (
   navButtons: ReactNode
 ) => (
   <Column width={props.width} handleColumnResizing={props.handleColumnResizing}>
-    <ListGroup className={css(navStyles.buttonList)}>{navButtons}</ListGroup>
+    <Box sx={navListStyle}>{navButtons}</Box>
   </Column>
 );
 
 const GetStatusIcon = (status: Status) => (
-  <span className={css(navStyles.statusIcon)}>
+  <span style={navStyles.statusIcon}>
     <FontAwesomeIcon
       title={status}
       size="sm"
@@ -431,7 +461,7 @@ const generateNavTimeInfo = (
     _.isNumber(setupTimeProp) || _.isNumber(teardownTimeProp) ? (
       <span
         key={`nav-time-detailed-${setupTimeProp}-${executionTimeProp}-${teardownTimeProp}`}
-        className={css(navStyles.entryIcon)}
+        style={navStyles.entryIcon}
         title="Setup / Execution / Teardown duration"
       >
         ({formatShortDuration(setupTimeProp)}/
@@ -442,7 +472,7 @@ const generateNavTimeInfo = (
   const totalTimeElement = _.isNumber(totalTime) ? (
     <span
       key={`nav-time-total-${totalTime}`}
-      className={css(navStyles.entryIcon)}
+      style={navStyles.entryIcon}
       title="Total runtime"
     >
       {formatShortDuration(totalTime)}

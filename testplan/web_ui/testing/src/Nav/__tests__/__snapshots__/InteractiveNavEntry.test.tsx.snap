@@ -3,53 +3,53 @@
 exports[`InteractiveNavEntry > renders a testcase in "failed" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-failedBadge_1i8mqax badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(162, 0, 12);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-failed_11es5k7"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(162, 0, 12);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-failed_11es5k7-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(162, 0, 12); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           8
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           1
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-6"
-        class="svg-inline--fa fa-redo fa-w-16 entryButton_1wwl2v"
+        class="svg-inline--fa fa-redo fa-w-16 "
         data-icon="redo"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -71,53 +71,53 @@ exports[`InteractiveNavEntry > renders a testcase in "failed" state 1`] = `
 exports[`InteractiveNavEntry > renders a testcase in "not_run" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-7"
-        class="svg-inline--fa fa-redo fa-w-16 entryButton_1wwl2v"
+        class="svg-inline--fa fa-redo fa-w-16 "
         data-icon="redo"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -139,53 +139,53 @@ exports[`InteractiveNavEntry > renders a testcase in "not_run" state 1`] = `
 exports[`InteractiveNavEntry > renders a testcase in "passed" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-passedBadge_1isorc2 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(34, 143, 29);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-passed_1kh4m98"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(34, 143, 29);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-passed_1kh4m98-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(34, 143, 29); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           9
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-5"
-        class="svg-inline--fa fa-redo fa-w-16 entryButton_1wwl2v"
+        class="svg-inline--fa fa-redo fa-w-16 "
         data-icon="redo"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -207,53 +207,53 @@ exports[`InteractiveNavEntry > renders a testcase in "passed" state 1`] = `
 exports[`InteractiveNavEntry > renders a testcase in "ready" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-1"
-        class="svg-inline--fa fa-play fa-w-14 entryButton_1wwl2v"
+        class="svg-inline--fa fa-play fa-w-14 "
         data-icon="play"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 448 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -275,53 +275,53 @@ exports[`InteractiveNavEntry > renders a testcase in "ready" state 1`] = `
 exports[`InteractiveNavEntry > renders a testcase in "resetting" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-3"
-        class="svg-inline--fa fa-redo fa-w-16 fa-spin inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-redo fa-w-16 fa-spin "
         data-icon="redo"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -343,53 +343,53 @@ exports[`InteractiveNavEntry > renders a testcase in "resetting" state 1`] = `
 exports[`InteractiveNavEntry > renders a testcase in "running" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-2"
-        class="svg-inline--fa fa-redo fa-w-16 fa-spin inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-redo fa-w-16 fa-spin "
         data-icon="redo"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -411,53 +411,53 @@ exports[`InteractiveNavEntry > renders a testcase in "running" state 1`] = `
 exports[`InteractiveNavEntry > renders a testcase in "waiting" state 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="testcase"
     >
       C
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-4"
-        class="svg-inline--fa fa-hourglass fa-w-12 fa-spin inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-hourglass fa-w-12 fa-spin "
         data-icon="hourglass"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 384 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -479,53 +479,53 @@ exports[`InteractiveNavEntry > renders a testcase in "waiting" state 1`] = `
 exports[`InteractiveNavEntry > renders an entry with environment status STARTED 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="multitest"
     >
       MT
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-11"
-        class="svg-inline--fa fa-fast-backward fa-w-16 entryButton_1wwl2v"
+        class="svg-inline--fa fa-fast-backward fa-w-16 "
         data-icon="fast-backward"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -541,10 +541,11 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTED 
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-12"
-        class="svg-inline--fa fa-toggle-on fa-w-18 entryButton_1wwl2v-o_O-environmentToggle_q5b348"
+        class="svg-inline--fa fa-toggle-on fa-w-18 "
         data-icon="toggle-on"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -560,10 +561,11 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTED 
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-13"
-        class="svg-inline--fa fa-play fa-w-14 entryButton_1wwl2v"
+        class="svg-inline--fa fa-play fa-w-14 "
         data-icon="play"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 448 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -585,53 +587,53 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTED 
 exports[`InteractiveNavEntry > renders an entry with environment status STARTING 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="multitest"
     >
       MT
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-14"
-        class="svg-inline--fa fa-fast-backward fa-w-16 inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-fast-backward fa-w-16 "
         data-icon="fast-backward"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -647,11 +649,12 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTING
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-15"
-        class="svg-inline--fa fa-toggle-on fa-w-18 inactiveEntryButton_104ny1c-o_O-environmentToggle_q5b348-o_O-busyEnvironmentToggle_2mo5qs"
+        class="svg-inline--fa fa-toggle-on fa-w-18 "
         data-icon="toggle-on"
         data-prefix="fas"
         opacity="1"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: orange; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -667,10 +670,11 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTING
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-16"
-        class="svg-inline--fa fa-play fa-w-14 inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-play fa-w-14 "
         data-icon="play"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 448 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -692,53 +696,53 @@ exports[`InteractiveNavEntry > renders an entry with environment status STARTING
 exports[`InteractiveNavEntry > renders an entry with environment status STOPPED 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="multitest"
     >
       MT
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-17"
-        class="svg-inline--fa fa-fast-backward fa-w-16 entryButton_1wwl2v"
+        class="svg-inline--fa fa-fast-backward fa-w-16 "
         data-icon="fast-backward"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -754,10 +758,11 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPED 
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-18"
-        class="svg-inline--fa fa-toggle-off fa-w-18 entryButton_1wwl2v-o_O-environmentToggle_q5b348"
+        class="svg-inline--fa fa-toggle-off fa-w-18 "
         data-icon="toggle-off"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -773,10 +778,11 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPED 
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-19"
-        class="svg-inline--fa fa-play fa-w-14 entryButton_1wwl2v"
+        class="svg-inline--fa fa-play fa-w-14 "
         data-icon="play"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: black; padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 448 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -798,53 +804,53 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPED 
 exports[`InteractiveNavEntry > renders an entry with environment status STOPPING 1`] = `
 <DocumentFragment>
   <div
-    class="d-flex justify-content-between align-items-center"
-    style="height: 1.5em; user-select: text;"
+    style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: text;"
   >
     <span
-      class="entryIcon_9gb3m5-o_O-unknownBadge_y8uc99 badge bg-secondary rounded-pill"
+      style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(64, 64, 64);"
       title="multitest"
     >
       MT
     </span>
     <div
-      class="entryName_1u6ioda-o_O-unknown_1qg7pkz"
+      style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(64, 64, 64);"
       title="TestCaseDesc"
     >
       FakeTestcase
     </div>
     <div
-      class="entryIcons_9stzon"
+      style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
     >
       <span
-        class="entryIcon_9gb3m5-o_O-unknown_1qg7pkz-o_O-navTime_16llxm6"
+        style="font-size: x-small; margin: 0em 0.5em; color: rgb(64, 64, 64); display: flex; flex-direction: column; align-items: flex-end;"
       />
       <span
-        class="entryIcon_9gb3m5"
+        style="font-size: x-small; margin: 0em 0.5em;"
         title="passed/unstable/failed testcases"
       >
         <span
-          class="passed_1kh4m98"
+          style="color: rgb(34, 143, 29);"
         >
           0
         </span>
         /
         <span
-          class="unstable_17i2uy2"
+          style="color: rgb(210, 105, 30);"
         />
         /
         <span
-          class="failed_11es5k7"
+          style="color: rgb(162, 0, 12);"
         >
           0
         </span>
       </span>
       <svg
         aria-labelledby="svg-inline--fa-title-20"
-        class="svg-inline--fa fa-fast-backward fa-w-16 inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-fast-backward fa-w-16 "
         data-icon="fast-backward"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -860,11 +866,12 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPING
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-21"
-        class="svg-inline--fa fa-toggle-off fa-w-18 inactiveEntryButton_104ny1c-o_O-environmentToggle_q5b348-o_O-busyEnvironmentToggle_2mo5qs"
+        class="svg-inline--fa fa-toggle-off fa-w-18 "
         data-icon="toggle-off"
         data-prefix="fas"
         opacity="0.5"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: orange; padding: 0.65em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 576 512"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -880,10 +887,11 @@ exports[`InteractiveNavEntry > renders an entry with environment status STOPPING
       </svg>
       <svg
         aria-labelledby="svg-inline--fa-title-22"
-        class="svg-inline--fa fa-play fa-w-14 inactiveEntryButton_104ny1c"
+        class="svg-inline--fa fa-play fa-w-14 "
         data-icon="play"
         data-prefix="fas"
         role="img"
+        style="text-decoration: none; position: relative; display: inline-block; height: 2.4em; width: 2.4em; cursor: pointer; color: rgb(64, 64, 64); padding: 0.7em 0em; transition: 0.3s ease-out;"
         viewBox="0 0 448 512"
         xmlns="http://www.w3.org/2000/svg"
       >

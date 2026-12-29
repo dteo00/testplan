@@ -2,7 +2,6 @@
 import React, { type ComponentProps } from "react";
 import { render, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { StyleSheetTestUtils } from "aphrodite";
 import { getDefaultStore } from "jotai";
 
 import { pendingEnvRequestAtom } from "../../Common/context";
@@ -25,14 +24,7 @@ function defaultProps(): ComponentProps<typeof InteractiveNavEntry> {
 describe("InteractiveNavEntry", () => {
   const props = defaultProps();
 
-  beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
-  });
-
   afterEach(() => {
-    // Resume style injection once test is finished.
-    StyleSheetTestUtils.clearBufferAndResumeStyleInjection();
     // Make sure the pendingEnvRequestAtom is set to default value
     getDefaultStore().set(pendingEnvRequestAtom, "");
   });

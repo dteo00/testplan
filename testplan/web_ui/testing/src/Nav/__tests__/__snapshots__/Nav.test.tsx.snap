@@ -6,56 +6,55 @@ exports[`Nav with List > renders and matches snapshot 1`] = `
     style="display: flex;"
   >
     <div
-      class="column_8bpvrn-o_O-leftColumn_1c7wfp"
+      style="border: medium; background-color: rgb(243, 243, 243); box-shadow: rgba(0, 0, 0, 0.26) 0px 2px 5px, rgba(0, 0, 0, 0.16) 0px 2px 10px; display: inline-block; z-index: 200; width: 20em;"
     >
-      <ul
-        class="buttonList_mjw45f list-group"
+      <div
+        class="MuiBox-root css-m5e05x"
       >
         <a
-          class="navButton_1x055n9-o_O-navButtonInteract_kaw7x9-o_O-unselectable_16maxrd list-group-item-action list-group-item"
+          class="MuiBox-root css-16gliv8"
           href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
           tabindex="1"
         >
           <div
-            class="d-flex justify-content-between align-items-center"
-            style="height: 1.5em; user-select: none;"
+            style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: none;"
           >
             <span
-              class="entryIcon_9gb3m5-o_O-failedBadge_1i8mqax-o_O-badge_1nusemj badge bg-secondary rounded-pill"
+              style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(162, 0, 12); opacity: 0.5;"
               title="multitest"
             >
               MT
             </span>
             <div
-              class="entryName_1u6ioda-o_O-failed_11es5k7"
+              style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(162, 0, 12);"
               title="Primary - failed"
             >
               Primary
             </div>
             <div
-              class="entryIcons_9stzon"
+              style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
             >
               <span
-                class="entryIcon_9gb3m5-o_O-failed_11es5k7-o_O-navTime_16llxm6"
+                style="font-size: x-small; margin: 0em 0.5em; color: rgb(162, 0, 12); display: flex; flex-direction: column; align-items: flex-end;"
               />
               <span
-                class="entryIcon_9gb3m5"
+                style="font-size: x-small; margin: 0em 0.5em;"
                 title="passed/unstable/failed testcases"
               >
                 <span
-                  class="passed_1kh4m98"
+                  style="color: rgb(34, 143, 29);"
                 >
                   2
                 </span>
                 /
                 <span
-                  class="unstable_17i2uy2"
+                  style="color: rgb(210, 105, 30);"
                 >
                   0
                 </span>
                 /
                 <span
-                  class="failed_11es5k7"
+                  style="color: rgb(162, 0, 12);"
                 >
                   1
                 </span>
@@ -64,50 +63,49 @@ exports[`Nav with List > renders and matches snapshot 1`] = `
           </div>
         </a>
         <a
-          class="navButton_1x055n9-o_O-navButtonInteract_kaw7x9-o_O-unselectable_16maxrd list-group-item-action list-group-item"
+          class="MuiBox-root css-16gliv8"
           href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
           tabindex="2"
         >
           <div
-            class="d-flex justify-content-between align-items-center"
-            style="height: 1.5em; user-select: none;"
+            style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: none;"
           >
             <span
-              class="entryIcon_9gb3m5-o_O-passedBadge_1isorc2-o_O-badge_1nusemj badge bg-secondary rounded-pill"
+              style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(34, 143, 29); opacity: 0.5;"
               title="multitest"
             >
               MT
             </span>
             <div
-              class="entryName_1u6ioda-o_O-passed_1kh4m98"
+              style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(34, 143, 29);"
               title="Secondary - passed"
             >
               Secondary
             </div>
             <div
-              class="entryIcons_9stzon"
+              style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
             >
               <span
-                class="entryIcon_9gb3m5-o_O-passed_1kh4m98-o_O-navTime_16llxm6"
+                style="font-size: x-small; margin: 0em 0.5em; color: rgb(34, 143, 29); display: flex; flex-direction: column; align-items: flex-end;"
               />
               <span
-                class="entryIcon_9gb3m5"
+                style="font-size: x-small; margin: 0em 0.5em;"
                 title="passed/unstable/failed testcases"
               >
                 <span
-                  class="passed_1kh4m98"
+                  style="color: rgb(34, 143, 29);"
                 >
                   1
                 </span>
                 /
                 <span
-                  class="unstable_17i2uy2"
+                  style="color: rgb(210, 105, 30);"
                 >
                   0
                 </span>
                 /
                 <span
-                  class="failed_11es5k7"
+                  style="color: rgb(162, 0, 12);"
                 >
                   0
                 </span>
@@ -115,13 +113,13 @@ exports[`Nav with List > renders and matches snapshot 1`] = `
             </div>
           </div>
         </a>
-      </ul>
+      </div>
     </div>
     <div
-      class="column_8bpvrn-o_O-rightColumn_kjdh6t"
+      style="border: medium; background-color: transparent; box-shadow: none; display: inline-block; z-index: 200; flex: 1 1 0%; width: 3px; cursor: w-resize; margin-left: 2px;"
     >
       <div
-        class="splitter_11em7wq"
+        style="top: 0px; left: 1px; width: 1px; cursor: w-resize; z-index: 300;"
       />
     </div>
   </div>
@@ -134,11 +132,11 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
     style="display: flex;"
   >
     <div
-      class="column_8bpvrn-o_O-leftColumn_1c7wfp"
+      style="border: medium; background-color: rgb(243, 243, 243); box-shadow: rgba(0, 0, 0, 0.26) 0px 2px 5px, rgba(0, 0, 0, 0.16) 0px 2px 10px; display: inline-block; z-index: 200; width: 20em;"
     >
       <ul
         aria-multiselectable="false"
-        class="treeView_f54xdp MuiSimpleTreeView-root css-1o8c9x7-MuiSimpleTreeView-root"
+        class="MuiSimpleTreeView-root css-1nq4bj-MuiSimpleTreeView-root"
         id=":r0:"
         role="tree"
         style="--TreeView-itemChildrenIndentation: 12px;"
@@ -173,50 +171,49 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
               class="MuiTreeItem-label MuiSimpleTreeView-itemLabel css-1mbxq6w-MuiTreeItem-label"
             >
               <a
-                class="leafNode_15y551q"
                 draggable="false"
                 href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
+                style="text-decoration: none; color: rgb(73, 80, 87);"
               >
                 <div
-                  class="d-flex justify-content-between align-items-center"
-                  style="height: 1.5em; user-select: none;"
+                  style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: none;"
                 >
                   <span
-                    class="entryIcon_9gb3m5-o_O-failedBadge_1i8mqax-o_O-badge_1nusemj badge bg-secondary rounded-pill"
+                    style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(162, 0, 12); opacity: 0.5;"
                     title="multitest"
                   >
                     MT
                   </span>
                   <div
-                    class="entryName_1u6ioda-o_O-failed_11es5k7"
+                    style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(162, 0, 12);"
                     title="Primary - failed"
                   >
                     Primary
                   </div>
                   <div
-                    class="entryIcons_9stzon"
+                    style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
                   >
                     <span
-                      class="entryIcon_9gb3m5-o_O-failed_11es5k7-o_O-navTime_16llxm6"
+                      style="font-size: x-small; margin: 0em 0.5em; color: rgb(162, 0, 12); display: flex; flex-direction: column; align-items: flex-end;"
                     />
                     <span
-                      class="entryIcon_9gb3m5"
+                      style="font-size: x-small; margin: 0em 0.5em;"
                       title="passed/unstable/failed testcases"
                     >
                       <span
-                        class="passed_1kh4m98"
+                        style="color: rgb(34, 143, 29);"
                       >
                         2
                       </span>
                       /
                       <span
-                        class="unstable_17i2uy2"
+                        style="color: rgb(210, 105, 30);"
                       >
                         0
                       </span>
                       /
                       <span
-                        class="failed_11es5k7"
+                        style="color: rgb(162, 0, 12);"
                       >
                         1
                       </span>
@@ -257,50 +254,49 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
               class="MuiTreeItem-label MuiSimpleTreeView-itemLabel css-1mbxq6w-MuiTreeItem-label"
             >
               <a
-                class="leafNode_15y551q"
                 draggable="false"
                 href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
+                style="text-decoration: none; color: rgb(73, 80, 87);"
               >
                 <div
-                  class="d-flex justify-content-between align-items-center"
-                  style="height: 1.5em; user-select: none;"
+                  style="display: flex; justify-content: space-between; align-items: center; height: 1.5em; user-select: none;"
                 >
                   <span
-                    class="entryIcon_9gb3m5-o_O-passedBadge_1isorc2-o_O-badge_1nusemj badge bg-secondary rounded-pill"
+                    style="display: inline-block; padding: 0.35em 0.65em; font-size: x-small; font-weight: 700; line-height: 1; color: white; text-align: center; white-space: nowrap; border-radius: 50rem; margin: 0em 0.5em; background-color: rgb(34, 143, 29); opacity: 0.5;"
                     title="multitest"
                   >
                     MT
                   </span>
                   <div
-                    class="entryName_1u6ioda-o_O-passed_1kh4m98"
+                    style="display: flex; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: small; font-weight: 500; margin-left: 3px; flex: 1 1 auto; margin-right: 3px; user-select: text; color: rgb(34, 143, 29);"
                     title="Secondary - passed"
                   >
                     Secondary
                   </div>
                   <div
-                    class="entryIcons_9stzon"
+                    style="display: flex; flex-shrink: 0; align-items: center; margin-left: auto;"
                   >
                     <span
-                      class="entryIcon_9gb3m5-o_O-passed_1kh4m98-o_O-navTime_16llxm6"
+                      style="font-size: x-small; margin: 0em 0.5em; color: rgb(34, 143, 29); display: flex; flex-direction: column; align-items: flex-end;"
                     />
                     <span
-                      class="entryIcon_9gb3m5"
+                      style="font-size: x-small; margin: 0em 0.5em;"
                       title="passed/unstable/failed testcases"
                     >
                       <span
-                        class="passed_1kh4m98"
+                        style="color: rgb(34, 143, 29);"
                       >
                         1
                       </span>
                       /
                       <span
-                        class="unstable_17i2uy2"
+                        style="color: rgb(210, 105, 30);"
                       >
                         0
                       </span>
                       /
                       <span
-                        class="failed_11es5k7"
+                        style="color: rgb(162, 0, 12);"
                       >
                         0
                       </span>
@@ -314,10 +310,10 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
       </ul>
     </div>
     <div
-      class="column_8bpvrn-o_O-rightColumn_kjdh6t"
+      style="border: medium; background-color: transparent; box-shadow: none; display: inline-block; z-index: 200; flex: 1 1 0%; width: 3px; cursor: w-resize; margin-left: 2px;"
     >
       <div
-        class="splitter_11em7wq"
+        style="top: 0px; left: 1px; width: 1px; cursor: w-resize; z-index: 300;"
       />
     </div>
   </div>

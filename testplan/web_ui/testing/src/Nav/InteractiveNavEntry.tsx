@@ -1,6 +1,4 @@
 import React, { useState, useEffect, type MouseEvent } from "react";
-import { Badge } from "reactstrap";
-import { css } from "aphrodite";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPlay,
@@ -18,6 +16,7 @@ import {
   ENV_STATUSES,
   NAV_ENTRY_TOOLTIPS,
 } from "../Common/defaults";
+import Badge from "../Common/Badge";
 import { navStyles } from "../Common/Styles";
 import type { EnvStatus, NavAction, RuntimeStatus } from "../Common/types";
 import type { NavEntryProps } from "./NavEntry";
@@ -89,50 +88,48 @@ const InteractiveNavEntry = (props: InteractiveNavEntryProps) => {
 
   return (
     <div
-      className="d-flex justify-content-between align-items-center"
       style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
         height: "1.5em",
         userSelect: "text",
       }}
     >
       <Badge
-        className={css(navStyles.entryIcon, navStyles[badgeStyle])}
+        style={{ ...navStyles.entryIcon, ...navStyles[badgeStyle] }}
         title={props.type}
         pill
       >
         {props.type && CATEGORY_ICONS[props.type]}
       </Badge>
       <div
-        className={css(
-          navStyles.entryName,
-          navStyles[STATUS_CATEGORY[props.status]]
-        )}
+        style={{
+          ...navStyles.entryName,
+          ...navStyles[STATUS_CATEGORY[props.status]],
+        }}
         title={props.description || props.name}
       >
         {statusIcon2}
         {props.name}
       </div>
-      <div className={css(navStyles.entryIcons)}>
+      <div style={navStyles.entryIcons}>
         <span
-          className={css(
-            navStyles.entryIcon,
-            navStyles[STATUS_CATEGORY[props.status]],
-            navStyles.navTime
-          )}
+          style={{
+            ...navStyles.entryIcon,
+            ...navStyles[STATUS_CATEGORY[props.status]],
+            ...navStyles.navTime,
+          }}
         >
           {navTimeInfo}
         </span>
         <span
-          className={css(navStyles.entryIcon)}
+          style={navStyles.entryIcon}
           title={NAV_ENTRY_TOOLTIPS.testcaseCounter}
         >
-          <span className={css(navStyles.passed)}>{props.caseCountPassed}</span>
-          /
-          <span className={css(navStyles.unstable)}>
-            {props.caseCountUnstable}
-          </span>
-          /
-          <span className={css(navStyles.failed)}>{props.caseCountFailed}</span>
+          <span style={navStyles.passed}>{props.caseCountPassed}</span>/
+          <span style={navStyles.unstable}>{props.caseCountUnstable}</span>/
+          <span style={navStyles.failed}>{props.caseCountFailed}</span>
         </span>
         {resetReportIcon}
         {envStatusIcon}
@@ -177,10 +174,8 @@ const getStatusIcon = (
     case "ready":
       return (
         <FontAwesomeIcon
-          className={
-            disabled
-              ? css(navStyles.inactiveEntryButton)
-              : css(navStyles.entryButton)
+          style={
+            disabled ? navStyles.inactiveEntryButton : navStyles.entryButton
           }
           icon={faPlay}
           title="Run tests"
@@ -193,7 +188,7 @@ const getStatusIcon = (
     case "waiting":
       return (
         <FontAwesomeIcon
-          className={css(navStyles.inactiveEntryButton)}
+          style={navStyles.inactiveEntryButton}
           icon={faHourglass}
           title="Waiting..."
           spin
@@ -204,7 +199,7 @@ const getStatusIcon = (
     case "resetting":
       return (
         <FontAwesomeIcon
-          className={css(navStyles.inactiveEntryButton)}
+          style={navStyles.inactiveEntryButton}
           icon={faRedo}
           title="Resetting..."
           spin
@@ -215,7 +210,7 @@ const getStatusIcon = (
     case "running":
       return (
         <FontAwesomeIcon
-          className={css(navStyles.inactiveEntryButton)}
+          style={navStyles.inactiveEntryButton}
           icon={faRedo}
           title="Running..."
           spin
@@ -226,10 +221,8 @@ const getStatusIcon = (
     case "finished":
       return (
         <FontAwesomeIcon
-          className={
-            disabled
-              ? css(navStyles.inactiveEntryButton)
-              : css(navStyles.entryButton)
+          style={
+            disabled ? navStyles.inactiveEntryButton : navStyles.entryButton
           }
           icon={faRedo}
           title="Run tests"
@@ -242,10 +235,8 @@ const getStatusIcon = (
     case "not_run":
       return (
         <FontAwesomeIcon
-          className={
-            disabled
-              ? css(navStyles.inactiveEntryButton)
-              : css(navStyles.entryButton)
+          style={
+            disabled ? navStyles.inactiveEntryButton : navStyles.entryButton
           }
           icon={faRedo}
           title="Run tests"
@@ -278,11 +269,11 @@ function StartingStoppingIcon({ starting }: { starting: boolean }) {
 
   return (
     <FontAwesomeIcon
-      className={css(
-        navStyles.inactiveEntryButton,
-        navStyles.environmentToggle,
-        navStyles.busyEnvironmentToggle
-      )}
+      style={{
+        ...navStyles.inactiveEntryButton,
+        ...navStyles.environmentToggle,
+        ...navStyles.busyEnvironmentToggle,
+      }}
       icon={starting ? faToggleOn : faToggleOff}
       title={starting ? "Environment starting..." : "Environment stopping..."}
       onClick={ignoreClickEvent}
@@ -311,10 +302,13 @@ const getEnvStatusIcon = (
       }
       return (
         <FontAwesomeIcon
-          className={
+          style={
             disabled
-              ? css(navStyles.inactiveEntryButton, navStyles.environmentToggle)
-              : css(navStyles.entryButton, navStyles.environmentToggle)
+              ? {
+                  ...navStyles.inactiveEntryButton,
+                  ...navStyles.environmentToggle,
+                }
+              : { ...navStyles.entryButton, ...navStyles.environmentToggle }
           }
           icon={faToggleOff}
           title={disabled ? "Pending action" : "Start environment"}
@@ -343,10 +337,13 @@ const getEnvStatusIcon = (
       }
       return (
         <FontAwesomeIcon
-          className={
+          style={
             disabled
-              ? css(navStyles.inactiveEntryButton, navStyles.environmentToggle)
-              : css(navStyles.entryButton, navStyles.environmentToggle)
+              ? {
+                  ...navStyles.inactiveEntryButton,
+                  ...navStyles.environmentToggle,
+                }
+              : { ...navStyles.entryButton, ...navStyles.environmentToggle }
           }
           icon={faToggleOn}
           title={disabled ? "Pending action" : "Stop environment"}
@@ -387,11 +384,7 @@ const getResetReportIcon = (
       envStatusChanging(envStatus) || testInProgress(entryStatus);
     return (
       <FontAwesomeIcon
-        className={
-          disabled
-            ? css(navStyles.inactiveEntryButton)
-            : css(navStyles.entryButton)
-        }
+        style={disabled ? navStyles.inactiveEntryButton : navStyles.entryButton}
         icon={faFastBackward}
         title="Reset MultiTest environment and report"
         onClick={

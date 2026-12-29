@@ -1,5 +1,3 @@
-import { StyleSheetTestUtils } from "aphrodite";
-
 import {
   CreateNavButtons,
   GetSelectedUid,
@@ -11,16 +9,6 @@ import { PropagateIndices } from "../../Report/reportUtils";
 
 describe("navUtils", () => {
   describe("CreateNavButtons", () => {
-    beforeEach(() => {
-      // Stop Aphrodite from injecting styles, this crashes the tests.
-      StyleSheetTestUtils.suppressStyleInjection();
-    });
-
-    afterEach(() => {
-      // Resume style injection once test is finished.
-      StyleSheetTestUtils.clearBufferAndResumeStyleInjection();
-    });
-
     const entries = PropagateIndices(TESTPLAN_REPORT).entries;
 
     it("returns an array of nav buttons", () => {

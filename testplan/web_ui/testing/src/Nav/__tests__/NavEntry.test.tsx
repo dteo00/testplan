@@ -1,7 +1,6 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { StyleSheetTestUtils } from "aphrodite";
 import { getDefaultStore } from "jotai";
 
 import NavEntry from "../NavEntry";
@@ -20,16 +19,6 @@ function defaultProps(): ComponentProps<typeof NavEntry> {
 
 describe("NavEntry", () => {
   const props = defaultProps();
-
-  beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
-  });
-
-  afterEach(() => {
-    // Resume style injection once test is finished.
-    StyleSheetTestUtils.clearBufferAndResumeStyleInjection();
-  });
 
   it("renders the correct HTML structure", () => {
     const { asFragment } = render(<NavEntry {...props} />);

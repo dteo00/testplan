@@ -1,7 +1,6 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { StyleSheetTestUtils } from "aphrodite";
 import { MemoryRouter } from "react-router-dom";
 
 import type { ReportEntry } from "../../Common/types";
@@ -46,16 +45,6 @@ function defaultProps(): ComponentProps<typeof NavList> {
 
 describe("NavList", () => {
   const props = defaultProps();
-
-  beforeEach(() => {
-    // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
-  });
-
-  afterEach(() => {
-    // Resume style injection once test is finished.
-    StyleSheetTestUtils.clearBufferAndResumeStyleInjection();
-  });
 
   it("renders and matches snapshot", () => {
     const { asFragment } = renderNavList(props);

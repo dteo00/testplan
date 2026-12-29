@@ -1,7 +1,7 @@
 /**
- * Common aphrodite styles.
+ * Common styles.
  */
-import { StyleSheet } from "aphrodite";
+import type { CSSProperties } from "react";
 import _ from "lodash";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -14,23 +14,8 @@ import {
   faTimesCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
-import {
-  RED,
-  GREEN,
-  ORANGE,
-  BLACK,
-  LIGHT_GREY,
-  MEDIUM_GREY
-} from "./defaults";
+import { RED, GREEN, ORANGE, BLACK } from "./defaults";
 import type { StatusCategory } from "./types";
-
-export const unselectable = {
-  "moz-user-select": "-moz-none",
-  "khtml-user-select": "none",
-  "webkit-user-select": "none",
-  "ms-user-select": "none",
-  "user-select": "none",
-};
 
 export const statusStyles: Record<
   StatusCategory,
@@ -70,12 +55,12 @@ export const statusStyles: Record<
   },
 };
 
-export const navStyles = StyleSheet.create({
+export const navStyles = {
   entryName: {
     display: "flex",
     overflow: "hidden",
-    "text-overflow": "ellipsis",
-    "white-space": "nowrap",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
     fontSize: "small",
     fontWeight: 500,
     marginLeft: "3px",
@@ -86,7 +71,7 @@ export const navStyles = StyleSheet.create({
   entryIcons: {
     display: "flex",
     flexShrink: 0,
-    "align-items": "center",
+    alignItems: "center",
     marginLeft: "auto",
   },
   entryIcon: {
@@ -113,32 +98,12 @@ export const navStyles = StyleSheet.create({
     cursor: "pointer",
     color: BLACK,
     padding: "0.7em 0em 0.7em 0em",
-    transition: "all 0.3s ease-out 0s !important",
+    transition: "all 0.3s ease-out 0s",
   },
   navTime: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-end",
-  },
-  navButton: {
-    position: "relative",
-    display: "block",
-    border: "none",
-    backgroundColor: LIGHT_GREY,
-    cursor: "pointer",
-  },
-  navButtonInteract: {
-    ":hover": {
-      backgroundColor: MEDIUM_GREY,
-    },
-  },
-  navButtonInteractFocus: {
-    backgroundColor: MEDIUM_GREY,
-    outline: "none",
-  },
-  buttonList: {
-    "overflow-y": "auto",
-    height: "100%",
   },
   statusIcon: {
     display: "inline-flex",
@@ -181,8 +146,4 @@ export const navStyles = StyleSheet.create({
     backgroundColor: BLACK,
   },
   ..._.mapValues(statusStyles, ({ color }) => ({ color })),
-});
-
-export default StyleSheet.create({
-  unselectable: unselectable,
-});
+} satisfies Record<string, CSSProperties>;

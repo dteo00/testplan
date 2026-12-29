@@ -456,11 +456,7 @@ describe("BatchReport", () => {
       const counterSpan = mergedMtLabel?.querySelector(
         '[title="passed/unstable/failed testcases"]'
       );
-      const passedCount = counterSpan?.querySelector('[class*="passed"]');
-      const failedCount = counterSpan?.querySelector('[class*="failed"]');
-
-      expect(passedCount).toHaveTextContent("3");
-      expect(failedCount).toHaveTextContent("1");
+      expect(counterSpan).toHaveTextContent("3/0/1");
     });
   });
 });

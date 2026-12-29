@@ -5,7 +5,6 @@ import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
 import { TreeItem } from "@mui/x-tree-view/TreeItem";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { css, StyleSheet } from "aphrodite";
 import Column from "./Column";
 import NavEntry from "./NavEntry";
 import InteractiveNavEntry from "./InteractiveNavEntry";
@@ -119,7 +118,7 @@ const TreeViewNav = (props: TreeViewProps) => {
               props.selected.at(-1)?.uids?.join("/") || props.selectedUid || ""
             }
             expandedItems={expanded || []}
-            className={css(styles.treeView)}
+            sx={treeViewStyle}
             disableSelection={true}
             expansionTrigger="iconContainer"
             slots={{
@@ -263,7 +262,7 @@ const Node = (props: NodeProps) => {
       }}
       label={
         <NavLink
-          className={css(styles.leafNode)}
+          style={leafStyle}
           key={props.entry.hash || props.entry.uid}
           to={linkTo}
           draggable={false}
@@ -371,25 +370,23 @@ const treeItemStyle = {
   },
 };
 
-const styles = StyleSheet.create({
-  treeView: {
-    overflowY: "auto",
-    overflowX: "hidden",
-    height: "100%",
-    "::-webkit-scrollbar": {
-      width: "6px",
-    },
-    "::-webkit-scrollbar-thumb": {
-      backgroundColor: "rgba(0, 0, 0, 0.2)",
-      borderRadius: "3px",
-    },
-    "::-webkit-scrollbar-thumb:hover": {
-      backgroundColor: "rgba(0, 0, 0, 0.4)",
-    },
+const treeViewStyle = {
+  overflowY: "auto",
+  overflowX: "hidden",
+  height: "100%",
+  "&::-webkit-scrollbar": {
+    width: "6px",
   },
+  "&::-webkit-scrollbar-thumb": {
+    backgroundColor: "rgba(0, 0, 0, 0.2)",
+    borderRadius: "3px",
+  },
+  "&::-webkit-scrollbar-thumb:hover": {
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+  },
+};
 
-  leafNode: {
-    textDecoration: "none",
-    color: "#495057",
-  },
-});
+const leafStyle = {
+  textDecoration: "none",
+  color: "#495057",
+};
