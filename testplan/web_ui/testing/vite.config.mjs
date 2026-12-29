@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => {
       environment: "jsdom",
       setupFiles: "./src/setupTests.ts",
       restoreMocks: true,
+      server: { deps: { inline: ["react-plotly.js"] } },
     },
   };
 });
