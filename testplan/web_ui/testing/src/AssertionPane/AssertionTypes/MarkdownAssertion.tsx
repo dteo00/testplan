@@ -1,6 +1,9 @@
 import React from "react";
-import ReactMarkdown, { type ReactMarkdownOptions } from "react-markdown";
-import type { CodeComponent as CodeRenderer } from "react-markdown/src/ast-to-react";
+import ReactMarkdown, {
+  defaultUrlTransform,
+  type ExtraProps,
+  type UrlTransform,
+} from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import rehypeRaw from "rehype-raw";
 import SyntacHighlighterSettings from "./SyntaxHighlighterSettings";
@@ -8,14 +11,12 @@ import type { AssertionProps } from "../types";
 
 function CodeComponent({
   node,
-  inline,
   className,
   children,
-  ref,
   ...props
-}: Parameters<CodeRenderer>[0]) {
+}: React.ComponentPropsWithoutRef<"code"> & ExtraProps) {
   const match = /language-(\w+)/.exec(className || "");
-  return !inline && match ? (
+  return match ? (
     <SyntaxHighlighter
       language={match[1]}
       {...props}
@@ -30,19 +31,21 @@ function CodeComponent({
   );
 }
 
+/** Allow embedded images and phone links. */
+const transformUrl: UrlTransform = (url, _key, node) =>
+  node.tagName === "img" || url.startsWith("tel:")
+    ? url
+    : defaultUrlTransform(url);
+
 export default function MarkdownAssertion(
   props: AssertionProps<{ message: string; escape?: boolean }>
 ) {
-  const rehypePlugins = (
-    props.assertion.escape ? [] : [rehypeRaw]
-  ) as ReactMarkdownOptions["rehypePlugins"];
   return (
     <ReactMarkdown
       children={props.assertion.message}
-      rehypePlugins={rehypePlugins}
-      components={{
-        code: (props) => <CodeComponent {...props} />,
-      }}
+      rehypePlugins={props.assertion.escape ? [] : [rehypeRaw]}
+      urlTransform={transformUrl}
+      components={{ code: CodeComponent }}
     />
   );
 }

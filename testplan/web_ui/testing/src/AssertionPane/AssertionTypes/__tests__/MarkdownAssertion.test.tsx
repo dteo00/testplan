@@ -32,4 +32,11 @@ describe("MarkdownAssertion", () => {
     rendered = render(<MarkdownAssertion {...props} />);
     expect(rendered.asFragment()).toMatchSnapshot();
   });
+
+  it("shows embedded images", () => {
+    const src = "data:image/png;base64,AA";
+    props.assertion.message = `![plot](${src})`;
+    const { getByAltText } = render(<MarkdownAssertion {...props} />);
+    expect(getByAltText("plot")).toHaveAttribute("src", src);
+  });
 });
