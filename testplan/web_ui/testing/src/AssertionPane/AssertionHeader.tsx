@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { css, StyleSheet } from "aphrodite";
-import { CardHeader, Tooltip } from "reactstrap";
+import Box from "@mui/material/Box";
+import Tooltip from "@mui/material/Tooltip";
 import {
   library,
   type IconDefinition,
@@ -46,189 +45,82 @@ function AssertionHeader({
   showStatusIcons,
   hideType,
 }: AssertionHeaderProps) {
-  const [isUTCTooltipOpen, setIsUTCTooltipOpen] = useState(false);
-  const [isPathTooltipOpen, setIsPathTooltipOpen] = useState(false);
-  const [isDurationTooltipOpen, setIsDurationTooltipOpen] = useState(false);
-  const [is1LinerTooltipOpen, setIs1LinerTooltipOpen] = useState(false);
-
-  /**
-   * Toggle the visibility of tooltip of file path.
-   */
-  const togglePathTooltip = () => {
-    setIsPathTooltipOpen(!isPathTooltipOpen);
-  };
-
-  /**
-   * Toggle the visibility of tooltip of assertion start time.
-   */
-  const toggleUTCTooltip = () => {
-    setIsUTCTooltipOpen(!isUTCTooltipOpen);
-  };
-
-  /**
-   * Toggle the visibility of tooltip of duration between assertions.
-   */
-  const toggleDurationTooltip = () => {
-    setIsDurationTooltipOpen(!isDurationTooltipOpen);
-  };
-
-  /**
-   * Toggle the visibility of tooltip of duration between assertions.
-   */
-  const toggle1LinerTooltip = () => {
-    setIs1LinerTooltipOpen(!is1LinerTooltipOpen);
-  };
-
-  const cardHeaderColorStyle =
+  const headerColor =
     assertion.passed === undefined
-      ? styles.cardHeaderColorLog
+      ? "#000000"
       : assertion.passed
-      ? styles.cardHeaderColorPassed
-      : styles.cardHeaderColorFailed;
+      ? "#28a745"
+      : "#dc3545";
 
   const timeInfoArray = assertion.timeInfoArray || [];
   let component =
-    (
-      _.isEmpty(assertion.utc_time)
-      && !_.isNumber(assertion.timestamp)
-      && !assertion.inGroup
-    ) ? (
-      <span className={css(styles.cardHeaderAlignRight)}>
+    _.isEmpty(assertion.utc_time) &&
+    !_.isNumber(assertion.timestamp) &&
+    !assertion.inGroup ? (
+      <span style={styles.alignRight}>
         <FontAwesomeIcon // Should be a nested assertion group
           size="sm"
           key="faLayerGroup"
           icon="layer-group"
-          className={css(styles.icon)}
+          style={styles.icon}
         />
       </span>
     ) : timeInfoArray.length === 0 ? (
-      <span className={css(styles.cardHeaderAlignRight)}></span>
+      <span style={styles.alignRight}></span>
     ) : (
       <>
-        <span
-          className={css(
-            styles.cardHeaderAlignRight,
-            styles.timeInfo,
-            styles.button
-          )}
-          onClick={toggleExpand}
-          id={`tooltip_duration_${timeInfoArray[0]}`}
-          style={{ order: 3, display: "inline-flex", alignItems: "center" }}
-        >
-          {timeInfoArray[2]}
-        </span>
-        <span
-          className={css(styles.cardHeaderAlignRight, styles.button)}
-          onClick={toggleExpand}
-          style={{ order: 2 }}
-        >
+        <Tooltip placement="bottom" title="Time elapsed since last assertion">
+          <span onClick={toggleExpand} style={{ ...styles.timeInfo, order: 3 }}>
+            {timeInfoArray[2]}
+          </span>
+        </Tooltip>
+        <span onClick={toggleExpand} style={{ cursor: "pointer", order: 2 }}>
           &nbsp;&nbsp;
         </span>
-        <span
-          className={css(
-            styles.cardHeaderAlignRight,
-            styles.timeInfo,
-            styles.button
-          )}
-          onClick={toggleExpand}
-          id={`tooltip_utc_${timeInfoArray[0]}`}
-          style={{ order: 1, display: "inline-flex", alignItems: "center" }}
-        >
-          {timeInfoArray[1]}
-        </span>
-        <span className={css(styles.cardHeaderAlignRight)} style={{ order: 5 }}>
-          &nbsp;&nbsp;
-        </span>
-        <Tooltip
-          placement="bottom"
-          isOpen={isUTCTooltipOpen}
-          target={`tooltip_utc_${timeInfoArray[0]}`}
-          toggle={toggleUTCTooltip}
-        >
-          {"Assertion start time"}
+        <Tooltip placement="bottom" title="Assertion start time">
+          <span onClick={toggleExpand} style={{ ...styles.timeInfo, order: 1 }}>
+            {timeInfoArray[1]}
+          </span>
         </Tooltip>
-        <Tooltip
-          placement="bottom"
-          isOpen={isDurationTooltipOpen}
-          target={`tooltip_duration_${timeInfoArray[0]}`}
-          toggle={toggleDurationTooltip}
-        >
-          {"Time elapsed since last assertion"}
-        </Tooltip>
+        <span style={{ order: 5 }}>&nbsp;&nbsp;</span>
       </>
     );
 
   const path = getPath(assertion);
-  const pathButton =
-    path ? (
-      <>
-        <Button
-          className={css(styles.pathButton)}
-          onClick={() => {
-            navigator.clipboard.writeText(path);
-          }}
-        >
-          <span
-            id={`tooltip_path_${uid}`}
-            className={css(cardHeaderColorStyle)}
-          >
-            {renderPath(path)}
-          </span>
-        </Button>
-        <Tooltip
-          isOpen={isPathTooltipOpen}
-          target={`tooltip_path_${uid}`}
-          toggle={togglePathTooltip}
-          style={{ maxWidth: "400px" }}
-        >
-          {path}
-        </Tooltip>
-        <br></br>
-      </>
-    ) : (
-      <></>
-    );
-
-  const oneLiner = assertion?.code_context ? (
+  const pathButton = path ? (
     <>
-      <span
-        id={`tooltip_1liner_${uid}`}
-        className={css(styles.cardHeader1liner)}
+      <Button
+        sx={styles.pathButton}
+        onClick={() => {
+          navigator.clipboard.writeText(path);
+        }}
       >
-        {assertion.code_context}
-      </span>
-      <Tooltip
-        isOpen={is1LinerTooltipOpen}
-        target={`tooltip_1liner_${uid}`}
-        toggle={toggle1LinerTooltip}
-        style={{ maxWidth: "400px" }}
-      >
-        {assertion.code_context}
-      </Tooltip>
+        <Tooltip placement="top" title={path} slotProps={wideTooltip}>
+          <span style={{ color: headerColor }}>{renderPath(path)}</span>
+        </Tooltip>
+      </Button>
+      <br></br>
     </>
-  ) : (
-    <></>
-  );
+  ) : null;
+
+  const oneLiner = assertion.code_context ? (
+    <Tooltip
+      placement="top"
+      title={assertion.code_context}
+      slotProps={wideTooltip}
+    >
+      <span style={styles.oneLiner}>{assertion.code_context}</span>
+    </Tooltip>
+  ) : null;
 
   const codeContext = displayPath ? (
-    <>
-      <div
-        className={css(
-          styles.cardHeaderCode,
-          styles.cardHeaderAlignRight,
-          styles.timeInfo
-        )}
-        style={{ order: 6, marginLeft: "10px" }}
-      >
-        <span>
-          {pathButton}
-          {oneLiner}
-        </span>
-      </div>
-    </>
-  ) : (
-    <></>
-  );
+    <div style={styles.codeContext}>
+      <span>
+        {pathButton}
+        {oneLiner}
+      </span>
+    </div>
+  ) : null;
 
   const description = assertion.description ? (
     assertion.type === "Log" ? (
@@ -250,23 +142,30 @@ function AssertionHeader({
   );
 
   const statusIcon = showStatusIcons ? (
-    <span className={css(styles.statusIcon)}>
+    <span style={styles.statusIcon}>
       <FontAwesomeIcon
         title={assertion.passed ? "passed" : "failed"}
         size="sm"
         icon={STATUS_ICONS[String(assertion.passed)]}
-        className={css(styles.icon)}
+        style={styles.icon}
       />
     </span>
   ) : null;
 
   return (
-    <CardHeader className={css(styles.cardHeader, cardHeaderColorStyle)}>
+    <Box
+      sx={{
+        fontSize: "small",
+        lineHeight: 1.75,
+        borderBottom: "1px solid",
+        color: headerColor,
+      }}
+    >
       <div style={{ display: "flex" }}>
         <span
-          className={css(styles.button)}
           onClick={toggleExpand}
           style={{
+            cursor: "pointer",
             order: 4,
             flexGrow: 4,
             padding: ".125rem 0.75rem",
@@ -286,19 +185,17 @@ function AssertionHeader({
           linkIcon
         */}
       </div>
-    </CardHeader>
+    </Box>
   );
 }
 
 const renderPath = (path: string) => (
   <>
-    <span className={css(styles.icon)}>
+    <span style={styles.icon}>
       <i className="fa fa-copy fa-s"></i>
     </span>
-    <div className={css(styles.cardHeaderPath)}>
-      <span className={css(styles.cardHeaderPathInner)}>
-        {getWorkspacePath(path)}
-      </span>
+    <div style={styles.path}>
+      <span style={{ unicodeBidi: "plaintext" }}>{getWorkspacePath(path)}</span>
     </div>
   </>
 );
@@ -310,65 +207,35 @@ const getPath = (assertion: Assertion) => {
   return null;
 };
 
-const styles = StyleSheet.create({
-  cardHeader: {
-    padding: "0",
-    fontSize: "small",
-    lineHeight: 1.75,
-    backgroundColor: "rgba(0,0,0,0)", // Move to defaults?
-    borderBottom: "1px solid",
-  },
+const wideTooltip = { tooltip: { sx: { maxWidth: "400px" } } };
 
-  button: {
-    cursor: "pointer",
-  },
+const clippedLine = {
+  float: "right",
+  maxWidth: "400px",
+  whiteSpace: "nowrap",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  textTransform: "none",
+} as const;
 
-  cardHeaderColorLog: {
-    borderBottomColor: "#000000", // Move to defaults?
-    color: "#000000", // Move to defaults?
-  },
-
-  cardHeaderColorPassed: {
-    borderBottomColor: "#28a745", // Move to defaults
-    color: "#28a745", // Move to defaults
-  },
-
-  cardHeaderColorFailed: {
-    borderBottomColor: "#dc3545", // Move to defaults
-    color: "#dc3545", // Move to defaults
-  },
-
-  cardHeaderAlignRight: {
+const styles = {
+  alignRight: {
     float: "right",
   },
 
   timeInfo: {
+    display: "inline-flex",
+    alignItems: "center",
     padding: "2px 0px",
+    cursor: "pointer",
   },
 
-  cardHeaderPath: {
-    float: "right",
-    //fontSize: "smaller",
-    maxWidth: "400px",
-    "-webkit-line-clamp": 1,
-    "-webkit-box-orient": "vertical",
-    "white-space": "nowrap",
+  path: {
+    ...clippedLine,
     direction: "rtl",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    textTransform: "none",
   },
 
-  cardHeader1liner: {
-    float: "right",
-    maxWidth: "400px",
-    "-webkit-line-clamp": 1,
-    "-webkit-box-orient": "vertical",
-    "white-space": "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    textTransform: "none",
-  },
+  oneLiner: clippedLine,
 
   pathButton: {
     padding: "0px",
@@ -378,13 +245,12 @@ const styles = StyleSheet.create({
     letterSpacing: "normal",
   },
 
-  cardHeaderPathInner: {
-    unicodeBidi: "plaintext",
-  },
-
-  cardHeaderCode: {
+  codeContext: {
+    order: 6,
     display: "flex",
     alignItems: "center",
+    marginLeft: "10px",
+    padding: "2px 0px",
     textAlign: "right",
     whiteSpace: "pre-wrap",
     fontFamily: "monospace",
@@ -392,18 +258,15 @@ const styles = StyleSheet.create({
     lineHeight: "0.8rem",
   },
 
-  collapseDiv: {
-    paddingLeft: "1.25rem",
-  },
-
   icon: {
     margin: "0rem .25rem 0rem 0rem",
   },
+
   statusIcon: {
     display: "inline-flex",
     width: "1rem",
     justifyContent: "center",
   },
-});
+} as const;
 
 export default AssertionHeader;

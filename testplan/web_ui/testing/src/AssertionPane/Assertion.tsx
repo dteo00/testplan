@@ -1,6 +1,6 @@
 import type { ComponentType, ReactElement } from "react";
-import { Card, CardBody, Collapse } from "reactstrap";
-import { css, StyleSheet } from "aphrodite";
+import Box from "@mui/material/Box";
+import Collapse from "@mui/material/Collapse";
 import { useAtomValue } from "jotai";
 
 import { ErrorBoundary } from "../Common/ErrorBoundary";
@@ -154,7 +154,7 @@ function Assertion({
   let showStatusIcons = useAtomValue(showStatusIconsPreference);
 
   return (
-    <Card className={css(styles.card)}>
+    <Box sx={styles.card}>
       <AssertionHeader
         assertion={assertion}
         uid={uid}
@@ -164,43 +164,39 @@ function Assertion({
         hideType={hideType}
       />
       <Collapse
-        isOpen={expand === EXPAND_STATUS.EXPAND}
-        className={css(styles.collapseDiv)}
-        style={{ paddingRight: isAssertionGroup ? undefined : "1.25rem" }}
+        in={expand === EXPAND_STATUS.EXPAND}
+        timeout={350}
+        sx={{
+          paddingLeft: "1.25rem",
+          paddingRight: isAssertionGroup ? 0 : "1.25rem",
+        }}
       >
         <ErrorBoundary>
-          <CardBody
-            className={css(
-              isAssertionGroup ? styles.groupCardBody : styles.assertionCardBody
-            )}
-          >
+          <Box sx={isAssertionGroup ? undefined : styles.assertionBody}>
             {expand === EXPAND_STATUS.EXPAND ? content : null}
-          </CardBody>
+          </Box>
         </ErrorBoundary>
       </Collapse>
-    </Card>
+    </Box>
   );
 }
 
-const styles = StyleSheet.create({
-  assertionCardBody: {
+const styles = {
+  assertionBody: {
     padding: ".5rem .75rem",
     fontSize: "13px",
     fontFamily: "monospace",
   },
 
-  groupCardBody: {
-    padding: "0rem",
-  },
-
   card: {
+    display: "flex",
+    flexDirection: "column",
+    minWidth: 0,
     margin: ".5rem 0rem .5rem .5rem",
-    border: "0px",
+    overflowWrap: "break-word",
+    backgroundColor: "white",
+    borderRadius: "0.375rem",
   },
-
-  collapseDiv: {
-    paddingLeft: "1.25rem",
-  },
-});
+};
 
 export default Assertion;

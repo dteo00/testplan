@@ -1,6 +1,5 @@
 import React from "react";
 import { render } from "@testing-library/react";
-import { StyleSheetTestUtils } from "aphrodite";
 
 import AssertionHeader from "../AssertionHeader";
 
@@ -33,7 +32,6 @@ describe("AssertionHeader", () => {
 
   beforeEach(() => {
     // Stop Aphrodite from injecting styles, this crashes the tests.
-    StyleSheetTestUtils.suppressStyleInjection();
   });
 
   it("renders the correct HTML structure", () => {

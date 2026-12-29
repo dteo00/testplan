@@ -1,6 +1,12 @@
-import { Col, Row } from "reactstrap";
+import Box from "@mui/material/Box";
 import AssertionGroup from "./AssertionGroup";
 import type { Assertion } from "../Common/types";
+
+/** Indent by twelfths of the width. */
+const indent = (columns: number) => ({
+  width: "100%",
+  marginLeft: `calc((100% + 1.5rem) * ${columns} / 12)`,
+});
 
 /**
  * Component used to render a large test case when summarize = true
@@ -24,11 +30,9 @@ function SummaryBaseAssertion({
     // Go through assertion types e.g Assertion type: Equal
     let assertions_types = category.entries?.map((assertions_types) => {
       let description = (
-        <Row>
-          <Col sm={{ offset: 1 }} style={{ fontSize: "small" }}>
-            <strong>{assertions_types.description}</strong>
-          </Col>
-        </Row>
+        <Box sx={{ ...indent(1), fontSize: "small" }}>
+          <strong>{assertions_types.description}</strong>
+        </Box>
       );
 
       // State how many assertions are being displayed e.g 5 of 500
@@ -36,19 +40,15 @@ function SummaryBaseAssertion({
       // e.g all result.Equal() in Category: DEFAULT
       let entries = assertions_types.entries?.map((single_assertion_group) => (
         <div key={single_assertion_group.description}>
-          <Row>
-            <Col sm={{ offset: 1 }}>{single_assertion_group.description}</Col>
-          </Row>
-          <Row>
-            <Col sm={{ offset: 2 }}>
-              <AssertionGroup
-                assertionGroupUid={assertionGroupUid}
-                entries={single_assertion_group.entries ?? []}
-                filter={filter}
-                displayPath={displayPath}
-              />
-            </Col>
-          </Row>
+          <Box sx={indent(1)}>{single_assertion_group.description}</Box>
+          <Box sx={indent(2)}>
+            <AssertionGroup
+              assertionGroupUid={assertionGroupUid}
+              entries={single_assertion_group.entries ?? []}
+              filter={filter}
+              displayPath={displayPath}
+            />
+          </Box>
         </div>
       ));
 
@@ -62,14 +62,10 @@ function SummaryBaseAssertion({
 
     return (
       <div key={category.description}>
-        <Row>
-          <Col lg="14" style={{ fontSize: "small" }}>
-            <strong>{category_description}</strong>
-          </Col>
-        </Row>
-        <Row>
-          <Col lg="12">{assertions_types}</Col>
-        </Row>
+        <div style={{ fontSize: "small" }}>
+          <strong>{category_description}</strong>
+        </div>
+        {assertions_types}
       </div>
     );
   });

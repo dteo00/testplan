@@ -7,7 +7,7 @@ exports[`LogGroup > renders the correct HTML structure 1`] = `
   >
     <div>
       <pre
-        class="logERROR_11es5k7"
+        style="color: rgb(162, 0, 12);"
       >
         Traceback (most recent call last):
   File "testplan.py", line 123, in _run_testcase(

@@ -1,5 +1,5 @@
 import React from "react";
-import { css, StyleSheet } from "aphrodite";
+import Box from "@mui/material/Box";
 
 import DescriptionPane from "./DescriptionPane";
 import AssertionGroup from "./AssertionGroup";
@@ -36,7 +36,7 @@ const AssertionPane = (props: AssertionPaneProps) => {
   ) {
     return (
       <div style={assertionPaneStyle}>
-        <div className={css(styles.infiniteScrollDiv)}>
+        <Box sx={styles.infiniteScrollDiv}>
           <DescriptionPane descriptionEntries={props.descriptionEntries} />
           <AssertionGroup
             entries={props.assertions}
@@ -46,7 +46,7 @@ const AssertionPane = (props: AssertionPaneProps) => {
             reportUid={props.reportUid}
           />
           <LogGroup logs={props.logs} />
-        </div>
+        </Box>
       </div>
     );
   } else {
@@ -54,34 +54,22 @@ const AssertionPane = (props: AssertionPaneProps) => {
   }
 };
 
-const styles = StyleSheet.create({
-  icon: {
-    margin: "0rem .75rem 0rem 0rem",
-    cursor: "pointer",
-  },
-
+const styles = {
   infiniteScrollDiv: {
     height: "calc(100% - 1.5em)",
     overflow: "scroll",
     paddingRight: "4rem",
-    "::-webkit-scrollbar": {
+    "&::-webkit-scrollbar": {
       width: "6px",
     },
-    "::-webkit-scrollbar-thumb": {
+    "&::-webkit-scrollbar-thumb": {
       backgroundColor: "rgba(0, 0, 0, 0.2)",
       borderRadius: "3px",
     },
-    "::-webkit-scrollbar-thumb:hover": {
+    "&::-webkit-scrollbar-thumb:hover": {
       backgroundColor: "rgba(0, 0, 0, 0.4)",
     },
   },
-
-  buttonsDiv: {
-    position: "absolute",
-    top: "0em",
-    width: "100%",
-    textAlign: "right",
-  },
-});
+};
 
 export default AssertionPane;

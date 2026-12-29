@@ -3,14 +3,13 @@
 exports[`AssertionHeader > renders the correct HTML structure 1`] = `
 <DocumentFragment>
   <div
-    class="cardHeader_1s246z6-o_O-cardHeaderColorPassed_1nxwz58 card-header"
+    class="MuiBox-root css-xyjmdd"
   >
     <div
       style="display: flex;"
     >
       <span
-        class="button_13xlah4"
-        style="order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
+        style="cursor: pointer; order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
       >
         <span
           style="font-weight: bold;"
@@ -22,7 +21,7 @@ exports[`AssertionHeader > renders the correct HTML structure 1`] = `
         </span>
       </span>
       <span
-        class="cardHeaderAlignRight_107ja4p"
+        style="float: right;"
       />
     </div>
   </div>
@@ -32,14 +31,13 @@ exports[`AssertionHeader > renders the correct HTML structure 1`] = `
 exports[`AssertionHeader > renders the correct HTML structure with code context enabled 1`] = `
 <DocumentFragment>
   <div
-    class="cardHeader_1s246z6-o_O-cardHeaderColorPassed_1nxwz58 card-header"
+    class="MuiBox-root css-xyjmdd"
   >
     <div
       style="display: flex;"
     >
       <span
-        class="button_13xlah4"
-        style="order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
+        style="cursor: pointer; order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
       >
         <span
           style="font-weight: bold;"
@@ -51,34 +49,35 @@ exports[`AssertionHeader > renders the correct HTML structure with code context 
         </span>
       </span>
       <span
-        class="cardHeaderAlignRight_107ja4p"
+        style="float: right;"
       />
       <div
-        class="cardHeaderCode_la63s9-o_O-cardHeaderAlignRight_107ja4p-o_O-timeInfo_1kwowkq"
-        style="order: 6; margin-left: 10px;"
+        style="order: 6; display: flex; align-items: center; margin-left: 10px; padding: 2px 0px; text-align: right; white-space: pre-wrap; font-family: monospace; opacity: 0.8; line-height: 0.8rem;"
       >
         <span>
           <button
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary pathButton_vopdnm css-1259lrg-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1ckef24-MuiButtonBase-root-MuiButton-root"
             tabindex="0"
             type="button"
           >
             <span
-              class="cardHeaderColorPassed_1nxwz58"
-              id="tooltip_path_c260c2af-888a-4853-86b2-82a14f44066e"
+              aria-label="/dummy/examples/Driver/Dependency/suites.py:26"
+              class=""
+              data-mui-internal-clone-element="true"
+              style="color: rgb(40, 167, 69);"
             >
               <span
-                class="icon_erbgzi"
+                style="margin: 0rem 0.25rem 0rem 0rem;"
               >
                 <i
                   class="fa fa-copy fa-s"
                 />
               </span>
               <div
-                class="cardHeaderPath_1b81ih6"
+                style="float: right; max-width: 400px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; direction: rtl;"
               >
                 <span
-                  class="cardHeaderPathInner_1mceyef"
+                  style="unicode-bidi: plaintext;"
                 >
                   /dummy/examples/Driver/Dependency/suites.py:26
                 </span>
@@ -96,24 +95,24 @@ exports[`AssertionHeader > renders the correct HTML structure with code context 
 exports[`AssertionHeader > renders the correct HTML structure with status icons enabled 1`] = `
 <DocumentFragment>
   <div
-    class="cardHeader_1s246z6-o_O-cardHeaderColorPassed_1nxwz58 card-header"
+    class="MuiBox-root css-xyjmdd"
   >
     <div
       style="display: flex;"
     >
       <span
-        class="button_13xlah4"
-        style="order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
+        style="cursor: pointer; order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
       >
         <span
-          class="statusIcon_1xnyjf5"
+          style="display: inline-flex; width: 1rem; justify-content: center;"
         >
           <svg
             aria-labelledby="svg-inline--fa-title-1"
-            class="svg-inline--fa fa-check fa-w-16 fa-sm icon_erbgzi"
+            class="svg-inline--fa fa-check fa-w-16 fa-sm "
             data-icon="check"
             data-prefix="fas"
             role="img"
+            style="margin: 0rem 0.25rem 0rem 0rem;"
             viewBox="0 0 512 512"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -138,7 +137,7 @@ exports[`AssertionHeader > renders the correct HTML structure with status icons 
         </span>
       </span>
       <span
-        class="cardHeaderAlignRight_107ja4p"
+        style="float: right;"
       />
     </div>
   </div>

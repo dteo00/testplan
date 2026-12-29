@@ -3,17 +3,16 @@
 exports[`Assertion > renders the correct HTML structure 1`] = `
 <DocumentFragment>
   <div
-    class="card_10lpuz2 card"
+    class="MuiBox-root css-1b26t9r"
   >
     <div
-      class="cardHeader_1s246z6-o_O-cardHeaderColorPassed_1nxwz58 card-header"
+      class="MuiBox-root css-xyjmdd"
     >
       <div
         style="display: flex;"
       >
         <span
-          class="button_13xlah4"
-          style="order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
+          style="cursor: pointer; order: 4; flex-grow: 4; padding: 0.125rem 0.75rem; display: flex; align-items: center;"
         >
           <span
             style="font-weight: bold;"
@@ -23,17 +22,25 @@ exports[`Assertion > renders the correct HTML structure 1`] = `
           </span>
         </span>
         <span
-          class="cardHeaderAlignRight_107ja4p"
+          style="float: right;"
         />
       </div>
     </div>
     <div
-      class="collapseDiv_1cips5t collapse"
-      style="padding-right: 1.25rem;"
+      class="MuiCollapse-root MuiCollapse-vertical MuiCollapse-hidden css-8il4x1-MuiCollapse-root"
+      style="min-height: 0px;"
     >
       <div
-        class="assertionCardBody_1t2a0td card-body"
-      />
+        class="MuiCollapse-wrapper MuiCollapse-vertical css-1x6hinx-MuiCollapse-wrapper"
+      >
+        <div
+          class="MuiCollapse-wrapperInner MuiCollapse-vertical css-1i4ywhz-MuiCollapse-wrapperInner"
+        >
+          <div
+            class="MuiBox-root css-184e52y"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </DocumentFragment>
