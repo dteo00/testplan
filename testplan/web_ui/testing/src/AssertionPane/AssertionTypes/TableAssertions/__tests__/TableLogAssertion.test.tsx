@@ -1,6 +1,6 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
-import { MemoryRouter, Route } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 
 import TableLogAssertion from "../TableLogAssertion";
 
@@ -115,9 +115,12 @@ describe("TableLogAssertion", () => {
     // since we call useParams when rendering relative link
     component = render(
       <MemoryRouter initialEntries={["/testplan/dummy_uid"]}>
-        <Route path="/testplan/:uid">
-          <TableLogAssertion {...props} />
-        </Route>
+        <Routes>
+          <Route
+            path="/testplan/:uid"
+            element={<TableLogAssertion {...props} />}
+          />
+        </Routes>
       </MemoryRouter>
     );
     expect(component.asFragment()).toMatchSnapshot();

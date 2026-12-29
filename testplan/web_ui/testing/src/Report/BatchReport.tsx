@@ -10,8 +10,8 @@ import {
 } from "../Common/utils";
 import type { ViewType } from "../Common/defaults";
 import type { Assertion, Status, TestplanReport } from "../Common/types";
-import BaseReport, { initialReportState } from "./BaseReport";
-import type { ReportProps, ReportRouteProps, ReportState } from "./BaseReport";
+import BaseReport, { initialReportState, useReportRoute } from "./BaseReport";
+import type { ReportProps, ReportState } from "./BaseReport";
 import Toolbar from "../Toolbar/Toolbar";
 import NavBreadcrumbs from "../Nav/NavBreadcrumbs";
 import Nav from "../Nav/Nav";
@@ -49,13 +49,16 @@ import {
  *   * render toolbar, nav & assertion components.
  */
 
-const BatchReport = (props: ReportRouteProps) => {
+const REPORT_URL = "/testplan";
+
+const BatchReport = () => {
+  const route = useReportRoute();
   const displayTimeInfo = useAtomValue(displayTimeInfoPreference);
   const UTCTimeInfo = useAtomValue(timeInfoUTCPreference);
   const mergeParts = useAtomValue(mergeMultitestPartsPreference);
   return (
     <BatchReportComponent
-      {...props}
+      {...route}
       displayTime={displayTimeInfo}
       UTCTime={UTCTimeInfo}
       mergeParts={mergeParts}
@@ -106,12 +109,12 @@ class BatchReportComponent extends BaseReport<
         ? findFirstFailure(filteredReport.report)
         : [filteredReport.report.uid];
 
-    const redirectPath = this.props.match.params.selection
+    const redirectPath = this.props.selection
       ? null
-      : generateSelectionPath(this.props.match.path, firstFailedUID);
+      : generateSelectionPath(REPORT_URL, firstFailedUID);
 
     if (redirectPath) {
-      this.props.history.replace(redirectPath);
+      this.props.navigate(redirectPath, { replace: true });
     }
 
     this.setState({
@@ -132,7 +135,7 @@ class BatchReportComponent extends BaseReport<
   getReport() {
     // Inspect the UID to determine the report to render. As a special case,
     // we will display a fake report for development purposes.
-    const uid = this.props.match.params.uid ?? "";
+    const uid = this.props.uid ?? "";
     axios
       .get("/api/v1/metadata/fix-spec/tags")
       .then((metadataRes) => {
@@ -258,7 +261,7 @@ class BatchReportComponent extends BaseReport<
       window.location.pathname,
       { view: view_type }
     );
-    this.props.history.push(newUrl);
+    this.props.navigate(newUrl);
   }
 
   /**
@@ -267,8 +270,8 @@ class BatchReportComponent extends BaseReport<
    */
   handleExtendedSearchNavigate(uids: string[]) {
     if (uids.length === 0) return;
-    const newPath = generateSelectionPath(this.props.match.path, uids);
-    this.props.history.push(newPath);
+    const newPath = generateSelectionPath(REPORT_URL, uids);
+    this.props.navigate(newPath);
   }
 
   render() {
@@ -283,7 +286,7 @@ class BatchReportComponent extends BaseReport<
       : this.state.filteredReport.report;
 
     const selectedEntries = GetSelectedEntries(
-      getSelectedUIDsFromPath(this.props.match.params),
+      getSelectedUIDsFromPath(this.props),
       displayReport
     );
 
@@ -298,10 +301,10 @@ class BatchReportComponent extends BaseReport<
 
     const centerPane = (
       <CenterPane
-        key={`center-pane-${this.props.match.params.selection}`}
+        key={`center-pane-${this.props.selection}`}
         reportState={this.state}
         reportFetchMessage={reportFetchMessage}
-        reportUid={this.props.match.params.uid}
+        reportUid={this.props.uid}
         selectedEntries={selectedEntries}
         displayTime={this.props.displayTime}
         UTCTime={this.props.UTCTime}
@@ -325,7 +328,7 @@ class BatchReportComponent extends BaseReport<
           switchPanelViewFunc={this.updatePanelView}
           onExtendedSearchNavigate={this.handleExtendedSearchNavigate}
         />
-        <NavBreadcrumbs entries={selectedEntries} url={this.props.match.path} />
+        <NavBreadcrumbs entries={selectedEntries} url={REPORT_URL} />
         <div
           style={{
             display: "flex",
@@ -342,7 +345,7 @@ class BatchReportComponent extends BaseReport<
             displayTags={this.state.displayTags}
             displayTime={this.props.displayTime}
             handleColumnResizing={this.handleColumnResizing}
-            url={this.props.match.path}
+            url={REPORT_URL}
           />
           <AssertionContext.Provider value={this.state.assertionStatus}>
             <ErrorBoundary>{centerPane}</ErrorBoundary>

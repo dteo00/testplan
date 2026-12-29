@@ -1,9 +1,8 @@
-import { generatePath } from "react-router-dom";
+/** Encode a UID as one URL segment. */
+const encodeSegment = (uid: string) =>
+  encodeURI(uid).replace(/[/?#]/g, encodeURIComponent);
 
-const generateSelectionPath = (path: string, [uid, ...selection]: string[]) => {
-  // The types omit repeated parameters.
-  const params = { uid, selection } as unknown as Record<string, string>;
-  return generatePath(path, params);
-};
+const generateSelectionPath = (url: string, uids: string[]) =>
+  [url, ...uids.map(encodeSegment)].join("/");
 
 export { generateSelectionPath };

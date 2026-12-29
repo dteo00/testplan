@@ -13,6 +13,7 @@ exports[`InteractiveNavList > renders and matches snapshot 1`] = `
       >
         <a
           class="MuiBox-root css-16gliv8"
+          data-discover="true"
           href="/interactive/X2Rldg/YmJi"
           tabindex="1"
         >

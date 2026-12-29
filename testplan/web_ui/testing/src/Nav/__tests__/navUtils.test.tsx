@@ -18,7 +18,7 @@ describe("navUtils", () => {
         displaySkipped: true,
         entries: entries,
         filter: null,
-        url: "/testplan/:uid/:selection*",
+        url: "/testplan",
       };
       const createEntryComponent = vi.fn();
 

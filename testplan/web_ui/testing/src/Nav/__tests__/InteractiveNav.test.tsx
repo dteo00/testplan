@@ -1,7 +1,7 @@
 /* Unit tests for the InteractiveNav component. */
 import React from "react";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 
 import Nav from "../Nav";
 import { FakeInteractiveReport } from "../../Common/sampleReports";
@@ -22,7 +22,7 @@ describe.each([
         interactive={true}
         report={report}
         selected={[report]}
-        url="/interactive/:uid/:selection*"
+        url="/interactive"
         filter={null}
         displayTags={false}
         displayTime={false}

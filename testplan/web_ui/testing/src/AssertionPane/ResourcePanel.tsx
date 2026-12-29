@@ -1,5 +1,5 @@
 import React, { useState, useEffect, type ReactNode } from "react";
-import { useRouteMatch } from "react-router-dom";
+import { useLocation, useParams } from "react-router";
 import axios from "axios";
 import {
   Chart as ChartJS,
@@ -783,10 +783,10 @@ const ResourceContainer = ({
   showSummary,
   setShowSummary,
 }: PanelProps & { resourceMetaPath?: string | null }) => {
-  const routeMatch = useRouteMatch<{ selection?: string }>();
+  const { "*": selection } = useParams();
+  const location = useLocation();
 
   useEffect(() => {
-    const selection = routeMatch.params?.selection;
     if (selection) {
       const selectedDiv = document.getElementById(
         `${anchorPrefix}${selection}`
@@ -795,7 +795,7 @@ const ResourceContainer = ({
         selectedDiv.scrollIntoView?.({ behavior: "smooth", block: "start" });
       }
     }
-  }, [routeMatch]);
+  }, [selection, location]);
 
   const hostContent: ReactNode[] = [];
   let hostIndex = 0;

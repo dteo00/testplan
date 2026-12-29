@@ -6,13 +6,13 @@
 // React needs to be in scope for JSX
 import React, { type MouseEvent } from "react";
 import axios from "axios";
-import { Redirect } from "react-router-dom";
+import { Navigate } from "react-router";
 import base64url from "base64url";
 import { useAtomValue } from "jotai";
 import _ from "lodash";
 
-import BaseReport, { initialReportState } from "./BaseReport";
-import type { ReportProps, ReportRouteProps, ReportState } from "./BaseReport";
+import BaseReport, { initialReportState, useReportRoute } from "./BaseReport";
+import type { ReportProps, ReportState } from "./BaseReport";
 import { generateSelectionPath } from "./path";
 import Toolbar from "../Toolbar/Toolbar";
 import {
@@ -75,19 +75,22 @@ type ShallowEntry = Omit<ReportItem, "entries" | "type"> & {
   entries?: PrunedEntry[];
 };
 
+const REPORT_URL = "/interactive";
+
 /**
  * Interactive report viewer. As opposed to a batch report, an interactive
  * report starts off with no test results and fills up with results as
  * the tests are run interactively. Tests can be run by clicking buttons in
  * the UI.
  */
-const InteractiveReport = (props: ReportRouteProps) => {
+const InteractiveReport = () => {
+  const route = useReportRoute();
   const displayTimeInfo = useAtomValue(displayTimeInfoPreference);
   const pendingEnvRequest = useAtomValue(pendingEnvRequestAtom);
   const UTCTimeInfo = useAtomValue(timeInfoUTCPreference);
   return (
     <InteractiveReportComponent
-      {...props}
+      {...route}
       displayTime={displayTimeInfo}
       pendingEnvRequest={pendingEnvRequest}
       UTCTime={UTCTimeInfo}
@@ -174,7 +177,7 @@ class InteractiveReportComponent extends BaseReport<
       this.setError({ message: "Server is aborting ..." });
       return;
     }
-    if (this.props.match.params.uid === "_dev") {
+    if (this.props.uid === "_dev") {
       setTimeout(() => this.setReport(FakeInteractiveReport), 1500);
     } else {
       const url = "/api/v1/interactive/report";
@@ -730,20 +733,21 @@ class InteractiveReportComponent extends BaseReport<
   handleExtendedSearchNavigate(uids: string[]) {
     if (uids.length === 0) return;
     const newPath = generateSelectionPath(
-      this.props.match.path,
+      REPORT_URL,
       uids.map((uid) => base64url(uid))
     );
-    this.props.history.push(newPath);
+    this.props.navigate(newPath);
   }
 
   /**
    * Render the InteractiveReport component based on its current state.
    */
   render() {
-    if (this.props.match.params.uid === undefined && this.state.report) {
+    if (this.props.uid === undefined && this.state.report) {
       return (
-        <Redirect
-          to={generateSelectionPath(this.props.match.path, [
+        <Navigate
+          replace
+          to={generateSelectionPath(REPORT_URL, [
             base64url(this.state.report.uid),
           ])}
         />
@@ -753,7 +757,7 @@ class InteractiveReportComponent extends BaseReport<
     const noop = () => undefined;
     const { reportStatus, reportFetchMessage } = GetReportState(this.state);
     const selectedEntries = GetSelectedEntries(
-      getSelectedUIDsFromPath(this.props.match.params, base64url.decode),
+      getSelectedUIDsFromPath(this.props, base64url.decode),
       this.state.filteredReport.report
     );
     const centerPane = (
@@ -810,7 +814,7 @@ class InteractiveReportComponent extends BaseReport<
         />
         <NavBreadcrumbs
           entries={GetNavBreadcrumbs(selectedEntries)}
-          url={this.props.match.path}
+          url={REPORT_URL}
           uidEncoder={base64url}
         />
         <div
@@ -832,7 +836,7 @@ class InteractiveReportComponent extends BaseReport<
             handleClick={this.handleClick}
             envCtrlCallback={this.envCtrlCallback}
             handleColumnResizing={this.handleColumnResizing}
-            url={this.props.match.path}
+            url={REPORT_URL}
           />
           <AssertionContext.Provider value={this.state.assertionStatus}>
             <ErrorBoundary>{centerPane}</ErrorBoundary>

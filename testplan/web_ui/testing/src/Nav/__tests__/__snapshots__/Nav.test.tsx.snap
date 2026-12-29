@@ -13,6 +13,7 @@ exports[`Nav with List > renders and matches snapshot 1`] = `
       >
         <a
           class="MuiBox-root css-16gliv8"
+          data-discover="true"
           href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
           tabindex="1"
         >
@@ -64,6 +65,7 @@ exports[`Nav with List > renders and matches snapshot 1`] = `
         </a>
         <a
           class="MuiBox-root css-16gliv8"
+          data-discover="true"
           href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
           tabindex="2"
         >
@@ -171,6 +173,8 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
               class="MuiTreeItem-label MuiSimpleTreeView-itemLabel css-1mbxq6w-MuiTreeItem-label"
             >
               <a
+                class=""
+                data-discover="true"
                 draggable="false"
                 href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/21739167-b30f-4c13-a315-ef6ae52fd1f7"
                 style="text-decoration: none; color: rgb(73, 80, 87);"
@@ -254,6 +258,8 @@ exports[`Nav with TreeView > renders and matches snapshot 1`] = `
               class="MuiTreeItem-label MuiSimpleTreeView-itemLabel css-1mbxq6w-MuiTreeItem-label"
             >
               <a
+                class=""
+                data-discover="true"
                 draggable="false"
                 href="/testplan/520a92e4-325e-4077-93e6-55d7091a3f83/8c3c7e6b-48e8-40cd-86db-8c8aed2592c8"
                 style="text-decoration: none; color: rgb(73, 80, 87);"

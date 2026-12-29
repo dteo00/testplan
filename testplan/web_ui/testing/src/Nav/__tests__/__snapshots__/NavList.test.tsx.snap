@@ -13,6 +13,7 @@ exports[`NavList > renders and matches snapshot 1`] = `
       >
         <a
           class="MuiBox-root css-16gliv8"
+          data-discover="true"
           href="/testplan/123"
           tabindex="1"
         >

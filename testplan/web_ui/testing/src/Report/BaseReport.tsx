@@ -1,5 +1,5 @@
 import React from "react";
-import type { RouteComponentProps } from "react-router-dom";
+import { useNavigate, useParams, type NavigateFunction } from "react-router";
 
 import { filterReport } from "./reportUtils";
 import { defaultAssertionStatus } from "../Common/context";
@@ -9,10 +9,18 @@ import type { TestplanReport } from "../Common/types";
 import { generateURLWithParameters } from "../Common/utils";
 import type { NavFilter } from "./reportFilter";
 
-export type ReportRouteProps = Pick<
-  RouteComponentProps<{ uid?: string; selection?: string }>,
-  "match" | "history"
->;
+export interface ReportRouteProps {
+  uid?: string;
+  /** Selected UIDs below the report, joined by slashes */
+  selection?: string;
+  navigate: NavigateFunction;
+}
+
+export const useReportRoute = (): ReportRouteProps => {
+  const { uid, "*": selection } = useParams();
+  const navigate = useNavigate();
+  return { uid, selection, navigate };
+};
 
 export interface ReportProps extends ReportRouteProps {
   displayTime: boolean;
@@ -94,7 +102,7 @@ abstract class BaseReport<
       window.location.pathname,
       { expand: status }
     );
-    this.props.history.push(newUrl);
+    this.props.navigate(newUrl);
   }
 
   /**

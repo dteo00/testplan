@@ -7,7 +7,7 @@ import { ErrorBoundary } from "./Common/ErrorBoundary";
 
 import "./index.css";
 import "bootstrap/dist/css/bootstrap-reboot.css";
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router";
 
 import { ThemeProvider } from "@mui/material/styles";
 import { theme } from "./Common/theme";
@@ -22,26 +22,26 @@ Object.assign(window, { Buffer });
  */
 const AppRouter = () => (
   <ThemeProvider theme={theme}>
-    <Router>
-      <Switch>
+    <Router useTransitions={false}>
+      <Routes>
         <Route
-          path="/testplan/:uid/:selection*"
-          render={(routeProps) => (
+          path="/testplan/:uid/*"
+          element={
             <ErrorBoundary>
-              <BatchReport {...routeProps} />
+              <BatchReport />
             </ErrorBoundary>
-          )}
+          }
         />
         <Route
-          path="/interactive/:uid?/:selection*"
-          render={(routeProps) => (
+          path="/interactive/:uid?/*"
+          element={
             <ErrorBoundary>
-              <InteractiveReport {...routeProps} />
+              <InteractiveReport />
             </ErrorBoundary>
-          )}
+          }
         />
-        <Route component={EmptyReport} />
-      </Switch>
+        <Route path="*" element={<EmptyReport />} />
+      </Routes>
     </Router>
   </ThemeProvider>
 );

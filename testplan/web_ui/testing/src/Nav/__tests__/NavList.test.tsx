@@ -1,7 +1,7 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 
 import type { ReportEntry } from "../../Common/types";
 import NavList from "../NavList";
@@ -39,7 +39,7 @@ function defaultProps(): ComponentProps<typeof NavList> {
     displaySkipped: true,
     displayTags: true,
     displayTime: false,
-    url: "/testplan/:uid/:selection*",
+    url: "/testplan",
   };
 }
 

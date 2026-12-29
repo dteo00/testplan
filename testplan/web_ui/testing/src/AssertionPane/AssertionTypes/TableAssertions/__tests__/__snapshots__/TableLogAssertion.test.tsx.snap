@@ -637,6 +637,7 @@ exports[`TableLogAssertion > renders the advanced table log HTML structure 1`] =
                         tabindex="-1"
                       >
                         <a
+                          data-discover="true"
                           href="/testplan/dummy_uid/"
                         >
                           Home

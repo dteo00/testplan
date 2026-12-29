@@ -17,7 +17,7 @@ import {
 import type { NavListProps } from "./navUtils";
 import type { ReportEntry, ReportItem, Status } from "../Common/types";
 import { CATEGORIES, MEDIUM_GREY } from "../Common/defaults";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import TagList from "./TagList";
 import { calcExecutionTime, calcElapsedTime } from "../Common/utils";
 import { isReportLeaf } from "../Report/reportUtils";

@@ -8,13 +8,14 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { MemoryRouter, Route, useLocation } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import base64url from "base64url";
 import { getDefaultStore } from "jotai";
 
 import { InteractiveReportComponent } from "../InteractiveReport";
+import { useReportRoute } from "../BaseReport";
 import { pendingEnvRequestAtom } from "../../Common/context";
 import type {
   ReportItem,
@@ -345,6 +346,17 @@ describe("InteractiveReport", () => {
     return null;
   };
 
+  const TestReport = ({ firstGet }: { firstGet: boolean }) => (
+    <InteractiveReportComponent
+      {...useReportRoute()}
+      ref={instance}
+      displayTime={false}
+      UTCTime={false}
+      poll_intervall={1000000}
+      firstGet={firstGet}
+    />
+  );
+
   const renderReport = ({
     selection = [],
     firstGet = true,
@@ -352,21 +364,17 @@ describe("InteractiveReport", () => {
     instance = createRef();
     const path = ["TestplanUID", ...selection].map((uid) => base64url(uid));
     return render(
-      <MemoryRouter initialEntries={[`/interactive/${path.join("/")}`]}>
+      <MemoryRouter
+        useTransitions={false}
+        initialEntries={[`/interactive/${path.join("/")}`]}
+      >
         <LocationCapture />
-        <Route
-          path="/interactive/:uid?/:selection*"
-          render={(routeProps) => (
-            <InteractiveReportComponent
-              {...routeProps}
-              ref={instance}
-              displayTime={false}
-              UTCTime={false}
-              poll_intervall={1000000}
-              firstGet={firstGet}
-            />
-          )}
-        />
+        <Routes>
+          <Route
+            path="/interactive/:uid?/*"
+            element={<TestReport firstGet={firstGet} />}
+          />
+        </Routes>
       </MemoryRouter>
     );
   };

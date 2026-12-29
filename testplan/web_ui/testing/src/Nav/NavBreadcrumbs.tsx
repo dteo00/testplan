@@ -8,7 +8,7 @@ import Popper from "@mui/material/Popper";
 import MenuItem from "@mui/material/MenuItem";
 import MenuList from "@mui/material/MenuList";
 import ClickAwayListener from "@mui/material/ClickAwayListener";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHome } from "@fortawesome/free-solid-svg-icons";
@@ -134,7 +134,7 @@ const NavBreadcrumbs = (props: {
   uidEncoder?: (uid: string) => string;
 }) => {
   const [nextOpenItem, setNextOpenItem] = useState<string | null>(null);
-  const history = useHistory();
+  const navigate = useNavigate();
 
   let breadcrumbMenus;
   if (props.entries.length > 0) {
@@ -148,7 +148,7 @@ const NavBreadcrumbs = (props: {
           }}
           disableRipple={true}
           onClick={() => {
-            history.push(
+            navigate(
               getEntryUrl(
                 props.url,
                 props.entries[0].uids?.slice(0, 1),
@@ -231,7 +231,7 @@ const BreadcrumbMenu = (props: {
   const [open, setOpen] = React.useState(false);
   const prevOpen = useRef(open);
   const anchorRef = useRef<HTMLButtonElement>(null);
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);
@@ -248,7 +248,7 @@ const BreadcrumbMenu = (props: {
   const handleOnClickMenu = (url: string) => {
     return () => {
       if (open) {
-        history.push(url);
+        navigate(url);
       }
       handleToggle();
     };
@@ -256,7 +256,7 @@ const BreadcrumbMenu = (props: {
 
   const handleOnClickItem = (url: string, uid: string) => {
     return () => {
-      history.push(url);
+      navigate(url);
       props.handleNextOpenItem(uid);
       handleToggle();
     };

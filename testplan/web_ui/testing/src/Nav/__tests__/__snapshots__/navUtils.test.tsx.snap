@@ -6,23 +6,6 @@ exports[`navUtils > CreateNavButtons > returns an array of nav buttons 1`] = `
     component={
       {
         "$$typeof": Symbol(react.forward_ref),
-        "propTypes": {
-          "activeClassName": [Function],
-          "activeStyle": [Function],
-          "aria-current": [Function],
-          "className": [Function],
-          "exact": [Function],
-          "innerRef": [Function],
-          "isActive": [Function],
-          "location": [Function],
-          "onClick": [Function],
-          "replace": [Function],
-          "sensitive": [Function],
-          "strict": [Function],
-          "style": [Function],
-          "target": [Function],
-          "to": [Function],
-        },
         "render": [Function],
       }
     }
@@ -61,23 +44,6 @@ exports[`navUtils > CreateNavButtons > returns an array of nav buttons 1`] = `
     component={
       {
         "$$typeof": Symbol(react.forward_ref),
-        "propTypes": {
-          "activeClassName": [Function],
-          "activeStyle": [Function],
-          "aria-current": [Function],
-          "className": [Function],
-          "exact": [Function],
-          "innerRef": [Function],
-          "isActive": [Function],
-          "location": [Function],
-          "onClick": [Function],
-          "replace": [Function],
-          "sensitive": [Function],
-          "strict": [Function],
-          "style": [Function],
-          "target": [Function],
-          "to": [Function],
-        },
         "render": [Function],
       }
     }

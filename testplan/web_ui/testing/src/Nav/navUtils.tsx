@@ -4,7 +4,7 @@
 import React, { type MouseEvent, type ReactNode } from "react";
 import Box from "@mui/material/Box";
 import _ from "lodash";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import TagList from "./TagList";

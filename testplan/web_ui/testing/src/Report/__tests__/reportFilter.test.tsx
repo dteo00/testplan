@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
-import { MemoryRouter, Route } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import _ from "lodash";
@@ -312,10 +312,9 @@ describe("Report/reportFilter (e2e via BatchReport)", () => {
   it("keeps a logs-only group when it matches the search filter", async () => {
     render(
       <MemoryRouter initialEntries={[`/testplan/${uid}`]}>
-        <Route
-          path="/testplan/:uid/:selection*"
-          render={(routeProps) => <BatchReport {...routeProps} />}
-        />
+        <Routes>
+          <Route path="/testplan/:uid/*" element={<BatchReport />} />
+        </Routes>
       </MemoryRouter>
     );
 

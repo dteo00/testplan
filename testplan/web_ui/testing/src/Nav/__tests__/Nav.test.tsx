@@ -1,6 +1,6 @@
 import React from "react";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 
 import Nav from "../Nav";
 import { TESTPLAN_REPORT } from "../../Common/sampleReports";
@@ -17,7 +17,7 @@ const defaultProps = {
   filter: null,
   displayTags: false,
   displayTime: false,
-  url: "/testplan/:uid/:selection*",
+  url: "/testplan",
 };
 
 describe.each([

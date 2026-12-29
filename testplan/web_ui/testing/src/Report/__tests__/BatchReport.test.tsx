@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
-import { MemoryRouter, Route, useLocation } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import _ from "lodash";
@@ -30,12 +30,11 @@ const renderBatchReport = (uid?: string, selection?: string) => {
   };
 
   const result = render(
-    <MemoryRouter initialEntries={[initialPath]}>
+    <MemoryRouter useTransitions={false} initialEntries={[initialPath]}>
       <LocationCapture />
-      <Route
-        path="/testplan/:uid/:selection*"
-        render={(routeProps) => <BatchReport {...routeProps} />}
-      />
+      <Routes>
+        <Route path="/testplan/:uid/*" element={<BatchReport />} />
+      </Routes>
     </MemoryRouter>
   );
 

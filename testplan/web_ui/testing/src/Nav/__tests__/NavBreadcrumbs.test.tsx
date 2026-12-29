@@ -1,6 +1,6 @@
 import React, { type ComponentProps } from "react";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 
 import type { ReportItem } from "../../Common/types";
 import NavBreadcrumbs from "../NavBreadcrumbs";
@@ -23,7 +23,7 @@ function defaultProps(): ComponentProps<typeof NavBreadcrumbs> {
   };
   return {
     entries: [entry],
-    url: "/testplan/:uid/:selection*",
+    url: "/testplan",
   };
 }
 

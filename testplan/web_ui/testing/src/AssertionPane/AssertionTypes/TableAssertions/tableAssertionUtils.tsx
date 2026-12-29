@@ -8,7 +8,7 @@ import type {
   ICellRendererParams,
   ProcessCellForExportParams,
 } from "ag-grid-community";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import _ from "lodash";
 import { generateURLWithParameters } from "./../../../Common/utils";
 
@@ -68,7 +68,7 @@ interface TableCell {
 
 // Small component for rendering TableLogLinkCell.
 function LinkRender(props: LinkValue) {
-  const { uid } = useParams<{ uid: string }>();
+  const { uid } = useParams();
   if (props.inner) {
     const link = generateURLWithParameters(
       window.location,

@@ -1,7 +1,7 @@
 /* Unit tests for the InteractiveNavList component. */
 import React from "react";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 
 import NavList from "../NavList";
 import { FakeInteractiveReport } from "../../Common/sampleReports";
@@ -16,7 +16,7 @@ describe("InteractiveNavList", () => {
         entries={entries}
         width={"28em"}
         handleColumnResizing={() => undefined}
-        url="/interactive/:uid/:selection*"
+        url="/interactive"
         filter={null}
         displayEmpty={true}
         displaySkipped={true}
